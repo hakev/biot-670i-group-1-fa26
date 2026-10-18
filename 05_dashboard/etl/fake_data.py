@@ -114,8 +114,14 @@ def make_tables(seed: int = 670) -> dict[str, pd.DataFrame]:
     }
 
     crop_families = allergens.groupby("source_food")["protein_family"].agg(set).to_dict()
+    # Each country gets its own chance that a sample has any allergen matches at all, so
+    # detection rates vary by country instead of all landing near 100%.
+    country_rate = {c: rng.uniform(0.3, 0.95) for c in sorted(samples["country"].unique())}
+
     hits, variants = [], []
     for s in samples.itertuples():
+        if rng.random() > country_rate[s.country]:
+            continue
         for a in allergens.itertuples():
             same_crop = a.source_food == s.crop
             # Cross-crop matches to allergens in the same protein family, e.g. the seed
