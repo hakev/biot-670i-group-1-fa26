@@ -1,0 +1,58 @@
+[project]
+name = "allergen-gene-tracker"
+version = "0.1.0"
+description = "Real-Time Allergen Gene Tracker in Imported and Local Foods (BIOT 670i, Team 1)"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.pixi.workspace]
+channels = ["conda-forge", "bioconda"]
+platforms = ["osx-arm64", "osx-64", "linux-64"]
+
+[tool.pixi.dependencies]
+python = "3.12.*"
+
+# --- Phase 1: allergen reference database (AllergenOnline, WHO/IUIS) ---
+[tool.pixi.feature.reference.dependencies]
+# e.g. biopython, pandas
+
+# --- Phase 2: crop data acquisition and preprocessing ---
+[tool.pixi.feature.crops.dependencies]
+# e.g. sra-tools, fastqc, fastp, spades
+
+# --- Phase 3: BLAST/HMMER screening ---
+[tool.pixi.feature.screening.dependencies]
+# e.g. blast, hmmer
+
+# --- Phase 4: variant and regional analysis ---
+[tool.pixi.feature.variants.dependencies]
+# e.g. biopython, pandas
+
+# --- Phase 5: integrated dataset + dashboard ---
+[tool.pixi.feature.dashboard.dependencies]
+streamlit = ">=1.40"
+plotly = ">=5.24"
+pandas = ">=2.2"
+sqlalchemy = ">=2.0"
+pymysql = ">=1.1"
+ruff = ">=0.17.1,<0.18"
+
+[tool.pixi.feature.dashboard.tasks]
+app = { cmd = "streamlit run app/Home.py", cwd = "05_dashboard" }
+# database management
+fake-db = { cmd = "python -m etl.fake_data", cwd = "05_dashboard" }
+init-db = { cmd = "python -m etl.load --init-only", cwd = "05_dashboard" }
+load-db = { cmd = "python -m etl.load", cwd = "05_dashboard" }
+# code formatting
+format = { cmd = "ruff check . --fix && ruff format .", cwd = "05_dashboard" }
+lint = { cmd = "ruff check . && ruff format --check .", cwd = "05_dashboard" }
+
+[tool.pixi.environments]
+reference = ["reference"]
+crops = ["crops"]
+screening = ["screening"]
+variants = ["variants"]
+dashboard = ["dashboard"]
+
+[tool.ruff]
+line-length = 100
