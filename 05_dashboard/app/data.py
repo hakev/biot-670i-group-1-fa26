@@ -1,18 +1,19 @@
 """Data access, sidebar filters, and page chrome for the dashboard."""
 
 import os
+from datetime import timedelta
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
 DEV_DB_PATH = Path(__file__).resolve().parents[1] / "data" / "dev.sqlite"
-CACHE_TTL = "10m"
+CACHE_TTL = timedelta(minutes=10)
 
 # Fixed colors so an origin keeps its color no matter what's filtered.
 ORIGIN_COLORS = {"local": "#2a78d6", "imported": "#eb6834", "unknown": "#898781"}
 ORIGIN_ORDER = ["local", "imported", "unknown"]
-SEQUENTIAL_BLUE = ["#cde2fb", "#86b6ef", "#3987e5", "#256abf", "#184f95", "#0d366b"]
+SEQUENTIAL_ORANGE = ["#fde4d8", "#f8bd9f", "#f19166", "#eb6834", "#c4501f", "#8c3511"]
 
 DISCLAIMER = (
     "Matches are **potential sequence-based allergen signals**, not evidence that a food "
