@@ -1,0 +1,7 @@
+.git
+.pixi
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+05_dashboard/data
+.streamlit/secrets.toml
