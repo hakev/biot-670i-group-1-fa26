@@ -55,9 +55,9 @@ are available before running the pipeline.
 I preview batch runs before executing searches:
 
 ```bash
-python GitHub_Preparation/Part3_BLAST_HMMER/scripts/run_blastp_batch.py --project-root "$PWD" --dry-run
+python Part3_BLAST_HMMER/scripts/run_blastp_batch.py --project-root "$PWD" --dry-run
 
-python GitHub_Preparation/Part3_BLAST_HMMER/scripts/run_hmmer_batch.py --project-root "$PWD" --dry-run
+python Part3_BLAST_HMMER/scripts/run_hmmer_batch.py --project-root "$PWD" --dry-run
 ```
 
 A dry run is a planning check, not proof that a search completed.
@@ -93,3 +93,32 @@ data or criteria change, I review those checks rather than bypassing them.
 
 See `METHODOLOGY.md` for the project scope, baseline results,
 screening criteria, limitations, and geographic metadata cautions.
+
+
+## Protein variant analysis
+
+I use `scripts/protein_variant_analysis_compact.py` to compare the 351 filtered peanut, soybean, and wheat protein candidates with assigned allergen reference proteins.
+
+I use the BLAST reference when available. Candidates without a BLAST reference may receive a provisional representative from the corresponding HMM family. I treat these family-based assignments as provisional.
+
+I use Biopython `PairwiseAligner` with global alignment, match score +2, mismatch score -1, gap-opening penalty -5, and gap-extension penalty -0.5. I record substitutions, deletion events, insertion events, and reference-based identity. I calculate identity as matching residues divided by the full reference length, multiplied by 100.
+
+### Inputs
+- `data/Filtered_Candidate_Proteins_2026-10-29.fasta` — 351 candidate proteins.
+- `data/Filtered_Protein_Candidates_2026-10-24.csv` — candidate metadata and screening assignments.
+- `data/allergens_protein_clean.fasta` — nine cleaned allergen reference proteins.
+
+### Outputs
+- `results/Protein_Variants_2026-10-29.csv` — original variant-analysis report.
+- `results/Protein_Variants_Quality_Reviewed_2026-10-29.csv` — quality-review flags.
+- `results/Protein_Variants_Reproduced.csv` — reproduced report.
+- `results/Protein_Variant_Summary_2026-10-29.txt` — findings summary.
+- `docs/Protein_Variant_Methods_Results_2026-10-29.md` — detailed methods, results, quality control, and limitations.
+
+### Running the variant analysis
+From this directory, I run `python scripts/protein_variant_analysis_compact.py`. I use Python 3 and Biopython. The script refuses to overwrite an existing output report, so I review previous results before an intentional rerun.
+
+### Validation checkpoint
+I analyzed 351 candidates: 89 peanut, 107 soybean, and 155 wheat. There were 293 BLAST-based assignments and 58 provisional HMM-family assignments. I verified that rerunning the packaged script reproduced the original report byte for byte, with zero record mismatches.
+
+These are computational screening results. Sequence similarity and predicted variants do not independently establish allergenicity, clinical cross-reactivity, or food-safety risk. Geographic metadata remain incomplete for some datasets.
