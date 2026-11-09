@@ -301,7 +301,7 @@ for row in exceptions:
     )
 
 # ============================================================
-# SECTION 9 — SCIENTIFIC INTERPRETATION AND RECOMMENDATIONS
+# SECTION 9 — SCIENTIFIC INTERPRETATION
 # ============================================================
 
 lines += [
@@ -322,15 +322,7 @@ lines += [
     "",
     "Multiple protein isoforms may originate from the same gene.",
     "",
-    "## 7. Recommendations",
-    "",
-    "1. Preserve the original 70% baseline.",
-    "2. Retain 55% candidates as an exploratory dataset.",
-    "3. Prioritize uncertain annotations for targeted functional validation.",
-    "4. Consider HHblits or independent domain annotation only where needed.",
-    "5. Obtain team agreement before modifying production thresholds.",
-    "",
-    "## 8. Source files",
+    "## 7. Source files",
     "",
     f"- `{INTEGRATED.relative_to(ROOT)}`",
     f"- `{BASELINE.relative_to(ROOT)}`",
