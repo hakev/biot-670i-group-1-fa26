@@ -402,15 +402,28 @@ Differences between proteins may reflect paralogs, homeologs, alternative isofor
 
 Reference-based identity is not directly interchangeable with BLASTP local-alignment identity.
 
-### 9.4 Geographic metadata
+### 9.4 Geographic metadata and candidate distribution
 
-The project distinguishes United States datasets as local and datasets from other countries as international.
+Geographic classification was based on the reported country associated with each assembly-specific NCBI BioSample record. United States datasets were classified as U.S.-reported (local), and datasets reporting other countries were classified as non-U.S.-reported (international).
 
-However, geographic metadata and dataset provenance are incomplete for some assemblies.
+All 14 assemblies had reported geographic locations: United States (4 assemblies), China (8), Brazil (1), and South Korea (1).
 
-The current Part 3 analysis does not establish statistically supported differences in allergen occurrence or sequence variation between local and imported foods.
+Assembly accessions and BioSample identifiers were joined to the 351 baseline filtered protein candidate records. All 351 candidates matched successfully, with zero unmatched records.
 
-No geographic association or food-safety conclusion is inferred from incomplete metadata.
+| Crop | United States | China | Brazil | South Korea | Total |
+|---|---:|---:|---:|---:|---:|
+| Peanut | 38 | 51 | 0 | 0 | 89 |
+| Soybean | 0 | 67 | 21 | 19 | 107 |
+| Wheat | 102 | 53 | 0 | 0 | 155 |
+| **Total** | **140** | **171** | **21** | **19** | **351** |
+
+Of the 351 baseline candidates, 140 (39.9%) were associated with U.S.-reported datasets and 211 (60.1%) with non-U.S.-reported datasets.
+
+These are descriptive counts of candidate records, not normalized rates of allergen occurrence. The assemblies differ in size, annotation characteristics, and sampling representation. No U.S.-reported soybean assembly was included, preventing a within-soybean U.S.-versus-international comparison.
+
+The geographic classification uses reported NCBI BioSample locations, consistent with the geographic reporting approach accepted for the project. These locations do not independently establish cultivation origin or actual importation of food products.
+
+The current Part 3 analysis does not establish statistically supported geographic differences in allergen occurrence, protein sequence variation, or food-safety risk.
 
 ## 10. Reproducibility and source documentation
 
@@ -440,6 +453,7 @@ Relevant repository outputs include:
 - `Part3_BLAST_HMMER/results/Protein_Variants_2026-10-29.csv`
 - `Part3_BLAST_HMMER/results/Protein_Variants_Quality_Reviewed_2026-10-29.csv`
 - `Part3_BLAST_HMMER/results/Protein_Variants_Reproduced.csv`
+- `Part3_BLAST_HMMER/results/Geographic_Candidate_Summary_2026-11-11.csv`
 - `Part3_BLAST_HMMER/scripts/protein_variant_analysis_compact.py`
 - `Part3_BLAST_HMMER/scripts/analyze_hmmer_coverage_exceptions.py`
 

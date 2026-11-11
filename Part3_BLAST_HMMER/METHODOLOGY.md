@@ -47,8 +47,7 @@ HMMER-only screening uses the full-sequence E-value.
 For proteins with BLASTP evidence, the baseline filter applies
 BLASTP thresholds rather than substituting HMMER evidence.
 
-Additional candidates identified through strong HMMER evidence
-or combined-domain coverage are retained for separate review.
+Exploratory HMMER sensitivity analysis identified 815 proteins with BLASTP evidence that failed baseline BLASTP thresholds but passed the HMMER-only screening criteria. These proteins are outside the 351-candidate filtered baseline. Combined-domain coverage was also investigated separately; these exploratory findings do not establish allergen identity.
 
 ## Filtered baseline
 - Peanut: 89
@@ -57,12 +56,9 @@ or combined-domain coverage are retained for separate review.
 - Total: 351 proteins
 
 ## Protein-to-CDS mapping
-All 351 filtered protein candidates were mapped to corresponding
-CDS records and their translations were verified.
+All 351 filtered protein candidates were mapped to corresponding CDS records across 14 assemblies. A read-only validation matched CDS and protein records by protein accession within each assembly, confirmed unique records and agreement with reported CDS lengths, and translated CDS sequences using the standard genetic code. After removal of a terminal stop codon when present, all 351 translated sequences exactly matched their corresponding protein sequences, with zero reported issues.
 
-Pilot variant analyses are exploratory. Differences between
-paralogs, homeologs, or assemblies must not automatically be
-interpreted as SNPs or geographic variants.
+Exploratory protein variant analysis assigned 293 candidates using BLASTP reference evidence and 58 using provisional HMM-family representative references. Seventy candidates associated with the eIF1 reference require allergen-status review. Global protein alignments describe sequence differences, not independently verified genomic variants. Differences between paralogs, homeologs, or assemblies must not automatically be interpreted as SNPs or geographic variants.
 
 ## Geographic comparison
 United States datasets represent the local category.
@@ -78,11 +74,11 @@ No unsupported geographic comparisons should be reported.
 - Geographic metadata and dataset provenance may be incomplete.
 - Assembly differences do not necessarily represent allelic variants.
 - Valid BLASTP formatting does not independently prove search completion.
-- Integration and filtering scripts contain dataset-specific count
-  checks and dated output filenames.
+- Integration and filtering scripts validate their inputs and require explicit output paths; scientific baseline counts are documented rather than enforced as fixed dataset-specific totals.
+- Provisional HMM-family reference assignments and eIF1 allergen-status flags require independent review.
 
 ## Reproducibility
-The pipeline uses BLAST+, HMMER, Python, and pandas.
+The pipeline uses BLAST+, HMMER, Python, pandas, and Biopython. CDS-to-protein validation was performed against Kevin’s original assembly-specific FASTA files using accession-based matching and exact amino acid sequence comparison.
 
 Validated scientific results are kept separate from GitHub
 preparation scripts. Existing outputs are protected against

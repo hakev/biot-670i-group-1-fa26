@@ -5,7 +5,7 @@
 **Real-Time Allergen Gene Tracker in Imported and Local Foods**
 UMGC BIOT 670I Capstone — Fall 2026
 
-I use this folder to organize my part of the project: screening crop
+This folder contains the Part 3 workflow for screening crop
 proteins against known allergen references and custom HMM profiles.
 
 Sequence similarity is a screening result, not proof that a protein
@@ -33,6 +33,7 @@ causes an allergic reaction.
 | `parse_hmmer.py` | Summarizes HMMER results. |
 | `build_integrated_candidates.py` | Combines BLASTP and HMMER evidence. |
 | `filter_protein_candidates.py` | Applies the current screening rules. |
+| `protein_variant_analysis_compact.py` | Compares screened candidates with assigned protein references. |
 
 ## Input and output locations
 
@@ -47,25 +48,24 @@ causes an allergic reaction.
 ## Software
 
 The workflow uses Python 3, BLAST+, HMMER, and pandas for BLASTP
-report parsing. I check that the required programs and packages
-are available before running the pipeline.
+report parsing. Protein variant analysis additionally requires Biopython.
+Required programs and packages should be verified before running the pipeline.
 
 ## Running the pipeline
 
-I preview batch runs before executing searches:
+Preview batch runs before executing searches:
 
 ```bash
-python Part3_BLAST_HMMER/scripts/run_blastp_batch.py --project-root "$PWD" --dry-run
+python Part3_BLAST_HMMER/scripts/run_blastp_batch.py --project-root "$HOME/Documents/Final_Project" --dry-run
 
-python Part3_BLAST_HMMER/scripts/run_hmmer_batch.py --project-root "$PWD" --dry-run
+python Part3_BLAST_HMMER/scripts/run_hmmer_batch.py --project-root "$HOME/Documents/Final_Project" --dry-run
 ```
 
 A dry run is a planning check, not proof that a search completed.
-I review the paths, expected assembly count, and existing results
+Review paths, discovered assemblies, and existing results
 before starting a real run.
 
-I do not rerun searches over existing results without reviewing
-them and planning an intentional rerun.
+Existing results should be reviewed before any intentional rerun.
 
 ## Screening rules and interpretation
 
@@ -84,12 +84,13 @@ require careful biological interpretation.
 
 ## Reproducibility and review
 
-I keep preparation scripts separate from scientific result files.
-Before committing to GitHub, I review the scripts, documentation,
+Preparation scripts are kept separate from scientific result files.
+Before committing to GitHub, review scripts, documentation,
 input paths, thresholds, and output provenance.
 
-The analysis scripts include dataset-specific count checks. If the
-data or criteria change, I review those checks rather than bypassing them.
+The integrated and filtering workflows validate required inputs. Variant
+analysis checks for empty datasets, duplicate identifiers, and exact
+CSV/FASTA candidate-key agreement instead of requiring a fixed count.
 
 See `METHODOLOGY.md` for the project scope, baseline results,
 screening criteria, limitations, and geographic metadata cautions.
@@ -97,11 +98,11 @@ screening criteria, limitations, and geographic metadata cautions.
 
 ## Protein variant analysis
 
-I use `scripts/protein_variant_analysis_compact.py` to compare the 351 filtered peanut, soybean, and wheat protein candidates with assigned allergen reference proteins.
+The script `scripts/protein_variant_analysis_compact.py` compares the 351 filtered peanut, soybean, and wheat protein candidates with assigned allergen reference proteins.
 
-I use the BLAST reference when available. Candidates without a BLAST reference may receive a provisional representative from the corresponding HMM family. I treat these family-based assignments as provisional.
+The BLAST reference is used when available. Candidates without a BLAST reference may receive a provisional representative from the corresponding HMM family. These family-based assignments remain provisional.
 
-I use Biopython `PairwiseAligner` with global alignment, match score +2, mismatch score -1, gap-opening penalty -5, and gap-extension penalty -0.5. I record substitutions, deletion events, insertion events, and reference-based identity. I calculate identity as matching residues divided by the full reference length, multiplied by 100.
+The script uses Biopython `PairwiseAligner` with global alignment, match score +2, mismatch score -1, gap-opening penalty -5, and gap-extension penalty -0.5. It records substitutions, deletion events, insertion events, and reference-based identity. Identity is calculated as matching residues divided by the full reference length, multiplied by 100.
 
 ### Inputs
 - `data/Filtered_Candidate_Proteins_2026-10-29.fasta` — 351 candidate proteins.
@@ -116,9 +117,9 @@ I use Biopython `PairwiseAligner` with global alignment, match score +2, mismatc
 - `docs/Protein_Variant_Methods_Results_2026-10-29.md` — detailed methods, results, quality control, and limitations.
 
 ### Running the variant analysis
-From this directory, I run `python scripts/protein_variant_analysis_compact.py`. I use Python 3 and Biopython. The script refuses to overwrite an existing output report, so I review previous results before an intentional rerun.
+From this directory, run `python scripts/protein_variant_analysis_compact.py --output results/Protein_Variants_New_Run.csv` using the capstone Python environment with Biopython installed. The optional `--output` argument selects a new report path; existing files are never overwritten.
 
 ### Validation checkpoint
-I analyzed 351 candidates: 89 peanut, 107 soybean, and 155 wheat. There were 293 BLAST-based assignments and 58 provisional HMM-family assignments. I verified that rerunning the packaged script reproduced the original report byte for byte, with zero record mismatches.
+The validated dataset contains 351 candidates: 89 peanut, 107 soybean, and 155 wheat. There were 293 BLAST-based assignments and 58 provisional HMM-family assignments. The updated script reproduced all 351 CSV records and scientific values exactly. Raw file hashes differ only because the original report uses LF line endings and the validation report uses CRLF; their contents match after normalizing line endings.
 
 These are computational screening results. Sequence similarity and predicted variants do not independently establish allergenicity, clinical cross-reactivity, or food-safety risk. Geographic metadata remain incomplete for some datasets.

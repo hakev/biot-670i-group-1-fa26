@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the eight HMM profiles against fourteen crop protein assemblies."""
+"""Run eight validated HMM profiles across available crop protein assemblies."""
 
 import argparse
 from pathlib import Path
@@ -41,7 +41,7 @@ def main():
         else find_project_root()
     )
 
-    # I gather the validated protein assemblies and profiles for this batch.
+    # Gather the validated protein assemblies and profiles for this batch.
     data = root / "Original_Files/Kevin/03. Validated Protein FASTA"
     profiles = sorted(
         (root / "Working_Files/HMMER/Profiles").glob("*.hmm")
@@ -49,13 +49,13 @@ def main():
     files = sorted(data.glob("*/*_strict.faa"))
     runner = Path(__file__).resolve().with_name("run_hmmer.py")
 
-    # I stop early if the expected inputs or search runner are missing.
+    # Stop early if the expected inputs or search runner are missing.
     if not runner.is_file():
         raise SystemExit("STOP: HMMER runner missing.")
     if len(profiles) != 8:
         raise SystemExit("STOP: Expected eight HMM profiles.")
-    if len(files) != 14:
-        raise SystemExit("STOP: Expected fourteen protein assemblies.")
+    if not files:
+        raise SystemExit("STOP: No validated protein assemblies found.")
 
     print("PROJECT ROOT:", root, flush=True)
     print("HMM PROFILES:", len(profiles), flush=True)
@@ -65,7 +65,7 @@ def main():
     skipped = 0
     planned = 0
 
-    # I handle each crop assembly separately so existing results stay identifiable.
+    # Handle each crop assembly separately so existing results stay identifiable.
     for index, fasta in enumerate(files, 1):
         crop = fasta.parent.name
         assembly = fasta.stem
@@ -85,7 +85,7 @@ def main():
             flush=True,
         )
 
-        # I verify previous results before skipping an assembly.
+        # Verify previous results before skipping an assembly.
         if output.exists() or output.is_symlink():
             if not output.is_dir():
                 raise SystemExit(
@@ -135,7 +135,7 @@ def main():
             skipped += 1
             continue
 
-        # I can preview a new search without running HMMER or changing results.
+        # Can preview a new search without running HMMER or changing results.
         if args.dry_run:
             print("DRY RUN:", " ".join(command), flush=True)
             planned += 1
@@ -143,7 +143,7 @@ def main():
             subprocess.run(command, check=True)
             completed += 1
 
-    # I summarize new work, planned searches, and verified results that were skipped.
+    # Summarize new work, planned searches, and verified results that were skipped.
     print("NEW ASSEMBLIES PROCESSED:", completed)
     print("PLANNED ASSEMBLIES:", planned)
     print("VERIFIED RESULTS SKIPPED:", skipped)

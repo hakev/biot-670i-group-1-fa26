@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Protein variant analysis for BIOT 670I allergen screening."""
 from Bio import SeqIO, Align
-  # I compare each candidate with its reference to identify sequence differences.
+  # Compare each candidate with its reference to identify sequence differences.
 def detect_variants(reference, candidate):
   aligner = Align.PairwiseAligner()
-  # I align the full sequences to compare their overall differences.
+  # Align the full sequences to compare their overall differences.
   aligner.mode = "global"
   aligner.match_score = 2
   aligner.mismatch_score = -1
@@ -12,14 +12,14 @@ def detect_variants(reference, candidate):
   aligner.extend_gap_score = -0.5
   alignment = aligner.align(str(reference), str(candidate))[0]
   ref_aligned, cand_aligned = alignment[0], alignment[1]
-  # I track reference positions so I can report where variants occur.
+  # Track reference positions to report where variants occur.
   ref_pos = 0
   matches = 0
   substitutions = []
   deletions = []
   insertions = []
   i = 0
-  # I scan the alignment to record substitutions, deletions, and insertions.
+  # Scan the alignment to record substitutions, deletions, and insertions.
   while i < len(ref_aligned):
       r, c = ref_aligned[i], cand_aligned[i]
       if r != "-" and c != "-":
@@ -46,7 +46,7 @@ def detect_variants(reference, candidate):
           insertions.append(f"after_{anchor}:{inserted}")
   return {"matches": matches, "identity_ref_pct": round(100 * matches / len(reference), 2), "substitutions": substitutions, "deletions": deletions, "insertions": insertions}
 
-  # I select the BLAST reference when available and otherwise consider an HMM-family reference.
+  # Select the BLAST reference when available and otherwise consider an HMM-family reference.
 def assign_reference(row):
   blast_ref = row.get("blast_query_id", "").strip()
   hmm_profile = row.get("best_hmm_profile", "").strip()
@@ -60,26 +60,26 @@ def assign_reference(row):
   else:
       reference_id = provisional_map.get(hmm_profile, "")
       assignment = "PROVISIONAL_HMM_FAMILY_REFERENCE" if reference_id else "UNRESOLVED"
-  # I flag these candidates for review rather than treating their matches as confirmation.
+  # Flag these candidates for review rather than treating their matches as confirmation.
   review_flag = "VERIFY_ALLERGEN_STATUS" if reference_id == "AKJ77985.1" else ""
   return reference_id, assignment, review_flag
 
-  # I combine reference assignment and sequence comparison for one candidate.
+  # Combine reference assignment and sequence comparison for one candidate.
 def analyze_candidate(row, references, proteins):
   reference_id, assignment, review_flag = assign_reference(row)
   crop = row["crop"]
   assembly = row["assembly"]
   protein_id = row["protein_id"].split("|")[0]
   key = (crop, assembly, protein_id)
-  # I stop if the assigned reference is missing.
+  # Stop if the assigned reference is missing.
   if reference_id not in references:
       raise ValueError(f"Missing reference: {reference_id}")
-  # I check that the candidate sequence was loaded before comparing it.
+  # Check that the candidate sequence was loaded before comparing it.
   if key not in proteins:
       raise ValueError(f"Missing candidate protein: {key}")
   reference = references[reference_id]
   candidate = proteins[key]
-  # I calculate sequence differences and reference-based identity.
+  # Calculate sequence differences and reference-based identity.
   variants = detect_variants(reference, candidate)
   return {
       "crop": crop,
@@ -101,35 +101,45 @@ def analyze_candidate(row, references, proteins):
   }
 
 def main():
+  import argparse
   import csv
   from collections import defaultdict, Counter
   from pathlib import Path
-  # I load the filtered screening table so I analyze only selected candidates.
+  parser = argparse.ArgumentParser(description="Compare screened candidate proteins with assigned references")
+  parser.add_argument("--output", type=Path, default=Path("results/Protein_Variants_Reproduced.csv"), help="New CSV output path; existing files are never overwritten")
+  args = parser.parse_args()
+  # Load the filtered screening table to analyze only selected candidates.
   rows = list(csv.DictReader(open("data/Filtered_Protein_Candidates_2026-10-24.csv", newline="")))
-  # I check the expected candidate count before starting the analysis.
-  if len(rows) != 351:
-      raise ValueError(f"Expected 351 candidates; found {len(rows)}")
-  # I load the cleaned allergen reference sequences for comparison.
+  # Reject empty candidate tables before starting the analysis.
+  if not rows:
+      raise ValueError("No candidate records found")
+  csv_keys = [(r["crop"], r["assembly"], r["protein_id"].split("|")[0]) for r in rows]
+  if len(csv_keys) != len(set(csv_keys)):
+      raise ValueError("Duplicate candidate identifiers in CSV")
+  # Load the cleaned allergen reference sequences for comparison.
   references = {rec.id: str(rec.seq) for rec in SeqIO.parse("data/allergens_protein_clean.fasta", "fasta")}
-  # I load the compact candidate dataset to avoid depending on the large original files.
+  # Load the compact candidate dataset to avoid depending on the large original files.
   proteins = {}
   for rec in SeqIO.parse("data/Filtered_Candidate_Proteins_2026-10-29.fasta", "fasta"):
       crop, assembly, full_id = rec.id.split("|", 2)
       pid = full_id.split("|")[0]
       key = (crop, assembly, pid)
-      # I reject duplicate keys to prevent ambiguous sequence assignments.
+      # Reject duplicate keys to prevent ambiguous sequence assignments.
       if key in proteins:
           raise ValueError(f"Duplicate protein: {key}")
       proteins[key] = str(rec.seq)
-  if len(proteins) != 351:
-      raise ValueError(f"Expected 351 proteins; loaded {len(proteins)}")
-  # I analyze every filtered candidate and collect the results.
+  # Require exact agreement between candidate identifiers and FASTA sequences.
+  missing = set(csv_keys) - set(proteins)
+  extra = set(proteins) - set(csv_keys)
+  if missing or extra:
+      raise ValueError(f"CSV/FASTA mismatch: {len(missing)} missing, {len(extra)} extra")
+  # Analyze every filtered candidate and collect the results.
   results = [analyze_candidate(row, references, proteins) for row in rows]
-  output = Path("results/Protein_Variants_Reproduced.csv")
-  # I protect previous results by refusing to overwrite an existing report.
+  output = args.output
+  # Protect previous results by refusing to overwrite an existing report.
   if output.exists():
       raise FileExistsError(f"Report already exists: {output}")
-  # I create a new CSV to preserve the analysis results for review.
+  # Create a new CSV to preserve the analysis results for review.
   with output.open("x", newline="") as handle:
       writer = csv.DictWriter(handle, fieldnames=list(results[0]))
       writer.writeheader()

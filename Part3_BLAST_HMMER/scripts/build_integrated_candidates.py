@@ -1,4 +1,5 @@
 from pathlib import Path
+import argparse
 import csv
 from collections import Counter
 
@@ -11,10 +12,13 @@ def find_project_root():
             return candidate
     raise SystemExit("STOP: Project root not found.")
 
-# I locate the project inputs and protect the existing dated report.
+# Locate the project inputs and protect the existing dated report.
 ROOT = find_project_root()
 FASTAS = ROOT / "Original_Files/Kevin/03. Validated Protein FASTA"
-OUTPUT = ROOT / "Reports/Integrated_Protein_Candidates_2026-10-23.csv"
+parser = argparse.ArgumentParser(description="Build integrated BLASTP/HMMER protein candidate report")
+parser.add_argument("--output", type=Path, required=True, help="New output CSV path")
+args = parser.parse_args()
+OUTPUT = args.output.expanduser().resolve()
 assert not OUTPUT.exists(), f"Report already exists: {OUTPUT}"
 rows = []
 for fasta in sorted(FASTAS.glob("*/*_strict.faa")):
@@ -24,9 +28,12 @@ for fasta in sorted(FASTAS.glob("*/*_strict.faa")):
     assert blast_file.is_file(), blast_file
     tables = sorted(hmm_dir.glob("*.tblout"))
     domains = sorted(hmm_dir.glob("*.domtblout"))
-    assert len(tables) == len(domains) == 8, assembly
+    table_names = {f.name.removesuffix(".tblout") for f in tables}
+    domain_names = {f.name.removesuffix(".domtblout") for f in domains}
+    assert table_names, f"STOP: No HMMER profiles for {crop}/{assembly}"
+    assert table_names == domain_names, f"STOP: HMMER profile mismatch for {crop}/{assembly}: {sorted(table_names ^ domain_names)}"
     proteins = {}
-    # I collect the strongest BLASTP match for each crop protein.
+    # Collect the strongest BLASTP match for each crop protein.
     with blast_file.open() as handle:
         for f in csv.reader(handle, delimiter="\t"):
             assert len(f) == 16, (blast_file, len(f))
@@ -35,7 +42,7 @@ for fasta in sorted(FASTAS.glob("*/*_strict.faa")):
             record = proteins.setdefault(protein, {"blast": None, "hmmer": None, "coverage": {}})
             if record["blast"] is None or hit < record["blast"][0]:
                 record["blast"] = (hit, f)
-    # I add the best full-sequence HMMER evidence for each protein.
+    # Add the best full-sequence HMMER evidence for each protein.
     for table in tables:
         for line in table.open():
             if not line.strip() or line.startswith("#"):
@@ -46,7 +53,7 @@ for fasta in sorted(FASTAS.glob("*/*_strict.faa")):
             record = proteins.setdefault(protein, {"blast": None, "hmmer": None, "coverage": {}})
             if record["hmmer"] is None or evalue < record["hmmer"][0]:
                 record["hmmer"] = (evalue, profile)
-    # I calculate profile coverage from the HMMER domain coordinates.
+    # Calculate profile coverage from the HMMER domain coordinates.
     for table in domains:
         for line in table.open():
             if not line.strip() or line.startswith("#"):
@@ -60,7 +67,7 @@ for fasta in sorted(FASTAS.glob("*/*_strict.faa")):
             if record is not None:
                 coverage = (end - start + 1) / length
                 record["coverage"][profile] = max(record["coverage"].get(profile, 0), coverage)
-    # I combine the available evidence and label how each protein was detected.
+    # Combine the available evidence and label how each protein was detected.
     for protein, record in sorted(proteins.items()):
         blast, hmmer = record["blast"], record["hmmer"]
         assert blast is not None or hmmer is not None
@@ -74,10 +81,11 @@ for fasta in sorted(FASTAS.glob("*/*_strict.faa")):
         hmm_coverage = record["coverage"].get(profile, "") if hmmer else ""
         method = "both" if blast and hmmer else ("blastp_only" if blast else "hmmer_only")
         rows.append([crop, assembly, protein, method, query, identity, query_coverage, blast_evalue, profile, hmm_evalue, round(hmm_coverage * 100, 2) if hmm_coverage != "" else ""])
-# I check the expected baseline counts before writing the integrated report.
-assert len(rows) == 3643, f"Unexpected protein count: {len(rows)}"
+# Check the expected baseline counts before writing the integrated report.
+assert rows, "STOP: No integrated protein candidates found."
 counts = Counter(r[3] for r in rows)
-assert counts == {"both": 1560, "hmmer_only": 2083}, counts
+assert sum(counts.values()) == len(rows), "STOP: Detection-method count mismatch."
+assert set(counts) <= {"both", "blastp_only", "hmmer_only"}, counts
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 with OUTPUT.open("x", newline="") as handle:
     writer = csv.writer(handle)

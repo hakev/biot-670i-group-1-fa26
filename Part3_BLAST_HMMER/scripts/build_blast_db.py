@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 
 
-# I locate the project folder so the script can find its data.
+# Locate the project folder so the script can find its data.
 def find_project_root():
     script = Path(__file__).resolve()
 
@@ -19,7 +19,7 @@ def find_project_root():
     )
 
 
-# I collect the input FASTA and options from the command line.
+# Collect the input FASTA and options from the command line.
 def main():
     parser = argparse.ArgumentParser(
         description="Build a BLAST database for one validated protein FASTA."
@@ -33,7 +33,7 @@ def main():
     )
     args = parser.parse_args()
 
-    # I validate the input before attempting to build a database.
+    # Validate the input before attempting to build a database.
     source = args.fasta.expanduser().resolve()
 
     if not source.is_file():
@@ -47,18 +47,18 @@ def main():
     if crop not in {"Peanut", "Soybean", "Wheat"}:
         raise SystemExit(f"STOP: Unexpected crop: {crop}")
 
-    # I use the supplied project root, or locate it automatically.
+    # Use the supplied project root, or locate it automatically.
     project = (
         args.project_root.expanduser().resolve()
         if args.project_root
         else find_project_root()
     )
 
-    # I keep each crop database in its own results folder.
+    # Keep each crop database in its own results folder.
     output_dir = project / "Working_Files/BLAST/Databases" / crop
     prefix = output_dir / source.stem
 
-    # I protect existing database files from accidental overwriting.
+    # Protect existing database files from accidental overwriting.
     if any(output_dir.glob(prefix.name + ".*")):
         raise SystemExit(f"STOP: Database already exists: {prefix}")
 
@@ -72,7 +72,7 @@ def main():
     print("SOURCE:", source, flush=True)
     print("DATABASE PREFIX:", prefix, flush=True)
 
-    # I can preview the command without running BLAST or changing files.
+    # Can preview the command without running BLAST or changing files.
     if args.dry_run:
         print("DRY RUN:", " ".join(command), flush=True)
         print("NO FILES MODIFIED")
@@ -83,7 +83,7 @@ def main():
 
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    # I build in a temporary folder first to avoid publishing partial results.
+    # Build in a temporary folder first to avoid publishing partial results.
     with tempfile.TemporaryDirectory(
         prefix=".makeblastdb_pending_",
         dir=output_dir
@@ -103,7 +103,7 @@ def main():
                 "makeblastdb completed without database files."
             )
 
-        # I check for the essential protein database files before publishing.
+        # Check for the essential protein database files before publishing.
         required = {".pin", ".phr", ".psq"}
         present = {path.suffix for path in generated}
 
@@ -113,13 +113,13 @@ def main():
                 + str(sorted(required - present))
             )
 
-        # I check again before publishing in case a database appeared during the build.
+        # Check again before publishing in case a database appeared during the build.
         if any(output_dir.glob(prefix.name + ".*")):
             raise FileExistsError(
                 f"Database already exists: {prefix}"
             )
 
-        # I track published files so I can remove them if copying fails.
+        # Track published files to remove them if copying fails.
         published = []
 
         try:

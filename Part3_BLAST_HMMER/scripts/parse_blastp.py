@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 
 
-# I keep the input columns in the same order as the BLASTP output format.
+# Keep the input columns in the same order as the BLASTP output format.
 COLUMNS = [
     "qseqid", "sseqid", "pident", "length",
     "mismatch", "gapopen", "qstart", "qend",
@@ -28,7 +28,7 @@ def main():
     )
     args = parser.parse_args()
 
-    # I check the input and choose where to save the reports.
+    # Check the input and choose where to save the reports.
     source = args.input.absolute()
     if not source.is_file():
         parser.error(f"Input file not found: {source}")
@@ -45,13 +45,13 @@ def main():
     if parsed.exists() or unique.exists():
         raise SystemExit("STOP: One or more output files already exist.")
 
-    # I load the alignments and stop if there are no matches to review.
+    # Load the alignments and stop if there are no matches to review.
     df = pd.read_csv(source, sep="\t", names=COLUMNS)
 
     if df.empty:
         raise SystemExit("STOP: BLASTP input has no alignment rows.")
 
-    # I calculate query coverage and group matches by the screening thresholds.
+    # Calculate query coverage and group matches by the screening thresholds.
     df["query_coverage_calculated"] = (
         (df["qend"] - df["qstart"] + 1)
         / df["qlen"] * 100
@@ -69,7 +69,7 @@ def main():
         "screening_category"
     ] = "High similarity"
 
-    # I summarize which allergen references match each crop protein.
+    # Summarize which allergen references match each crop protein.
     reference_summary = (
         df.groupby("sseqid")["qseqid"]
         .agg(
@@ -99,7 +99,7 @@ def main():
 
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    # I prepare both reports temporarily so incomplete files are not left behind.
+    # Prepare both reports temporarily so incomplete files are not left behind.
     temporary = []
     completed = []
 

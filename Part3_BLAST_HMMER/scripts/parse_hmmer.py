@@ -16,7 +16,7 @@ def main():
     )
     args = parser.parse_args()
 
-    # I validate the input and choose where to save the summary.
+    # Validate the input and choose where to save the summary.
     source = args.input.resolve()
     if not source.is_file():
         parser.error(f"Input file not found: {source}")
@@ -35,7 +35,7 @@ def main():
             f"STOP: Output already exists: {destination}"
         )
 
-    # I collect domain matches by protein and HMM profile for review.
+    # Collect domain matches by protein and HMM profile for review.
     hits = defaultdict(list)
 
     with source.open(encoding="utf-8") as handle:
@@ -43,7 +43,7 @@ def main():
             if not line.strip() or line.startswith("#"):
                 continue
 
-            # I read each HMMER domain record and check its coordinates below.
+            # Read each HMMER domain record and check its coordinates below.
             fields = line.split(maxsplit=22)
 
             if len(fields) < 22:
@@ -74,7 +74,7 @@ def main():
 
     rows = []
 
-    # I summarize each protein-profile combination separately.
+    # Summarize each protein-profile combination separately.
     for (protein, model), domains in sorted(hits.items()):
         lengths = {d["model_length"] for d in domains}
 
@@ -85,7 +85,7 @@ def main():
 
         length = lengths.pop()
 
-        # I track unique profile positions so overlapping domains are not counted twice.
+        # Track unique profile positions so overlapping domains are not counted twice.
         covered_positions = set()
         single_coverages = []
 
@@ -125,7 +125,7 @@ def main():
     if not rows:
         print("WARNING: No domain hits found.")
 
-    # I keep the report fields explicit so the results are easy to interpret.
+    # Keep the report fields explicit so the results are easy to interpret.
     columns = [
         "protein_accession",
         "hmm_profile",

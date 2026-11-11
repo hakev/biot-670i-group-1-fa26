@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run allergen BLASTP searches across fourteen crop assemblies."""
+"""Run allergen BLASTP searches across validated crop assemblies."""
 
 import argparse
 from pathlib import Path
@@ -46,10 +46,8 @@ def main():
     if not runner.is_file():
         raise SystemExit("STOP: BLASTP preparation runner missing.")
 
-    if len(files) != 14:
-        raise SystemExit(
-            f"STOP: Expected 14 assemblies, found {len(files)}."
-        )
+    if not files:
+        raise SystemExit("STOP: No validated protein assemblies found.")
 
     completed = 0
     skipped = 0

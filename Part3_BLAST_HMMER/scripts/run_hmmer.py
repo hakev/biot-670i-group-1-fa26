@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 
 
-# I collect the input FASTA and options needed for this search.
+# Collect the input FASTA and options needed for this search.
 def main():
     parser = argparse.ArgumentParser(
         description="Run custom HMMER profiles against a crop protein FASTA"
@@ -20,7 +20,7 @@ def main():
     )
     args = parser.parse_args()
 
-    # I locate the project folders before accessing profiles or results.
+    # Locate the project folders before accessing profiles or results.
     if args.project_root is not None:
         project = args.project_root.resolve()
     else:
@@ -37,7 +37,7 @@ def main():
                 "Cannot locate project root. Supply --project-root."
             )
 
-    # I validate the input and confirm it belongs to a supported crop.
+    # Validate the input and confirm it belongs to a supported crop.
     fasta = args.fasta.resolve()
 
     if not fasta.is_file():
@@ -47,7 +47,7 @@ def main():
     if crop not in {"Peanut", "Soybean", "Wheat"}:
         parser.error(f"Unexpected crop directory: {crop}")
 
-    # I require all eight profiles so every assembly is screened consistently.
+    # Require all eight profiles so every assembly is screened consistently.
     profiles_dir = project / "Working_Files/HMMER/Profiles"
     profiles = sorted(profiles_dir.glob("*.hmm"))
 
@@ -61,7 +61,7 @@ def main():
         / crop / fasta.stem
     )
 
-    # I avoid replacing results from an earlier search.
+    # Avoid replacing results from an earlier search.
     if output.exists():
         raise FileExistsError(
             f"Output directory already exists: {output}"
@@ -71,7 +71,7 @@ def main():
 
     output.parent.mkdir(parents=True, exist_ok=True)
 
-    # I keep new search outputs separate until all profiles finish successfully.
+    # Keep new search outputs separate until all profiles finish successfully.
     with tempfile.TemporaryDirectory(
         prefix=".hmmer_pending_",
         dir=output.parent
@@ -102,7 +102,7 @@ def main():
                     check=True,
                 )
 
-        # I check that each profile produced its tables and log before publishing.
+        # Check that each profile produced its tables and log before publishing.
         expected = {
             f"{profile.stem}.{suffix}"
             for profile in profiles
