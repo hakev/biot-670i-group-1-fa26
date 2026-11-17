@@ -26,13 +26,14 @@ def database_url() -> str:
 
 
 def using_dev_db() -> bool:
-    return database_url().startswith("sqlite")
+    return database_url() == f"sqlite:///{DEV_DB_PATH}"
 
 
 def setup_page() -> None:
     st.set_page_config(page_title="Allergen Gene Tracker", layout="wide")
     st.title("Allergen Gene Tracker: local vs. imported")
-    if using_dev_db():
+    # The fake-data generator gives every sample a "FAKE..." accession.
+    if load_samples()["accession"].str.startswith("FAKE").any():
         st.warning("Showing **fake data** from the dev database.", icon="🧪")
 
 
@@ -96,18 +97,88 @@ def apply_filters(df: pd.DataFrame, filters: dict) -> pd.DataFrame:
     return df[mask]
 
 
-def detection_rate(hits: pd.DataFrame, samples: pd.DataFrame, by: list[str]) -> pd.DataFrame:
-    """Share of samples in each group with at least one matching hit.
+# "help" explains the metric in the sidebar. "country" and "allergen" are the map and bar
+# chart tooltips.
+METRICS = {
+    "relative": {
+        "label": "Relative copy number",
+        "axis": "Copy number vs. crop average (×)",
+        "help": "Copy number as a multiple of the average for samples of the same crop.",
+        "country": "A sample's proteins matching its crop's allergens, divided by the crop's "
+        "average. 2.0 = twice a typical sample. Mean per country.",
+        "allergen": "A sample's proteins matching this allergen, divided by the crop's "
+        "average. 2.0 = twice a typical sample.",
+        "format": ".2f",
+    },
+    "copies": {
+        "label": "Copy number",
+        "axis": "Matching proteins per sample",
+        "help": "How many of a sample's proteins match an allergen.",
+        "country": "Proteins per sample matching the crop's allergens. Mean per country.",
+        "allergen": "Proteins per sample matching this allergen.",
+        "format": ".1f",
+    },
+    "identity": {
+        "label": "Identity",
+        "axis": "Best BLAST identity (%)",
+        "help": "How closely a sample's best-matching protein resembles the allergen.",
+        "country": "% identity of each sample's closest BLAST match, averaged over "
+        "allergens. Mean per country.",
+        "allergen": "% identity of each sample's closest BLAST match to this allergen.",
+        "format": ".1f",
+    },
+}
 
-    `by` can include sample columns and `iuis_name`. Denominators come from `samples`, so a
-    group with zero matches still shows up as 0%.
+
+def metric_picker() -> str:
+    """Sidebar control for the metric shown on the map and bar chart."""
+    with st.sidebar:
+        return st.radio(
+            "Metric",
+            list(METRICS),
+            format_func=lambda m: METRICS[m]["label"],
+            key="f_metric",
+            help="\n\n".join(f"**{m['label']}:** {m['help']}" for m in METRICS.values()),
+        )
+
+
+def sample_allergen_metrics(hits: pd.DataFrame) -> pd.DataFrame:
+    """One row per (sample, allergen) with copy number, relative copy number, and best identity.
+
+    Only counts allergens from the sample's own crop, so a wheat sample's matches to a
+    soybean allergen's protein family don't count toward soybean. Relative copy numbers compare
+    each sample with every sample in `hits` of the same crop, so pass hits that haven't been
+    filtered by origin or the local/imported comparison loses its baseline.
     """
-    sample_cols = [c for c in by if c in samples.columns]
-    totals = samples.groupby(sample_cols).size().rename("n_samples").reset_index()
-    detected = hits.groupby(by)["sample_id"].nunique().rename("n_detected").reset_index()
-    if "iuis_name" in by:
-        allergens = pd.DataFrame({"iuis_name": sorted(hits["iuis_name"].unique())})
-        totals = totals.merge(allergens, how="cross")
-    out = totals.merge(detected, on=by, how="left").fillna({"n_detected": 0})
-    out["rate"] = out["n_detected"] / out["n_samples"]
+    own = hits[hits["crop"] == hits["source_food"]]
+    keys = ["sample_id", "accession", "crop", "country", "country_iso3", "origin", "iuis_name"]
+    out = (
+        own.groupby(keys)
+        .agg(copies=("query_id", "nunique"), identity=("pct_identity", "max"))
+        .reset_index()
+    )
+    out["relative"] = out["copies"] / out.groupby(["crop", "iuis_name"])["copies"].transform("mean")
     return out
+
+
+def summarize(metrics: pd.DataFrame, metric: str, by: list[str]) -> pd.DataFrame:
+    """Mean of `metric` per group, over samples, with the sample count behind it.
+
+    When `iuis_name` isn't in `by`, each sample is first reduced to one value: total copies,
+    total copies relative to its crop's average total, or mean identity over its allergens.
+    """
+    if "iuis_name" not in by:
+        keys = ["sample_id", "crop", *[c for c in by if c != "crop"]]
+        if metric == "identity":
+            metrics = metrics.groupby(keys)["identity"].mean().reset_index()
+        else:
+            metrics = metrics.groupby(keys)["copies"].sum().reset_index()
+            if metric == "relative":
+                crop_mean = metrics.groupby("crop")["copies"].transform("mean")
+                metrics["relative"] = metrics["copies"] / crop_mean
+    return (
+        metrics.dropna(subset=[metric])
+        .groupby(by)
+        .agg(value=(metric, "mean"), n_samples=("sample_id", "nunique"))
+        .reset_index()
+    )

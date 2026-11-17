@@ -13,7 +13,7 @@ A pipeline that screens public crop sequencing data for known allergen genes and
 | [`03_screening/`](03_screening) | BLAST/HMMER screening | Bash |
 | [`04_variants/`](04_variants) | Variant and regional analysis | Bash |
 | [`05_dashboard/`](05_dashboard) | Integrated dataset and dashboard | Rohan |
-| [`db/`](db) | Shared MySQL schema and handoff-file contract | — |
+| [`db/`](db) | Shared database schema (Postgres in production, SQLite locally) | — |
 
 ## Setup
 

@@ -1,7 +1,8 @@
 -- Allergen Gene Tracker schema.
 --
--- Written for MySQL 8 (production), but kept to a portable subset so the same file also
--- builds the local SQLite dev database: no AUTO_INCREMENT, ENUM, or ENGINE clauses.
+-- Written for PostgreSQL (production, Aiven free tier), but kept to a portable subset so the
+-- same file also builds the local SQLite dev database (and would still work on MySQL): no
+-- SERIAL, AUTO_INCREMENT, ENUM, or engine-specific types.
 -- IDs are assigned by the loader (05_dashboard/etl). Statements are split on semicolons,
 -- so don't put semicolons inside comments.
 
@@ -23,12 +24,14 @@ CREATE TABLE allergens (
 CREATE TABLE samples (
     sample_id            INTEGER      PRIMARY KEY,
     accession            VARCHAR(32)  NOT NULL UNIQUE,  -- SRA/ENA run or assembly accession
+    biosample            VARCHAR(32),                   -- NCBI BioSample, e.g. 'SAMN08051159'
     study_accession      VARCHAR(32),
     crop                 VARCHAR(64)  NOT NULL,         -- 'corn', 'wheat', 'rice', ...
     species              VARCHAR(255),
     cultivar             VARCHAR(255),
     country              VARCHAR(64),
     country_iso3         CHAR(3),                       -- ISO 3166-1 alpha-3, used for maps
+    location             VARCHAR(255),                  -- as reported, e.g. 'USA: Georgia'
     origin               VARCHAR(8)   NOT NULL
         CHECK (origin IN ('local', 'imported', 'unknown')),  -- U.S. = local
     seq_type             VARCHAR(8)   NOT NULL CHECK (seq_type IN ('DNA', 'RNA')),
@@ -44,20 +47,22 @@ CREATE TABLE hits (
     method               VARCHAR(16)  NOT NULL
         CHECK (method IN ('blastn', 'blastx', 'tblastn', 'blastp', 'hmmer')),
     query_id             VARCHAR(255),                  -- contig / transcript / read ID
-    pct_identity         DOUBLE,                        -- NULL for HMMER
-    coverage             DOUBLE,                        -- % of reference allergen covered
+    pct_identity         DOUBLE PRECISION,              -- NULL for HMMER
+    coverage             DOUBLE PRECISION,              -- % of reference allergen covered
     alignment_length     INTEGER,
-    evalue               DOUBLE       NOT NULL,
-    bitscore             DOUBLE,
-    passes_threshold     BOOLEAN      NOT NULL          -- per thresholds documented in 03_screening
+    evalue               DOUBLE PRECISION NOT NULL,
+    bitscore             DOUBLE PRECISION,
+    passes_threshold     BOOLEAN      NOT NULL,         -- per thresholds documented in 03_screening
+    review_flags         VARCHAR(255)                   -- e.g. 'VERIFY_ALLERGEN_STATUS', '' if none
 );
 
 CREATE TABLE variants (
     variant_id           INTEGER      PRIMARY KEY,
     hit_id               INTEGER      NOT NULL REFERENCES hits (hit_id),
     ref_position         INTEGER      NOT NULL,         -- 1-based position on the reference protein
-    ref_residue          VARCHAR(64),                   -- '' for insertions
-    alt_residue          VARCHAR(64),                   -- '' for deletions
+                                                        -- (insertions go after it, 0 = before 1)
+    ref_residue          VARCHAR(1000),                -- '' for insertions
+    alt_residue          VARCHAR(1000),                -- '' for deletions
     variant_type         VARCHAR(16)  NOT NULL
         CHECK (variant_type IN ('substitution', 'insertion', 'deletion'))
 );
@@ -70,8 +75,9 @@ CREATE INDEX idx_variants_hit ON variants (hit_id);
 CREATE VIEW v_hits AS
 SELECT
     h.hit_id, h.method, h.query_id, h.pct_identity, h.coverage, h.alignment_length,
-    h.evalue, h.bitscore, h.passes_threshold,
-    s.sample_id, s.accession, s.crop, s.country, s.country_iso3, s.origin, s.seq_type,
+    h.evalue, h.bitscore, h.passes_threshold, h.review_flags,
+    s.sample_id, s.accession, s.biosample, s.crop, s.country, s.country_iso3, s.origin,
+    s.seq_type,
     a.allergen_id, a.iuis_name, a.protein_name, a.protein_family, a.source_food
 FROM hits h
 JOIN samples s ON s.sample_id = h.sample_id
