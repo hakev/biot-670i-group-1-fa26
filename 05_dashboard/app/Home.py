@@ -17,13 +17,12 @@ from data import (
 )
 
 setup_page()
-st.markdown("U.S. samples are local; samples from any other country are imported.")
 
 hits_all = load_hits()
 filters = sidebar_filters(hits_all)
 metric = metric_picker()
 hits = apply_filters(hits_all, filters)
-# Relative copies need every origin in the baseline, so filter origin after computing them.
+# Relative copy numbers need every origin in the baseline, so filter origin after computing them.
 metrics = sample_allergen_metrics(apply_filters(hits_all, filters | {"origin": []}))
 if filters["origin"]:
     metrics = metrics[metrics["origin"].isin(filters["origin"])]
@@ -37,18 +36,7 @@ if metrics[metric].isna().all():
     st.info(f"No {m['label'].lower()} values for the current filters (HMMER has no identity).")
     st.stop()
 
-st.subheader(f"{m['label']} by country")
-st.caption(
-    m["help"]
-    + {
-        "relative": " Uses each sample's total over its crop's allergens, averaged over the"
-        " country's samples.",
-        "copies": " Summed over the crop's allergens and averaged over the country's samples."
-        " Wheat carries more copies than other crops, so pick one crop or use relative copies"
-        " to compare countries fairly.",
-        "identity": " Averaged over the crop's allergens and the country's samples.",
-    }[metric]
-)
+st.subheader(f"{m['label']} by country", help=m["country"])
 by_country = summarize(metrics, metric, ["country", "country_iso3"])
 is_us = by_country["country_iso3"] == "USA"
 hover = (
@@ -98,8 +86,7 @@ allergens["allergen"] = allergens["iuis_name"] + "<br>" + allergens["source_food
 allergen_order = allergens.sort_values(["source_food", "iuis_name"])["allergen"].tolist()
 hits = hits.merge(allergens[["iuis_name", "allergen"]], on="iuis_name")
 
-st.subheader(f"{m['label']} by allergen")
-st.caption(m["help"] + " Averaged over samples of the allergen's own crop.")
+st.subheader(f"{m['label']} by allergen", help=m["allergen"])
 by_allergen = summarize(metrics, metric, ["crop", "origin", "iuis_name"]).merge(
     allergens, on="iuis_name"
 )

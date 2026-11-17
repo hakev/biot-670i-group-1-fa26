@@ -97,24 +97,34 @@ def apply_filters(df: pd.DataFrame, filters: dict) -> pd.DataFrame:
     return df[mask]
 
 
+# "help" explains the metric in the sidebar. "country" and "allergen" are the map and bar
+# chart tooltips.
 METRICS = {
     "relative": {
-        "label": "Relative copies",
-        "axis": "Copies vs. crop average (×)",
-        "help": "Copy number divided by the average for the same crop, so 1.0 is typical and "
-        "crops can be compared with each other.",
+        "label": "Relative copy number",
+        "axis": "Copy number vs. crop average (×)",
+        "help": "Copy number as a multiple of the average for samples of the same crop.",
+        "country": "A sample's proteins matching its crop's allergens, divided by the crop's "
+        "average. 2.0 = twice a typical sample. Mean per country.",
+        "allergen": "A sample's proteins matching this allergen, divided by the crop's "
+        "average. 2.0 = twice a typical sample.",
         "format": ".2f",
     },
     "copies": {
         "label": "Copy number",
         "axis": "Matching proteins per sample",
-        "help": "Number of distinct proteins in a sample that match the allergen.",
+        "help": "How many of a sample's proteins match an allergen.",
+        "country": "Proteins per sample matching the crop's allergens. Mean per country.",
+        "allergen": "Proteins per sample matching this allergen.",
         "format": ".1f",
     },
     "identity": {
         "label": "Identity",
         "axis": "Best BLAST identity (%)",
-        "help": "Percent identity of the sample's closest BLAST match to the allergen.",
+        "help": "How closely a sample's best-matching protein resembles the allergen.",
+        "country": "% identity of each sample's closest BLAST match, averaged over "
+        "allergens. Mean per country.",
+        "allergen": "% identity of each sample's closest BLAST match to this allergen.",
         "format": ".1f",
     },
 }
@@ -133,10 +143,10 @@ def metric_picker() -> str:
 
 
 def sample_allergen_metrics(hits: pd.DataFrame) -> pd.DataFrame:
-    """One row per (sample, allergen) with copy number, relative copies, and best identity.
+    """One row per (sample, allergen) with copy number, relative copy number, and best identity.
 
     Only counts allergens from the sample's own crop, so a wheat sample's matches to a
-    soybean allergen's protein family don't count toward soybean. Relative copies compare
+    soybean allergen's protein family don't count toward soybean. Relative copy numbers compare
     each sample with every sample in `hits` of the same crop, so pass hits that haven't been
     filtered by origin or the local/imported comparison loses its baseline.
     """
