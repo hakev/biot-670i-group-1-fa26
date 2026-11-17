@@ -1,7 +1,8 @@
 -- Allergen Gene Tracker schema.
 --
--- Written for MySQL 8 (production), but kept to a portable subset so the same file also
--- builds the local SQLite dev database: no AUTO_INCREMENT, ENUM, or ENGINE clauses.
+-- Written for PostgreSQL (production, Aiven free tier), but kept to a portable subset so the
+-- same file also builds the local SQLite dev database (and would still work on MySQL): no
+-- SERIAL, AUTO_INCREMENT, ENUM, or engine-specific types.
 -- IDs are assigned by the loader (05_dashboard/etl). Statements are split on semicolons,
 -- so don't put semicolons inside comments.
 
@@ -46,11 +47,11 @@ CREATE TABLE hits (
     method               VARCHAR(16)  NOT NULL
         CHECK (method IN ('blastn', 'blastx', 'tblastn', 'blastp', 'hmmer')),
     query_id             VARCHAR(255),                  -- contig / transcript / read ID
-    pct_identity         DOUBLE,                        -- NULL for HMMER
-    coverage             DOUBLE,                        -- % of reference allergen covered
+    pct_identity         DOUBLE PRECISION,              -- NULL for HMMER
+    coverage             DOUBLE PRECISION,              -- % of reference allergen covered
     alignment_length     INTEGER,
-    evalue               DOUBLE       NOT NULL,
-    bitscore             DOUBLE,
+    evalue               DOUBLE PRECISION NOT NULL,
+    bitscore             DOUBLE PRECISION,
     passes_threshold     BOOLEAN      NOT NULL,         -- per thresholds documented in 03_screening
     review_flags         VARCHAR(255)                   -- e.g. 'VERIFY_ALLERGEN_STATUS', '' if none
 );
@@ -60,8 +61,8 @@ CREATE TABLE variants (
     hit_id               INTEGER      NOT NULL REFERENCES hits (hit_id),
     ref_position         INTEGER      NOT NULL,         -- 1-based position on the reference protein
                                                         -- (insertions go after it, 0 = before 1)
-    ref_residue          VARCHAR(64),                   -- '' for insertions
-    alt_residue          VARCHAR(64),                   -- '' for deletions
+    ref_residue          VARCHAR(1000),                -- '' for insertions
+    alt_residue          VARCHAR(1000),                -- '' for deletions
     variant_type         VARCHAR(16)  NOT NULL
         CHECK (variant_type IN ('substitution', 'insertion', 'deletion'))
 );

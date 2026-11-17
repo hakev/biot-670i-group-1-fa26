@@ -2,19 +2,21 @@
 
 **Pixi env:** `pixi shell -e dashboard`
 
-A Streamlit app that reads the integrated results from MySQL and lets you explore them by crop, origin (local vs. imported), and allergen.
+A Streamlit app that reads the integrated results from Postgres and lets you explore them by crop, origin (local vs. imported), and allergen.
 
 ```bash
-phase handoff TSVs ──etl/load.py──▶ MySQL ──▶ Streamlit app (Cloud Run)
+Part3_BLAST_HMMER/ ──etl/load.py──▶ Postgres (Aiven) ──▶ Streamlit app (Cloud Run)
 ```
 
 ## Layout
 
 | Path | What |
 | --- | --- |
-| `app/Home.py` | The dashboard: map, detection rates, and sequence identity, local vs. imported |
+| `app/Home.py` | The dashboard: map, copy number or identity by allergen, and sequence identity, local vs. imported |
 | `app/data.py` | Database queries, shared sidebar filters, colors |
-| `etl/load.py` | Creates the schema and (eventually) loads the handoff files into MySQL |
+| `etl/load.py` | Creates the schema and loads real results into the database |
+| `etl/part3.py` | Reads and cross-checks Bash's Part 3 files |
+| `etl/reference.py` | Allergen metadata from Phase 1 |
 | `etl/fake_data.py` | Generates fake demo data so the app can be built before real results exist |
 
 ## Commands
@@ -25,17 +27,19 @@ phase handoff TSVs ──etl/load.py──▶ MySQL ──▶ Streamlit app (Clo
 | `pixi run app` | Run the app locally at [http://localhost:8501](http://localhost:8501) |
 | `pixi run lint` | Check style with ruff |
 | `pixi run init-db` | Create the tables in the database `DATABASE_URL` points to |
-| `pixi run load-db` | Load real results (not implemented yet) |
+| `pixi run load-db` | Replace all rows with Bash's Part 3 results (`--recreate` after schema changes) |
 
 ## Which database it uses
 
-The app reads `DATABASE_URL`, a [SQLAlchemy URL](https://docs.sqlalchemy.org/en/20/core/engines.html#database-urls). If it's unset, the app uses the local fake-data SQLite file and shows a "fake demo data" banner.
+The app reads `DATABASE_URL`, a [SQLAlchemy URL](https://docs.sqlalchemy.org/en/20/core/engines.html#database-urls). If it's unset, the app uses the local fake-data SQLite file and shows a "fake data" banner.
 
 ```bash
-DATABASE_URL='mysql+pymysql://USER:PASS@HOST:PORT/DBNAME' pixi run app
+DATABASE_URL='postgresql+psycopg://USER:PASS@HOST:PORT/defaultdb?sslmode=require' pixi run app
 ```
 
-Keep queries to plain SQL that runs on both SQLite and MySQL. The schema lives in [`db/schema.sql`](../db/schema.sql).
+Never commit this URL. Ask Rohan for it, and set it in your shell only.
+
+Keep queries to plain SQL that runs on both SQLite and Postgres. The schema lives in [`db/schema.sql`](../db/schema.sql).
 
 ## Deploying to Cloud Run
 
@@ -53,4 +57,4 @@ The repo-root `Dockerfile` builds the `dashboard` pixi environment into a contai
    - Request timeout 3600 s
    - **Session affinity** on (Streamlit keeps a WebSocket open per browser tab)
 4. **Artifact Registry → the `cloud-run-source-deploy` repo → Cleanup policies:** keep the most recent 2 versions, so old images don't pile up past the free storage allowance.
-5. When the hosted MySQL exists: put its URL in **Secret Manager** and expose it to the service as the `DATABASE_URL` environment variable. Until then the container serves the baked-in fake data.
+5. Put the read-only database URL in **Secret Manager** and expose it to the service as the `DATABASE_URL` environment variable. Without it, the container serves the baked-in fake data.

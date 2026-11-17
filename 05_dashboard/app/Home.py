@@ -90,7 +90,7 @@ fig.update_geos(
     lataxis_range=[-60, 85],
 )
 fig.update_layout(height=480, margin={"l": 0, "r": 0, "t": 0, "b": 0})
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 # Allergen axis labels show the allergen's crop underneath, grouped by crop.
 allergens = hits[["iuis_name", "source_food"]].drop_duplicates()
@@ -120,7 +120,7 @@ fig.update_traces(
     marker_line_width=0,
 )
 fig.update_layout(xaxis_tickangle=0, bargap=0.3, bargroupgap=0.05)
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 st.subheader("Sequence identity of BLAST matches")
 fig = px.box(
@@ -139,6 +139,6 @@ fig.update_traces(
     hoveron="points",
     hovertemplate="%{customdata[0]} (%{customdata[1]})<br>%{y:.1f}% identity<extra></extra>",
 )
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 footer()

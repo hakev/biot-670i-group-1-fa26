@@ -1,14 +1,15 @@
 # Database
 
-[`schema.sql`](schema.sql) defines the MySQL database that backs the dashboard.
+[`schema.sql`](schema.sql) defines the database that backs the dashboard.
 
-- **Production:** a hosted MySQL 8 instance (free tier, e.g. Aiven or TiDB Cloud). The app connects with a read-only user.
+- **Production:** a free Aiven PostgreSQL service (Aiven's MySQL is no longer free). The schema sticks to SQL that also runs on MySQL. The app should connect with a read-only user.
+- **Connection URL:** `postgresql+psycopg://USER:PASS@HOST:PORT/defaultdb?sslmode=require`. Never commit it.
 - **Local dev:** the same schema in a SQLite file, filled with fake data by `pixi run fake-db`.
 
 Create the tables in an empty database with:
 
 ```bash
-DATABASE_URL='mysql+pymysql://USER:PASS@HOST:PORT/DBNAME?ssl_verify_cert=true' pixi run init-db
+DATABASE_URL='postgresql+psycopg://...' pixi run init-db
 ```
 
 ## Loading real results
@@ -16,7 +17,8 @@ DATABASE_URL='mysql+pymysql://USER:PASS@HOST:PORT/DBNAME?ssl_verify_cert=true' p
 Phases 3 and 4 are loaded straight from Bash's `Part3_BLAST_HMMER/` folder by [`05_dashboard/etl/part3.py`](../05_dashboard/etl/part3.py), which checks that his candidate, variant, and geography files agree before anything is written. Allergens come from the Phase 1 metadata in `05_dashboard/etl/reference.py`.
 
 ```bash
-DATABASE_URL='mysql+pymysql://...' pixi run load-db                       # replace all rows
+DATABASE_URL='postgresql+psycopg://...' pixi run load-db             # replace all rows
+DATABASE_URL='postgresql+psycopg://...' pixi run load-db --recreate  # after schema.sql changes
 cd 05_dashboard && pixi run -e dashboard python -m etl.load --sqlite data/real.sqlite  # local file
 ```
 
