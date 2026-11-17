@@ -11,7 +11,18 @@ Create the tables in an empty database with:
 DATABASE_URL='mysql+pymysql://USER:PASS@HOST:PORT/DBNAME?ssl_verify_cert=true' pixi run init-db
 ```
 
-## Handoff files (data contract)
+## Loading real results
+
+Phases 3 and 4 are loaded straight from Bash's `Part3_BLAST_HMMER/` folder by [`05_dashboard/etl/part3.py`](../05_dashboard/etl/part3.py), which checks that his candidate, variant, and geography files agree before anything is written. Allergens come from the Phase 1 metadata in `05_dashboard/etl/reference.py`.
+
+```bash
+DATABASE_URL='mysql+pymysql://...' pixi run load-db                       # replace all rows
+cd 05_dashboard && pixi run -e dashboard python -m etl.load --sqlite data/real.sqlite  # local file
+```
+
+## Handoff files (original proposal)
+
+The proposal below predates Bash's results and isn't used by the loader right now. Samples currently come from Bash's geography summary, so Kevin's sample metadata (collection year, platform, cultivar) isn't loaded yet.
 
 Each phase drops a tab-separated file that the loader (`05_dashboard/etl/load.py`) reads into one table. Column names match the table columns in `schema.sql`; leave out the ID columns and use accessions/names to link rows instead.
 

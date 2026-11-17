@@ -1,46 +1,59 @@
-"""Load the phase handoff files into the dashboard database.
+"""Load the team's real results into the dashboard database.
 
-    pixi run init-db   # create tables/views in an empty database (DATABASE_URL)
-    pixi run load-db   # load the handoff TSVs (not implemented yet)
+    pixi run init-db                          # create tables/views in an empty DATABASE_URL
+    pixi run load-db                          # replace all rows in DATABASE_URL
+    python -m etl.load --sqlite data/real.sqlite  # write a fresh local SQLite file instead
 
-The handoff files and their columns are described in db/README.md.
+Phase 3/4 results are read straight from Bash's Part3_BLAST_HMMER/ folder (see etl/part3.py).
+Allergens come from the Phase 1 metadata in etl/reference.py.
 """
 
 import argparse
+from pathlib import Path
 from typing import cast
 
+import pandas as pd
 from etl.db import REPO_ROOT, apply_schema, get_engine
+from etl.part3 import read_part3
+from sqlalchemy import Engine, text
 
-HANDOFF_FILES = {
-    "allergens": REPO_ROOT / "01_allergen_reference" / "allergens.tsv",
-    "samples": REPO_ROOT / "02_crop_data" / "samples.tsv",
-    "hits": REPO_ROOT / "03_screening" / "hits.tsv",
-    "variants": REPO_ROOT / "04_variants" / "variants.tsv",
-}
+PART3_DIR = REPO_ROOT / "Part3_BLAST_HMMER"
+LOAD_ORDER = ["allergens", "samples", "hits", "variants"]
 
 
-def load_all(engine) -> None:
-    # TODO(Rohan): once the handoff formats are agreed, read each TSV, assign IDs, map
-    # accession/iuis_name/hit_key to foreign keys, and insert in dependency order
-    # (allergens, samples, hits, variants).
-    missing = [str(p.relative_to(REPO_ROOT)) for p in HANDOFF_FILES.values() if not p.exists()]
-    raise NotImplementedError(
-        "Loading real results isn't implemented yet. Missing handoff files: " + ", ".join(missing)
-    )
+def load_tables(engine: Engine, tables: dict[str, pd.DataFrame]) -> None:
+    """Replace every row in one transaction, so a failed load leaves the old data in place."""
+    with engine.begin() as conn:
+        for name in reversed(LOAD_ORDER):
+            conn.execute(text(f"DELETE FROM {name}"))
+        for name in LOAD_ORDER:
+            tables[name].to_sql(name, conn, if_exists="append", index=False, chunksize=1000)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=cast(str, __doc__).splitlines()[0])
     parser.add_argument("--init-only", action="store_true", help="only create the schema")
+    parser.add_argument("--part3-dir", type=Path, default=PART3_DIR, help="Bash's Part 3 folder")
+    parser.add_argument("--sqlite", type=Path, help="write a fresh SQLite file at this path")
     args = parser.parse_args()
 
-    engine = get_engine()
+    if args.sqlite:
+        args.sqlite.parent.mkdir(parents=True, exist_ok=True)
+        args.sqlite.unlink(missing_ok=True)
+        engine = get_engine(f"sqlite:///{args.sqlite}")
+        apply_schema(engine)
+    else:
+        engine = get_engine()
     print(f"Database: {engine.url.render_as_string(hide_password=True)}")
     if args.init_only:
-        apply_schema(engine)
+        if not args.sqlite:
+            apply_schema(engine)
         print("Schema created.")
         return
-    load_all(engine)
+
+    tables = read_part3(args.part3_dir)
+    load_tables(engine, tables)
+    print("Loaded " + ", ".join(f"{len(df)} {name}" for name, df in tables.items()))
 
 
 if __name__ == "__main__":

@@ -26,13 +26,14 @@ def database_url() -> str:
 
 
 def using_dev_db() -> bool:
-    return database_url().startswith("sqlite")
+    return database_url() == f"sqlite:///{DEV_DB_PATH}"
 
 
 def setup_page() -> None:
     st.set_page_config(page_title="Allergen Gene Tracker", layout="wide")
     st.title("Allergen Gene Tracker: local vs. imported")
-    if using_dev_db():
+    # The fake-data generator gives every sample a "FAKE..." accession.
+    if load_samples()["accession"].str.startswith("FAKE").any():
         st.warning("Showing **fake data** from the dev database.", icon="🧪")
 
 
