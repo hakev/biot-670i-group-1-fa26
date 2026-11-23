@@ -59,6 +59,10 @@ def load_samples() -> pd.DataFrame:
     return _query("SELECT * FROM samples")
 
 
+def load_allergens() -> pd.DataFrame:
+    return _query("SELECT * FROM allergens")
+
+
 def sidebar_filters(hits: pd.DataFrame) -> dict:
     """Render the sidebar filters and return the selections."""
     with st.sidebar:
@@ -79,7 +83,7 @@ def sidebar_filters(hits: pd.DataFrame) -> dict:
                 "Only matches passing thresholds", value=True, key="f_pass"
             ),
         }
-        st.caption("Leave a filter empty to include everything.")
+        st.caption("Empty means everything. Filters apply to the first three tabs.")
     return filters
 
 
@@ -104,8 +108,8 @@ METRICS = {
         "label": "Relative copy number",
         "axis": "Copy number vs. crop average (×)",
         "help": "Copy number as a multiple of the average for samples of the same crop.",
-        "country": "A sample's distinct proteins matching its crop's allergens, divided by the crop's "
-        "average. 2.0 = twice a typical sample. Mean per country.",
+        "country": "A sample's distinct proteins matching its crop's allergens, divided by "
+        "the crop's average. 2.0 = twice a typical sample. Mean per country.",
         "allergen": "A sample's distinct proteins matching this allergen, divided by the crop's "
         "average. 2.0 = twice a typical sample.",
         "format": ".2f",
@@ -131,26 +135,38 @@ METRICS = {
 
 
 def metric_picker() -> str:
-    """Sidebar control for the metric shown on the map and bar chart."""
-    with st.sidebar:
-        return st.radio(
-            "Metric",
-            list(METRICS),
-            format_func=lambda m: METRICS[m]["label"],
-            key="f_metric",
-            help="\n\n".join(f"**{m['label']}:** {m['help']}" for m in METRICS.values()),
-        )
+    """Control for the metric shown on the Overview map and bar chart."""
+    return st.radio(
+        "Metric",
+        list(METRICS),
+        format_func=lambda m: METRICS[m]["label"],
+        key="f_metric",
+        horizontal=True,
+        help="\n\n".join(f"**{m['label']}:** {m['help']}" for m in METRICS.values()),
+    )
+
+
+def with_protein_key(hits: pd.DataFrame) -> pd.DataFrame:
+    """Add a `protein` key for counting. Identical sequences in one sample, usually isoform
+    records of the same gene, share one key so they count once."""
+    return hits.assign(protein=hits["sequence_hash"].fillna(hits["query_id"]))
 
 
 def own_crop_hits(hits: pd.DataFrame) -> pd.DataFrame:
     """Hits to allergens of the sample's own crop, with a `protein` key for counting.
 
     Matches to another crop's allergen (e.g. a peanut protein in the same family as a soybean
-    allergen) are dropped. Identical sequences in one sample, usually isoform records of the
-    same gene, share one `protein` key so they count once.
+    allergen) are dropped. Those are shown on the Related allergens tab instead.
     """
-    own = hits[hits["crop"] == hits["source_food"]]
-    return own.assign(protein=own["sequence_hash"].fillna(own["query_id"]))
+    return with_protein_key(hits[hits["crop"] == hits["source_food"]])
+
+
+def allergen_labels(hits: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
+    """Axis labels with the allergen's crop underneath, and their order (grouped by crop)."""
+    allergens = hits[["iuis_name", "source_food"]].drop_duplicates()
+    allergens["allergen"] = allergens["iuis_name"] + "<br>" + allergens["source_food"]
+    order = allergens.sort_values(["source_food", "iuis_name"])["allergen"].tolist()
+    return allergens, order
 
 
 def sample_allergen_metrics(hits: pd.DataFrame) -> pd.DataFrame:

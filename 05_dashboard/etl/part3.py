@@ -10,6 +10,9 @@ Reads three of his files as they are, without asking for a new format:
 - data/Filtered_Candidate_Proteins_*.fasta: candidate protein sequences, hashed so the
   dashboard can count identical sequences (isoform records of one gene) once.
 
+Cultivar, submitter, and study for each assembly come from etl/ncbi_assemblies.tsv (see
+etl/ncbi.py).
+
 One assembly becomes one sample. Each candidate becomes one `blastp` hit (when it has BLAST
 evidence) and one `hmmer` hit, both pointing at the candidate's assigned reference allergen.
 """
@@ -24,6 +27,8 @@ from etl.reference import ALLERGEN_COLUMNS, ALLERGENS, CROP_SPECIES
 EVALUE_MAX = 1e-5
 HMMER_COVERAGE_MIN = 80.0
 BLAST_PASS_CATEGORIES = {"HIGH_BLAST_SIMILARITY", "MODERATE_BLAST_SIMILARITY"}
+
+NCBI_PATH = Path(__file__).with_name("ncbi_assemblies.tsv")
 
 COUNTRY_ISO3 = {
     "United States": "USA",
@@ -90,8 +95,12 @@ def read_part3(part3_dir: Path) -> dict[str, pd.DataFrame]:
     unknown_refs = set(variants["protein_accession"]) - set(allergen_id.index)
     _check(failures, not unknown_refs, f"References not in the allergen table: {unknown_refs}")
 
-    # --- samples: one per assembly ---
+    # --- samples: one per assembly, plus NCBI details ---
     geo[["crop", "country"]] = geo[["crop", "reported_country"]]
+    ncbi = pd.read_csv(NCBI_PATH, sep="\t", dtype=str).set_index("accession")
+    missing_ncbi = set(geo["assembly_accession"]) - set(ncbi.index)
+    _check(failures, not missing_ncbi, f"Run etl/ncbi.py; no NCBI details for {missing_ncbi}")
+    ncbi = ncbi.reindex(geo["assembly_accession"])
     unknown_countries = set(geo["country"]) - set(COUNTRY_ISO3)
     _check(failures, not unknown_countries, f"Add ISO3 codes for: {unknown_countries}")
     samples = pd.DataFrame(
@@ -99,10 +108,11 @@ def read_part3(part3_dir: Path) -> dict[str, pd.DataFrame]:
             "sample_id": range(1, len(geo) + 1),
             "accession": geo["assembly_accession"],
             "biosample": geo["biosample"],
-            "study_accession": None,
+            "study_accession": ncbi["bioproject"].values,
             "crop": geo["crop"].str.lower(),
             "species": geo["crop"].str.lower().map(CROP_SPECIES),
-            "cultivar": None,
+            "cultivar": ncbi["cultivar"].values,
+            "submitter": ncbi["submitter"].values,
             "country": geo["country"],
             "country_iso3": geo["country"].map(COUNTRY_ISO3),
             "location": geo["reported_location"],
