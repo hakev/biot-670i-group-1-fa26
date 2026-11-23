@@ -64,10 +64,6 @@ def allergens(allergens: pd.DataFrame) -> None:
 
 
 def samples(samples: pd.DataFrame) -> None:
-    st.caption(
-        "Published crop genomes from NCBI. Country is as reported to NCBI, often where the "
-        "genome was sequenced, which isn't always where the variety is grown."
-    )
     table = pd.DataFrame(
         {
             "Crop": samples["crop"],
@@ -116,11 +112,4 @@ def methods(hits: pd.DataFrame, n_samples: int) -> None:
         "| BLAST, near-identical | ≥90% | ≥80% of the allergen | ≤10⁻⁵ |\n"
         "| BLAST, similar | 70–90% | ≥80% of the allergen | ≤10⁻⁵ |\n"
         "| HMMER only | — | ≥80% of the family profile | ≤10⁻⁵ |"
-    )
-
-    st.subheader("How the charts count")
-    st.markdown(
-        "- Overview and Closeness count only matches to the sample's own crop.\n"
-        "- Related allergens shows matches in every crop.\n"
-        "- Local means sequenced in the U.S.; imported means anywhere else."
     )

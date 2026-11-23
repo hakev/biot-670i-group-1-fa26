@@ -15,9 +15,9 @@ def render(hits_all: pd.DataFrame, samples_all: pd.DataFrame, filters: dict) -> 
 
     st.subheader(
         "Where each allergen's relatives show up",
-        help="Distinct proteins per sample matching each allergen, by the crop they were found "
-        "in. Off-crop matches share a protein family, which can mean cross-reactivity but "
-        "doesn't prove it.",
+        help="How many genes per sample resemble each allergen, by the crop they turned up "
+        "in. A hit in another crop means a related protein, which sometimes, but not always, "
+        "causes a cross-reaction.",
     )
 
     per_sample = (
@@ -52,11 +52,11 @@ def render(hits_all: pd.DataFrame, samples_all: pd.DataFrame, filters: dict) -> 
         zmin=0,
         zmax=off_crop.max() if not off_crop.empty else None,
         color_continuous_scale=["#ffffff", *SEQUENTIAL_ORANGE],
-        labels={"x": "Found in", "y": "Allergen (source crop)", "color": "Proteins per sample"},
+        labels={"x": "Found in", "y": "Allergen (source crop)", "color": "Genes per sample"},
     )
     fig.update_traces(
         customdata=[[f] * len(crops) for f in family],
-        hovertemplate="%{y} in %{x}: %{z:.1f} proteins per sample<br>"
+        hovertemplate="%{y} in %{x}: %{z:.1f} genes per sample<br>"
         "Family: %{customdata}<extra></extra>",
     )
     fig.update_xaxes(side="top", title=None)

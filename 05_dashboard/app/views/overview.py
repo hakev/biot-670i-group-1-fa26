@@ -115,8 +115,8 @@ def _by_allergen(
 
 def _identity_box(hits: pd.DataFrame, order: list[str]) -> None:
     st.subheader(
-        "Sequence identity of BLAST matches",
-        help="Each point is a distinct protein matching an allergen from its sample's own crop.",
+        "Similarity of each match",
+        help="Each point is one allergen-like gene, by its percent identity to the known allergen.",
     )
     box_hits = (
         own_crop_hits(hits)
@@ -132,11 +132,11 @@ def _identity_box(hits: pd.DataFrame, order: list[str]) -> None:
         category_orders={"origin": ORIGIN_ORDER, "allergen": order},
         points="all",
         custom_data=["accession", "country"],
-        labels={"allergen": "Allergen", "pct_identity": "Identity (%)", "origin": "Origin"},
+        labels={"allergen": "Allergen", "pct_identity": "Similarity (%)", "origin": "Origin"},
     )
     fig.update_layout(xaxis_tickangle=0)
     fig.update_traces(
         hoveron="points",
-        hovertemplate="%{customdata[0]} (%{customdata[1]})<br>%{y:.1f}% identity<extra></extra>",
+        hovertemplate="%{customdata[0]} (%{customdata[1]})<br>%{y:.1f}% similar<extra></extra>",
     )
     st.plotly_chart(fig, width="stretch")

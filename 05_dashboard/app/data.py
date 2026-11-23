@@ -83,7 +83,9 @@ def sidebar_filters(hits: pd.DataFrame) -> dict:
                 "Only matches passing thresholds", value=True, key="f_pass"
             ),
         }
-        st.caption("Empty means everything. Filters apply to the first three tabs.")
+        st.caption(
+            "Empty means everything. Filters apply to Overview, Related allergens, and Closeness."
+        )
     return filters
 
 
@@ -105,30 +107,30 @@ def apply_filters(df: pd.DataFrame, filters: dict) -> pd.DataFrame:
 # chart tooltips.
 METRICS = {
     "relative": {
-        "label": "Relative copy number",
-        "axis": "Copy number vs. crop average (×)",
-        "help": "Copy number as a multiple of the average for samples of the same crop.",
-        "country": "A sample's distinct proteins matching its crop's allergens, divided by "
-        "the crop's average. 2.0 = twice a typical sample. Mean per country.",
-        "allergen": "A sample's distinct proteins matching this allergen, divided by the crop's "
-        "average. 2.0 = twice a typical sample.",
+        "label": "Allergen gene abundance",
+        "axis": "Allergen genes (× crop average)",
+        "help": "Allergen-like genes in a sample, compared with a typical sample of its crop.",
+        "country": "How many allergen-like genes a sample has, compared with a typical sample "
+        "of the same crop. 1.0 = typical, 2.0 = twice as many. Mean per country.",
+        "allergen": "How many genes like this allergen a sample has, compared with a typical "
+        "sample of the same crop. 1.0 = typical, 2.0 = twice as many.",
         "format": ".2f",
     },
     "copies": {
-        "label": "Copy number",
-        "axis": "Matching proteins per sample",
-        "help": "How many of a sample's proteins match an allergen.",
-        "country": "Distinct proteins per sample matching the crop's allergens. Mean per country.",
-        "allergen": "Distinct proteins per sample matching this allergen.",
+        "label": "Allergen gene count",
+        "axis": "Allergen-like genes per sample",
+        "help": "How many allergen-like genes a sample has.",
+        "country": "Allergen-like genes per sample, for the crop's allergens. Mean per country.",
+        "allergen": "Genes like this allergen per sample.",
         "format": ".1f",
     },
     "identity": {
-        "label": "Identity",
-        "axis": "Best BLAST identity (%)",
-        "help": "How closely a sample's best-matching protein resembles the allergen.",
-        "country": "% identity of each sample's closest BLAST match, averaged over "
-        "allergens. Mean per country.",
-        "allergen": "% identity of each sample's closest BLAST match to this allergen.",
+        "label": "Similarity",
+        "axis": "Similarity to the allergen (%)",
+        "help": "How closely a sample's best match resembles the known allergen.",
+        "country": "Percent identity of each sample's closest match to the known allergens. "
+        "Mean per country.",
+        "allergen": "Percent identity of each sample's closest match to this allergen.",
         "format": ".1f",
     },
 }
