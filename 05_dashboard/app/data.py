@@ -104,9 +104,9 @@ METRICS = {
         "label": "Relative copy number",
         "axis": "Copy number vs. crop average (×)",
         "help": "Copy number as a multiple of the average for samples of the same crop.",
-        "country": "A sample's proteins matching its crop's allergens, divided by the crop's "
+        "country": "A sample's distinct proteins matching its crop's allergens, divided by the crop's "
         "average. 2.0 = twice a typical sample. Mean per country.",
-        "allergen": "A sample's proteins matching this allergen, divided by the crop's "
+        "allergen": "A sample's distinct proteins matching this allergen, divided by the crop's "
         "average. 2.0 = twice a typical sample.",
         "format": ".2f",
     },
@@ -114,8 +114,8 @@ METRICS = {
         "label": "Copy number",
         "axis": "Matching proteins per sample",
         "help": "How many of a sample's proteins match an allergen.",
-        "country": "Proteins per sample matching the crop's allergens. Mean per country.",
-        "allergen": "Proteins per sample matching this allergen.",
+        "country": "Distinct proteins per sample matching the crop's allergens. Mean per country.",
+        "allergen": "Distinct proteins per sample matching this allergen.",
         "format": ".1f",
     },
     "identity": {
@@ -142,6 +142,17 @@ def metric_picker() -> str:
         )
 
 
+def own_crop_hits(hits: pd.DataFrame) -> pd.DataFrame:
+    """Hits to allergens of the sample's own crop, with a `protein` key for counting.
+
+    Matches to another crop's allergen (e.g. a peanut protein in the same family as a soybean
+    allergen) are dropped. Identical sequences in one sample, usually isoform records of the
+    same gene, share one `protein` key so they count once.
+    """
+    own = hits[hits["crop"] == hits["source_food"]]
+    return own.assign(protein=own["sequence_hash"].fillna(own["query_id"]))
+
+
 def sample_allergen_metrics(hits: pd.DataFrame) -> pd.DataFrame:
     """One row per (sample, allergen) with copy number, relative copy number, and best identity.
 
@@ -150,11 +161,11 @@ def sample_allergen_metrics(hits: pd.DataFrame) -> pd.DataFrame:
     each sample with every sample in `hits` of the same crop, so pass hits that haven't been
     filtered by origin or the local/imported comparison loses its baseline.
     """
-    own = hits[hits["crop"] == hits["source_food"]]
+    own = own_crop_hits(hits)
     keys = ["sample_id", "accession", "crop", "country", "country_iso3", "origin", "iuis_name"]
     out = (
         own.groupby(keys)
-        .agg(copies=("query_id", "nunique"), identity=("pct_identity", "max"))
+        .agg(copies=("protein", "nunique"), identity=("pct_identity", "max"))
         .reset_index()
     )
     out["relative"] = out["copies"] / out.groupby(["crop", "iuis_name"])["copies"].transform("mean")

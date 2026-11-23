@@ -22,7 +22,11 @@ python = "3.12.*"
 
 # --- Phase 3: BLAST/HMMER screening ---
 [tool.pixi.feature.screening.dependencies]
-# e.g. blast, hmmer
+blast = ">=2.17.0,<3"
+hmmer = ">=3.4,<4"
+mafft = ">=7.526,<8"
+biopython = ">=1.88,<2"
+pandas = ">=3.1.1,<4"
 
 # --- Phase 4: variant and regional analysis ---
 [tool.pixi.feature.variants.dependencies]

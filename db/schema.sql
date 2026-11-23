@@ -53,7 +53,8 @@ CREATE TABLE hits (
     evalue               DOUBLE PRECISION NOT NULL,
     bitscore             DOUBLE PRECISION,
     passes_threshold     BOOLEAN      NOT NULL,         -- per thresholds documented in 03_screening
-    review_flags         VARCHAR(255)                   -- e.g. 'VERIFY_ALLERGEN_STATUS', '' if none
+    review_flags         VARCHAR(255),                  -- e.g. 'VERIFY_ALLERGEN_STATUS', '' if none
+    sequence_hash        CHAR(32)                       -- MD5 of the matched protein sequence
 );
 
 CREATE TABLE variants (
@@ -75,7 +76,7 @@ CREATE INDEX idx_variants_hit ON variants (hit_id);
 CREATE VIEW v_hits AS
 SELECT
     h.hit_id, h.method, h.query_id, h.pct_identity, h.coverage, h.alignment_length,
-    h.evalue, h.bitscore, h.passes_threshold, h.review_flags,
+    h.evalue, h.bitscore, h.passes_threshold, h.review_flags, h.sequence_hash,
     s.sample_id, s.accession, s.biosample, s.crop, s.country, s.country_iso3, s.origin,
     s.seq_type,
     a.allergen_id, a.iuis_name, a.protein_name, a.protein_family, a.source_food

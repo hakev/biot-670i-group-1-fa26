@@ -10,6 +10,7 @@ from data import (
     footer,
     load_hits,
     metric_picker,
+    own_crop_hits,
     sample_allergen_metrics,
     setup_page,
     sidebar_filters,
@@ -109,9 +110,17 @@ fig.update_traces(
 fig.update_layout(xaxis_tickangle=0, bargap=0.3, bargroupgap=0.05)
 st.plotly_chart(fig, width="stretch")
 
-st.subheader("Sequence identity of BLAST matches")
+st.subheader(
+    "Sequence identity of BLAST matches",
+    help="Each point is a distinct protein matching an allergen from its sample's own crop.",
+)
+box_hits = (
+    own_crop_hits(hits)
+    .dropna(subset=["pct_identity"])
+    .drop_duplicates(["sample_id", "iuis_name", "protein"])
+)
 fig = px.box(
-    hits.dropna(subset=["pct_identity"]),
+    box_hits,
     x="allergen",
     y="pct_identity",
     color="origin",

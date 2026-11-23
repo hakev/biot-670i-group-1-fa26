@@ -7,11 +7,14 @@ Reads three of his files as they are, without asking for a new format:
 - results/Protein_Variants_Quality_Reviewed_*.csv: the allergen reference each candidate
   was aligned to, its review flags, and its substitutions/insertions/deletions.
 - results/Geographic_Candidate_Summary_*.csv: country of origin for each assembly.
+- data/Filtered_Candidate_Proteins_*.fasta: candidate protein sequences, hashed so the
+  dashboard can count identical sequences (isoform records of one gene) once.
 
 One assembly becomes one sample. Each candidate becomes one `blastp` hit (when it has BLAST
 evidence) and one `hmmer` hit, both pointing at the candidate's assigned reference allergen.
 """
 
+import hashlib
 import re
 from pathlib import Path
 
@@ -69,6 +72,9 @@ def read_part3(part3_dir: Path) -> dict[str, pd.DataFrame]:
         keep_default_na=False,
     )
     geo = pd.read_csv(_latest(part3_dir / "results", "Geographic_Candidate_Summary_*.csv"))
+    sequence_hash = _read_sequence_hashes(
+        _latest(part3_dir / "data", "Filtered_Candidate_Proteins_*.fasta")
+    )
 
     failures: list[str] = []
 
@@ -135,6 +141,9 @@ def read_part3(part3_dir: Path) -> dict[str, pd.DataFrame]:
     _check(failures, mismatched.empty, f"Candidate counts differ from geography summary for "
            f"{list(mismatched.index)}")  # fmt: skip
 
+    missing_seqs = sum((a, p) not in sequence_hash for a, p in merged[key].itertuples(index=False))
+    _check(failures, missing_seqs == 0, f"{missing_seqs} candidates missing from the FASTA")
+
     if failures:
         raise Part3Error("Part 3 files don't line up:\n- " + "\n- ".join(failures))
 
@@ -142,6 +151,7 @@ def read_part3(part3_dir: Path) -> dict[str, pd.DataFrame]:
         sample_id=accessions.map(sample_id).values,
         allergen_id=merged["protein_accession"].map(allergen_id).values,
         review_flags=merged["quality_flags"].replace("NONE", ""),
+        sequence_hash=[sequence_hash[k] for k in merged[key].itertuples(index=False)],
     )
 
     # --- hits: a blastp row (if any) and an hmmer row per candidate ---
@@ -154,6 +164,7 @@ def read_part3(part3_dir: Path) -> dict[str, pd.DataFrame]:
             "alignment_length": None,
             "bitscore": None,
             "review_flags": c.review_flags,
+            "sequence_hash": c.sequence_hash,
         }
         if c.detection_method == "both":
             hits.append(
@@ -206,6 +217,23 @@ def read_part3(part3_dir: Path) -> dict[str, pd.DataFrame]:
         raise Part3Error(f"Parsed {len(variants_out)} variant events, expected {expected_events}")
 
     return {"allergens": allergens, "samples": samples, "hits": hits, "variants": variants_out}
+
+
+def _read_sequence_hashes(fasta: Path) -> dict[tuple[str, str], str]:
+    """MD5 of each candidate's protein sequence, keyed by (assembly, protein accession).
+
+    Headers look like '>Peanut|SAMN..._strict|NP_001363136.1|...'.
+    """
+    seqs: dict[tuple[str, str], list[str]] = {}
+    current = None
+    for line in fasta.read_text().splitlines():
+        if line.startswith(">"):
+            fields = line[1:].split("|")
+            current = (fields[1], fields[2])
+            seqs[current] = []
+        elif current:
+            seqs[current].append(line.strip())
+    return {k: hashlib.md5("".join(v).encode()).hexdigest() for k, v in seqs.items()}
 
 
 def _parse_variants(subs: str, dels: str, ins: str) -> list[tuple[int, str, str, str]]:
