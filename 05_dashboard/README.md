@@ -12,11 +12,13 @@ Part3_BLAST_HMMER/ ──etl/load.py──▶ Postgres (Aiven) ──▶ Streaml
 
 | Path | What |
 | --- | --- |
-| `app/Home.py` | The dashboard: map, copy number or identity by allergen, and sequence identity, local vs. imported |
-| `app/data.py` | Database queries, shared sidebar filters, colors |
+| `app/Home.py` | Page setup, sidebar filters, and tabs |
+| `app/views/` | One module per tab: Overview, Related allergens, Closeness, and the provenance tabs (Allergens, Samples, Methods) |
+| `app/data.py` | Database queries, shared filters, metrics, colors |
 | `etl/load.py` | Creates the schema and loads real results into the database |
 | `etl/part3.py` | Reads and cross-checks Bash's Part 3 files |
 | `etl/reference.py` | Allergen metadata from Phase 1 |
+| `etl/ncbi.py`, `etl/ncbi_assemblies.tsv` | Variety, submitter, and BioProject for each genome, fetched once from NCBI |
 | `etl/fake_data.py` | Generates fake demo data so the app can be built before real results exist |
 
 ## Commands

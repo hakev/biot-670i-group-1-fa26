@@ -25,10 +25,11 @@ CREATE TABLE samples (
     sample_id            INTEGER      PRIMARY KEY,
     accession            VARCHAR(32)  NOT NULL UNIQUE,  -- SRA/ENA run or assembly accession
     biosample            VARCHAR(32),                   -- NCBI BioSample, e.g. 'SAMN08051159'
-    study_accession      VARCHAR(32),
+    study_accession      VARCHAR(32),                   -- e.g. NCBI BioProject 'PRJNA419393'
     crop                 VARCHAR(64)  NOT NULL,         -- 'corn', 'wheat', 'rice', ...
     species              VARCHAR(255),
     cultivar             VARCHAR(255),
+    submitter            VARCHAR(255),                  -- who sequenced it, per NCBI
     country              VARCHAR(64),
     country_iso3         CHAR(3),                       -- ISO 3166-1 alpha-3, used for maps
     location             VARCHAR(255),                  -- as reported, e.g. 'USA: Georgia'
@@ -76,10 +77,13 @@ CREATE INDEX idx_variants_hit ON variants (hit_id);
 CREATE VIEW v_hits AS
 SELECT
     h.hit_id, h.method, h.query_id, h.pct_identity, h.coverage, h.alignment_length,
-    h.evalue, h.bitscore, h.passes_threshold, h.review_flags, h.sequence_hash,
+    h.evalue, h.bitscore, h.passes_threshold, h.review_flags,
     s.sample_id, s.accession, s.biosample, s.crop, s.country, s.country_iso3, s.origin,
     s.seq_type,
-    a.allergen_id, a.iuis_name, a.protein_name, a.protein_family, a.source_food
+    a.allergen_id, a.iuis_name, a.protein_name, a.protein_family, a.source_food,
+    -- New columns go last, so Postgres can update the view in place (CREATE OR REPLACE)
+    -- without dropping it and losing the read-only user's access.
+    h.sequence_hash
 FROM hits h
 JOIN samples s ON s.sample_id = h.sample_id
 JOIN allergens a ON a.allergen_id = h.allergen_id;
