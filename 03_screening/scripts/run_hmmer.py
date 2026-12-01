@@ -5,7 +5,7 @@ import argparse
 import subprocess
 from pathlib import Path
 
-from paths import work_dir
+from paths import HMM_PROFILES, work_dir
 
 
 # Collect the input FASTA and options needed for this search.
@@ -30,7 +30,7 @@ def main():
         parser.error(f"Unexpected crop directory: {crop}")
 
     # Require all eight profiles so every assembly is screened consistently.
-    profiles_dir = project / "HMMER/Profiles"
+    profiles_dir = HMM_PROFILES
     profiles = sorted(profiles_dir.glob("*.hmm"))
 
     if len(profiles) != 8:

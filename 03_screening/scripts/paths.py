@@ -9,7 +9,7 @@ Inputs come from the repo:
   STRICT_PROTEINS_DIR to use a copy elsewhere, such as the team Drive's
   "03. Validated Protein FASTA" folder.
 
-Intermediate files (BLAST databases and results, HMM profiles and results, reports) go to
+Intermediate files (BLAST databases and results, HMMER results, reports) go to
 03_screening/work/, which git ignores. Set SCREENING_WORK_DIR, or pass --work-dir, to use
 another folder.
 """
@@ -25,6 +25,8 @@ DATA = SCREENING / "data"
 RESULTS = SCREENING / "results"
 REFERENCE_FASTA = DATA / "allergens_protein_clean.fasta"
 HOMOLOGS = REPO_ROOT / "01_allergen_reference" / "homologs"
+# The eight HMM profiles, built from HOMOLOGS by build_hmm_profiles.py.
+HMM_PROFILES = DATA / "hmm_profiles"
 
 _crop_data = Path(os.environ.get("CROP_DATA_DIR") or REPO_ROOT / "02_crop_data")
 STRICT_PROTEINS = Path(

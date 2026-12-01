@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from paths import STRICT_PROTEINS, work_dir
+from paths import HMM_PROFILES, STRICT_PROTEINS, work_dir
 
 
 def main():
@@ -26,7 +26,7 @@ def main():
     # Gather the validated protein assemblies and profiles for this batch.
     data = STRICT_PROTEINS
     profiles = sorted(
-        (root / "HMMER/Profiles").glob("*.hmm")
+        HMM_PROFILES.glob("*.hmm")
     )
     files = sorted(data.glob("*/*_strict.faa"))
     runner = Path(__file__).resolve().with_name("run_hmmer.py")

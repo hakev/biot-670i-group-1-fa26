@@ -30,7 +30,7 @@ causes an allergic reaction.
 
 | Script | Purpose |
 |---|---|
-| `build_hmm_profiles.py` | Builds the eight HMM profiles from the Phase 1 homolog sets (MAFFT, then hmmbuild). |
+| `build_hmm_profiles.py` | Builds the eight HMM profiles in `data/hmm_profiles/` from the Phase 1 homolog sets. |
 | `build_blast_db.py` | Builds a protein database from a validated crop FASTA. |
 | `run_blastp.py` | Runs one BLASTP search. |
 | `run_blastp_batch.py` | Coordinates BLASTP searches across assemblies. |
@@ -53,7 +53,8 @@ causes an allergic reaction.
 | Allergen reference proteins | `data/allergens_protein_clean.fasta` |
 | Homolog sets for the HMM profiles | [`01_allergen_reference/homologs/`](../01_allergen_reference/homologs) |
 | Strict protein FASTAs, `<Crop>/<assembly>_strict.faa` | `02_crop_data/final_deliverables/phase3_strict_proteins/`, written by [Phase 2's scripts](../02_crop_data). Set `STRICT_PROTEINS_DIR` to use another copy, such as the team Drive's `03. Validated Protein FASTA` folder. |
-| BLAST databases and results, HMM profiles and results, intermediate reports | `work/` (`BLAST/`, `HMMER/`, `Reports/`), ignored by git. Set `SCREENING_WORK_DIR` or pass `--work-dir` to use another folder. |
+| HMM profiles | `data/hmm_profiles/` |
+| BLAST databases and results, HMMER results, intermediate reports | `work/` (`BLAST/`, `HMMER/`, `Reports/`), ignored by git. Set `SCREENING_WORK_DIR` or pass `--work-dir` to use another folder. |
 | Final candidates, variants, and reports | `data/`, `results/`, `docs/` (committed) |
 
 ## Software
@@ -68,7 +69,6 @@ With the strict protein FASTAs in place, from the repo root:
 
 ```bash
 S=03_screening/scripts
-pixi run -e screening python $S/build_hmm_profiles.py
 for f in 02_crop_data/final_deliverables/phase3_strict_proteins/*/*_strict.faa; do
   pixi run -e screening python $S/build_blast_db.py "$f"
 done
@@ -78,7 +78,7 @@ pixi run -e screening python $S/build_integrated_candidates.py --output 03_scree
 pixi run -e screening python $S/filter_protein_candidates.py --input 03_screening/work/Reports/Integrated_Protein_Candidates.csv --output 03_screening/work/Reports/Filtered_Protein_Candidates.csv
 ```
 
-The original HMM profiles weren't saved, and the MAFFT options used to build them weren't recorded, so `build_hmm_profiles.py` uses `--auto`. The rebuilt Bet v 1 and eIF1 profiles have the same lengths as the originals (155 and 89 positions). A rerun on one peanut assembly gave the same candidates, categories, and HMMER coverage as the committed results.
+The eight HMM profiles are in `data/hmm_profiles/`. The originals weren't saved, so these were rebuilt with `build_hmm_profiles.py` (identical sequences removed, MAFFT `--auto`, then `hmmbuild`). Rescoring the 351 filtered candidates against them, with each assembly's protein count as the database size, gives the same best profile, domain coverage, and E-value as the original run for every candidate. To rebuild them elsewhere, run `build_hmm_profiles.py --output-dir DIR`; apart from the date line, the output is byte-identical. A rerun of the whole pipeline on one peanut assembly also gave the same candidates and categories.
 
 The two report scripts also read `work/Reports/Functional_Validation/New_Candidate_Annotations_55pct.csv`, the GFF3 annotations of the 98 extra candidates at 55% identity. No script here produces that table, so those reports can't be regenerated from the repo alone.
 
