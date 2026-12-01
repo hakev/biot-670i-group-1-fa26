@@ -1,0 +1,4 @@
+crop,biosamples_in_queue,us_grown_evidence_linked,geo_comparison_ready,note
+Peanut,9,0,NO,Geo classifications must be verified as CULTIVATION locations; absence of evidence is not proof of non-US origin
+Soybean,6,0,NO,Geo classifications must be verified as CULTIVATION locations; absence of evidence is not proof of non-US origin
+Wheat,8,0,NO,Geo classifications must be verified as CULTIVATION locations; absence of evidence is not proof of non-US origin

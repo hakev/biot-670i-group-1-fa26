@@ -12,13 +12,14 @@ platforms = ["osx-arm64", "osx-64", "linux-64"]
 [tool.pixi.dependencies]
 python = "3.12.*"
 
-# --- Phase 1: allergen reference database (AllergenOnline, WHO/IUIS) ---
-[tool.pixi.feature.reference.dependencies]
-# e.g. biopython, pandas
+# --- Phase 1: allergen reference database ---
+# Curated by hand from AllergenOnline, WHO/IUIS, NCBI, and InterPro, so there's no environment.
 
 # --- Phase 2: crop data acquisition and preprocessing ---
+# Kevin's scripts are standard-library Python; they call the NCBI Datasets CLI and BLAST+.
 [tool.pixi.feature.crops.dependencies]
-# e.g. sra-tools, fastqc, fastp, spades
+ncbi-datasets-cli = "*"
+blast = ">=2.17.0,<3"
 
 # --- Phase 3: BLAST/HMMER screening and protein variant analysis ---
 [tool.pixi.feature.screening.dependencies]
@@ -48,7 +49,6 @@ format = { cmd = "ruff check . --fix && ruff format .", cwd = "05_dashboard" }
 lint = { cmd = "ruff check . && ruff format --check .", cwd = "05_dashboard" }
 
 [tool.pixi.environments]
-reference = ["reference"]
 crops = ["crops"]
 screening = ["screening"]
 dashboard = ["dashboard"]

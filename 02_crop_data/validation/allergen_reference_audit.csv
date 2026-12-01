@@ -1,0 +1,10 @@
+query_id,description,length,issues,sequence_sha256
+ACS49840.1,ACS49840.1 seed biotinylated protein 68 kDa isoform [Glycine max] | (ALLERGEN_1) - 68 kDa biotinylated protein,643,,6c4355aff11d621da4c1a1b3773c3d76036abdcbc60f6f975e1bbea38c6ecf95
+CAA42646.1,CAA42646.1 unnamed protein product [Glycine max] | (ALLERGEN_2)  - Glycin Gly m 4,158,,c5b75f58f52abcf2e9ac8c0e748e2ea5eb48776c8f6c4b36a95efae104e95baf
+BAA23360.2,"BAA23360.2 alpha subunit of beta conglycinin, partial [Glycine max] | (ALLERGEN_3)  - Gly m 5.0101 alpha subunit beta congl",543,,304beb814fb3a6ec164db72493bcc34419d2d855ecb80d8881cfe474fe53d65d
+sp|P43237.1|ALL11_ARAHY,sp|P43237.1|ALL11_ARAHY RecName: Full=Allergen Ara h 1; AltName: Allergen=Ara h 1; Flags: Precursor | (ALLERGEN_4) - Ara h 1,614,,3b2757221457185ef4f372f749de7a386cf3636d45378e5f636658c94e8960a2
+AAN77576.1,AAN77576.1 allergen Ara h 2.02 [Arachis hypogaea] | (ALLERGEN_5) - Ara h 2.02,172,,e4f5b4d933461b7d37a4670bfe916708d7ea141f907b3690cde55a9a47a0c7c3
+AAU21501.1,AAU21501.1 oleosin 3 [Arachis hypogaea] | (ALLERGEN_6) - Oleosin Ara h 15,166,,b16efd838a0ef5de5a79d29785881c81f36d41c47bfa6e53e9da08a274e7d3b7
+CAZ76052.1,"CAZ76052.1 alpha amylase inhibitor CM1, partial [Triticum aestivum] | (ALLERGEN_7) - alpha amylase inhibitor CM1, partial",120,,9dba0ea981612610012daeba9a32bdfcb6a03b2b8f7ba75475393fa6f7dbd37a
+CAH69206.1,CAH69206.1 type 1 non specific lipid transfer protein precursor [Triticum aestivum] | (ALLERGEN_8) - type 1 non specific lipid transfer protein precursor,115,,0b38cd799f7d84efd0922bc313ef4ba1fa4f3f4df3567eaa8ad714222e763fed
+AKJ77985.1,AKJ77985.1 ElF1 superfamily transcriptions factor [Triticum aestivum] | (ALLERGEN_9) ElF1 superfamily transcriptions factor,89,,450635f085e498460ef77f6c9070309bde1407bf427b8505e8fc0788eb4bb23c

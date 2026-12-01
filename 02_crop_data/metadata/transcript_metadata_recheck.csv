@@ -1,0 +1,10 @@
+crop,tsa_master,historical_biosample,source_url,accession_in_record,organism,biosample_xrefs,project_xrefs,sample_assessment,organism_assessment,status,error
+Peanut,GAIG01000000,SAMN02028137,https://www.ebi.ac.uk/ena/browser/api/embl/GAIG01000000,YES,Arachis hypogaea (peanut),SAMN02028137,PRJNA181974,MATCH,MATCH,LINKS_MATCH_REVIEW_PROVENANCE,
+Peanut,GATE01000000,SAMN02570118,https://www.ebi.ac.uk/ena/browser/api/embl/GATE01000000,YES,Arachis hypogaea (peanut),SAMN02570118,PRJNA233534,MATCH,MATCH,LINKS_MATCH_REVIEW_PROVENANCE,
+Peanut,GDDN01000000,SAMN03764410,https://www.ebi.ac.uk/ena/browser/api/embl/GDDN01000000,YES,Arachis hypogaea (peanut),SAMN03764410,PRJNA286040,MATCH,MATCH,LINKS_MATCH_REVIEW_PROVENANCE,
+Peanut,GGBX01000000,SAMN07515716,https://www.ebi.ac.uk/ena/browser/api/embl/GGBX01000000,YES,Arachis hypogaea (peanut),SAMN07515716,PRJNA398720,MATCH,MATCH,LINKS_MATCH_REVIEW_PROVENANCE,
+Wheat,HCEC01000000,SAMEA113609829,https://www.ebi.ac.uk/ena/browser/api/embl/HCEC01000000,YES,Triticum aestivum (bread wheat),SAMEA113609829,PRJEB63085,MATCH,MATCH,LINKS_MATCH_REVIEW_PROVENANCE,
+Wheat,HCED01000000,SAMEA115837056,https://www.ebi.ac.uk/ena/browser/api/embl/HCED01000000,YES,Triticum aestivum (bread wheat),SAMEA115837056,PRJEB77657,MATCH,MATCH,LINKS_MATCH_REVIEW_PROVENANCE,
+Wheat,GBZP01000000,SAMN03224222,https://www.ebi.ac.uk/ena/browser/api/embl/GBZP01000000,YES,Triticum aestivum (bread wheat),SAMN03224222,PRJNA268788,MATCH,MATCH,LINKS_MATCH_REVIEW_PROVENANCE,
+Wheat,GIXT01000000,SAMN17080343,https://www.ebi.ac.uk/ena/browser/api/embl/GIXT01000000,YES,Triticum aestivum (bread wheat),SAMN17080343,PRJNA685218,MATCH,MATCH,LINKS_MATCH_REVIEW_PROVENANCE,
+Wheat,GJAR01000000,SAMN18041795,https://www.ebi.ac.uk/ena/browser/api/embl/GJAR01000000,YES,Triticum aestivum (bread wheat),SAMN18041795,PRJNA704420,MATCH,MATCH,LINKS_MATCH_REVIEW_PROVENANCE,

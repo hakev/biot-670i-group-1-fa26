@@ -3,6 +3,7 @@ WORKDIR /app
 COPY pyproject.toml pixi.lock ./
 RUN pixi install --locked -e dashboard
 COPY db db
+COPY 01_allergen_reference/allergen_metadata.csv 01_allergen_reference/
 COPY 05_dashboard 05_dashboard
 # include the fake dev database so the app has something to show until DATABASE_URL is set
 RUN pixi run --locked -e dashboard fake-db

@@ -1,0 +1,95 @@
+ID   GGBX01000000; SV 01; linear; transcribed RNA; SET; PLN; 70215 SQ.
+XX
+AC   GGBX01000000;
+XX
+PR   Project:PRJNA398720;
+XX
+DT   30-SEP-2022 (Rel. 144, Created)
+DT   30-SEP-2022 (Rel. 144, Last updated, Version 0)
+XX
+DE   TSA: Arachis hypogaea cultivar Luhua14, transcriptome shotgun assembly.
+XX
+KW   TSA; Transcriptome Shotgun Assembly.
+XX
+OS   Arachis hypogaea (peanut)
+OC   Eukaryota; Viridiplantae; Streptophyta; Embryophyta; Tracheophyta;
+OC   Spermatophyta; Magnoliopsida; eudicotyledons; Gunneridae; Pentapetalae;
+OC   rosids; fabids; Fabales; Fabaceae; Papilionoideae; 50 kb inversion clade;
+OC   dalbergioids sensu lato; Dalbergieae; Pterocarpus clade; Arachis.
+XX
+RN   [1]
+RP   1-70215
+RA   Cui F., Li G.;
+RT   ;
+RL   Submitted (08-DEC-2017) to the INSDC.
+RL   Shandong Academy of Agricultrual Sciences, Biotechnology research center,
+RL   Gongyebeilu 202, Jinan, Shandong 250100, China
+XX
+DR   BioSample; SAMN07515716.
+XX
+CC   The Arachis hypogaea transcriptome shotgun assembly (TSA) project
+CC   has the project accession GGBX00000000.  This version of the
+CC   project (01) has the accession number GGBX01000000, and consists of
+CC   sequences GGBX01000001-GGBX01070215.
+CC   Transcriptome de novo assembly is carried out with short reads
+CC   assembling program - Trinity. Trinity combines three independent
+CC   software modules: Inchworm, Chrysalis, and Butterfly, applied
+CC   sequentially to process large volumes of RNA-seq reads. Trinity
+CC   partitions the sequence data into many individual de Bruijn graphs,
+CC   each representing the transcriptional complexity at at a given gene
+CC   or locus, and then processes each graph independently to extract
+CC   full-length splicing isoforms and to tease apart transcripts
+CC   derived from paralogous genes. Briefly, the process works like so:
+CC   Inchworm Assembles the RNA-seq data into the unique sequences of
+CC   transcripts, often generating full-length transcripts for a
+CC   dominant isoform, but then reports just the unique portions of
+CC   alternatively spliced transcripts. Chrysalis Clusters the Inchworm
+CC   Contigs into clusters and constructs complete de Bruijn graphs for
+CC   each cluster. Each cluster represents the full transcriptonal
+CC   complexity for a given gene (or sets of genes that share sequences
+CC   in common). Chrysalis then partitions the full read set among these
+CC   disjoint graphs. Butterfly Then processes the individual graphs in
+CC   parallel, tracing the paths that reads and pairs of reads take
+CC   within the graph, ultimately reporting full- length transcripts for
+CC   alternatively spliced isoforms, and teasing apart transcripts that
+CC   corresponds to paralogous genes. The result sequences of trinity is
+CC   called Unigenes. When multiple samples from a same species are
+CC   sequenced, Unigenes from each sample's assembly can be taken into
+CC   further process of sequence splicing and redundancy removing with
+CC   sequence clustering software to acquire non-redundant Unigenes as
+CC   long as possible. Then do gene family clustering, the Unigenes will
+CC   be divided to two class. One is clusters, which the prefix is CL
+CC   and the cluster id is behind. In one cluster, there are several
+CC   Unigenes which similarity between them is more than 70%. And the
+CC   other are singletons, which the prefix is Unigene. In the final
+CC   step, blastx alignment (evalue < 0.00001) between Unigenes and
+CC   protein databases like NR, Swiss-Prot, KEGG and COG is performed,
+CC   and the best aligning results are used to decide sequence direction
+CC   of Unigenes. If results of different databases conflict with each
+CC   other, a priority order of NR, Swiss- Prot, KEGG and COG should be
+CC   followed when deciding sequence direction of Unigenes. When a
+CC   Unigene happens to be unaligned to non of the above databases, a
+CC   software named ESTScan will be introduced to decide its sequence
+CC   direction. For Unigenes with sequence directions, we provide their
+CC   sequences from 5' end to 3' end; for those without any direction we
+CC   provide their sequences from assembly software.
+CC   
+CC   ##Assembly-Data-START##
+CC   Assembly Method       :: trinity release-20130225
+CC   Sequencing Technology :: Illumina HiSeq
+CC   ##Assembly-Data-END##
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..70215
+FT                   /organism="Arachis hypogaea"
+FT                   /cultivar="Luhua14"
+FT                   /ecotype="Virginia"
+FT                   /mol_type="transcribed RNA"
+FT                   /country="China: Shandong Province"
+FT                   /dev_stage="seedling"
+FT                   /tissue_type="shoots and roots"
+FT                   /db_xref="taxon:3818"
+XX
+TSA  GGBX01000001-GGBX01070215
+//

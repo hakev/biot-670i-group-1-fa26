@@ -1,0 +1,15 @@
+crop,assembly_accession,historical_biosample,status,notes
+Peanut,GCF_003086295.3,SAMN08051159,UNVERIFIED,From previous local inventory; validate source metadata
+Peanut,GCA_003713155.1,SAMN09628890,UNVERIFIED,From previous local inventory; validate source metadata
+Peanut,GCA_004170445.1,SAMN10345426,UNVERIFIED,From previous local inventory; validate source metadata
+Peanut,GCA_047302255.1,SAMN24474488,UNVERIFIED,From previous local inventory; validate source metadata
+Peanut,GCA_041383265.1,SAMN41074428,UNVERIFIED,From previous local inventory; validate source metadata
+Soybean,GCA_014282035.1,SAMN12622414,UNVERIFIED,From previous local inventory; validate source metadata
+Soybean,GCA_014282085.1,SAMN12622416,UNVERIFIED,From previous local inventory; validate source metadata
+Soybean,GCA_014282095.1,SAMN12622417,UNVERIFIED,From previous local inventory; validate source metadata
+Soybean,GCA_014282145.1,SAMN12622418,UNVERIFIED,From previous local inventory; validate source metadata
+Soybean,GCA_012273815.2,SAMN13940037,UNVERIFIED,From previous local inventory; validate source metadata
+Soybean,GCA_020497155.1,SAMN14791524,UNVERIFIED,From previous local inventory; validate source metadata
+Wheat,GCA_002220415.3,SAMN07284949,UNVERIFIED,From previous local inventory; validate source metadata
+Wheat,GCF_018294505.1,SAMN16451473,UNVERIFIED,From previous local inventory; validate source metadata
+Wheat,GCA_040256815.2,SAMN40044627,UNVERIFIED,From previous local inventory; validate source metadata

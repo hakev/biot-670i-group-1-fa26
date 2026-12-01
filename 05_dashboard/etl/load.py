@@ -6,7 +6,7 @@
     python -m etl.load --sqlite data/real.sqlite  # write a fresh local SQLite file instead
 
 Phase 3/4 results are read straight from 03_screening/ (see etl/part3.py).
-Allergens come from the Phase 1 metadata in etl/reference.py.
+Allergens come from 01_allergen_reference/allergen_metadata.csv (see etl/reference.py).
 """
 
 import argparse

@@ -1,0 +1,50 @@
+ID   GATE01000000; SV 01; linear; transcribed RNA; SET; PLN; 1379 SQ.
+XX
+AC   GATE01000000;
+XX
+PR   Project:PRJNA233534
+XX
+DT   27-MAR-2014 (Rel. 120, Created)
+DT   20-JAN-2016 (Rel. 127, Last updated, Version 2)
+XX
+DE   Arachis hypogaea, TSA project GATE01000000 data
+XX
+KW   Transcriptome Shotgun Assembly; TSA.
+XX
+OS   Arachis hypogaea (peanut)
+OC   Eukaryota; Viridiplantae; Streptophyta; Embryophyta; Tracheophyta;
+OC   Spermatophyta; Magnoliopsida; eudicotyledons; Gunneridae; Pentapetalae;
+OC   rosids; fabids; Fabales; Fabaceae; Papilionoideae; 50 kb inversion clade;
+OC   dalbergioids sensu lato; Dalbergieae; Pterocarpus clade; Arachis.
+XX
+RN   [1]
+RA   Geng L., Shu C., Song F., Zhang J.;
+RT   "Mining tissue-specific promoters from peanut (Arachis hypogaea L.) by deep
+RT   transcriptome sequencing";
+RL   Unpublished.
+XX
+RN   [2]
+RA   Geng L., Shu C., Song F., Zhang J.;
+RT   ;
+RL   Submitted (16-JAN-2014) to the INSDC.
+RL   Chinese Academy of Agricultural Sciences, Institute of Plant Protection,
+RL   Beijing, China
+XX
+DR   BioSample; SAMN02570118.
+XX
+CC   ##Assembly-Data-START##
+CC   Assembly Method       :: CLC Genomics Workbench v. CLC Genomics
+CC                            Workbench 4.8
+CC   Sequencing Technology :: Illumina
+CC   ##Assembly-Data-END##
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..1379
+FT                   /organism="Arachis hypogaea"
+FT                   /cultivar="Baisha1016"
+FT                   /mol_type="transcribed RNA"
+FT                   /db_xref="taxon:3818"
+XX
+TSA   GATE01000001-GATE01001379
+//

@@ -1,0 +1,41 @@
+ID   HCED01000000; SV 01; linear; transcribed RNA; SET; PLN; 201326 SQ.
+XX
+AC   HCED01000000;
+XX
+PR   Project:PRJEB77657;
+XX
+DT   17-JUL-2024 (Rel. 144, Created)
+DT   18-JUL-2024 (Rel. 144, Last updated, Version 1)
+XX
+DE   TSA: Triticum aestivum
+XX
+KW   .
+XX
+OS   Triticum aestivum (bread wheat)
+OC   Eukaryota; Viridiplantae; Streptophyta; Embryophyta; Tracheophyta;
+OC   Spermatophyta; Magnoliopsida; Liliopsida; Poales; Poaceae; BOP clade;
+OC   Pooideae; Triticodae; Triticeae; Triticinae; Triticum.
+XX
+RN   [1]
+RA   Wang Y.;
+RT   ;
+RL   Submitted (16-JUL-2024) to the INSDC.
+RL   Center for Desert Agriculture, King Abdullah University of Science and
+RL   Technology, King Abdullah University of Science and Technology, Thuwal,
+RL   23955-6900, Kingdom of Saudi Arabia, Saudi Arabia
+XX
+DR   BioSample; SAMEA115837056.
+XX
+CC   Assembly Name: Pm13_WT_assembled_transcriptome
+CC   Assembly Method: Illumina
+CC   Sequencing Technology: spades
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1
+FT                   /organism="Triticum aestivum"
+FT                   /mol_type="transcribed RNA"
+FT                   /db_xref="taxon:4565"
+XX
+TSA  HCED01000001-HCED01201326
+//

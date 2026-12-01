@@ -1,0 +1,55 @@
+ID   GAIG01000000; SV 01; linear; transcribed RNA; SET; PLN; 50090 SQ.
+XX
+AC   GAIG01000000;
+XX
+PR   Project:PRJNA181974
+XX
+DT   20-JUN-2014 (Rel. 121, Created)
+DT   16-SEP-2016 (Rel. 130, Last updated, Version 4)
+XX
+DE   Arachis hypogaea, TSA project GAIG01000000 data
+XX
+KW   Transcriptome Shotgun Assembly; TSA.
+XX
+OS   Arachis hypogaea (peanut)
+OC   Eukaryota; Viridiplantae; Streptophyta; Embryophyta; Tracheophyta;
+OC   Spermatophyta; Magnoliopsida; eudicotyledons; Gunneridae; Pentapetalae;
+OC   rosids; fabids; Fabales; Fabaceae; Papilionoideae; 50 kb inversion clade;
+OC   dalbergioids sensu lato; Dalbergieae; Pterocarpus clade; Arachis.
+XX
+RN   [1]
+RA   Wang X., Xia H., Zhao C., Hou L., Wan S., Bi Y.;
+RT   "Peanut gynophores trancriptome";
+RL   Unpublished.
+XX
+RN   [2]
+RA   Wang X., Xia H., Zhao C., Hou L., Wan S., Bi Y.;
+RT   ;
+RL   Submitted (26-APR-2013) to the INSDC.
+RL   High-Tech Research Center, Shandong Academy of Agricultural Sciences,
+RL   Gongyebei Road 202#, Ji'nan, Shandong 250100, China
+XX
+DR   BioSample; SAMN02028137.
+XX
+CC   Short sequences assembly was performed using SOAPdenovo assembling
+CC   program to form contigs and scaffolds. Firstly, the clean reads
+CC   with certain length of overlap were combined to form contigs.
+CC   Nextly, the clean reads were used to re-mapped to contigs, and then
+CC   scaffolds were made. Finally, pair-end reads were used again for
+CC   gap filling to generate unigenes.
+CC   ##Assembly-Data-START##
+CC   Assembly Method       :: SOAPdenovo v. v. 1.04
+CC   Sequencing Technology :: Illumina
+CC   ##Assembly-Data-END##
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..50090
+FT                   /organism="Arachis hypogaea"
+FT                   /cultivar="Luhua14"
+FT                   /mol_type="transcribed RNA"
+FT                   /country="China"
+FT                   /db_xref="taxon:3818"
+XX
+TSA   GAIG01000001-GAIG01050090
+//
