@@ -1,6 +1,6 @@
 """Turn the Phase 3 screening and variant outputs (03_screening/) into dashboard tables.
 
-Reads three of his files as they are, without asking for a new format:
+Reads Basheer's files as they are, without asking for a new format:
 
 - data/Filtered_Protein_Candidates_*.csv: the filtered candidate proteins, with BLASTP and
   HMMER statistics.
@@ -9,6 +9,8 @@ Reads three of his files as they are, without asking for a new format:
 - results/Geographic_Candidate_Summary_*.csv: country of origin for each assembly.
 - data/Filtered_Candidate_Proteins_*.fasta: candidate protein sequences, hashed so the
   dashboard can count identical sequences (isoform records of one gene) once.
+
+Genomes screened later live in supplements/<name>/ with the same layout and are added on.
 
 Cultivar, submitter, and study for each assembly come from etl/ncbi_assemblies.tsv (see
 etl/ncbi.py).
@@ -50,6 +52,22 @@ def _latest(folder: Path, pattern: str) -> Path:
     return matches[-1]
 
 
+def _sources(part3_dir: Path, folder: str, pattern: str) -> list[Path]:
+    """The newest matching file in `folder`, plus the newest in each supplements/*/`folder`.
+
+    Supplements add genomes screened after the original run (for example Williams 82) in the
+    same file formats, without editing the original dated files.
+    """
+    paths = [_latest(part3_dir / folder, pattern)]
+    for supplement in sorted((part3_dir / "supplements").glob("*/")):
+        paths.append(_latest(supplement / folder, pattern))
+    return paths
+
+
+def _read_csvs(paths: list[Path], **kwargs) -> pd.DataFrame:
+    return pd.concat([pd.read_csv(path, **kwargs) for path in paths], ignore_index=True)
+
+
 def _accession(reference_id: str) -> str:
     """'sp|P43237.1|ALL11_ARAHY' -> 'P43237.1'; plain accessions pass through."""
     return reference_id.split("|")[1] if reference_id.startswith("sp|") else reference_id
@@ -69,17 +87,17 @@ def _check(failures: list[str], ok: bool, message: str) -> None:
 
 
 def read_part3(part3_dir: Path) -> dict[str, pd.DataFrame]:
-    candidates = pd.read_csv(
-        _latest(part3_dir / "data", "Filtered_Protein_Candidates_*.csv"), keep_default_na=False
+    candidates = _read_csvs(
+        _sources(part3_dir, "data", "Filtered_Protein_Candidates_*.csv"), keep_default_na=False
     )
-    variants = pd.read_csv(
-        _latest(part3_dir / "results", "Protein_Variants_Quality_Reviewed_*.csv"),
+    variants = _read_csvs(
+        _sources(part3_dir, "results", "Protein_Variants_Quality_Reviewed_*.csv"),
         keep_default_na=False,
     )
-    geo = pd.read_csv(_latest(part3_dir / "results", "Geographic_Candidate_Summary_*.csv"))
-    sequence_hash = _read_sequence_hashes(
-        _latest(part3_dir / "data", "Filtered_Candidate_Proteins_*.fasta")
-    )
+    geo = _read_csvs(_sources(part3_dir, "results", "Geographic_Candidate_Summary_*.csv"))
+    sequence_hash: dict[tuple[str, str], str] = {}
+    for fasta in _sources(part3_dir, "data", "Filtered_Candidate_Proteins_*.fasta"):
+        sequence_hash |= _read_sequence_hashes(fasta)
 
     failures: list[str] = []
 
