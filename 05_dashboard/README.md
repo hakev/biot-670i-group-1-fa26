@@ -17,7 +17,7 @@ A Streamlit app that reads the integrated results from Postgres and lets you exp
 | `app/data.py` | Database queries, shared filters, metrics, colors |
 | `etl/load.py` | Creates the schema and loads real results into the database |
 | `etl/part3.py` | Reads and cross-checks the Phase 3 files |
-| `etl/reference.py` | Allergen metadata from Phase 1 |
+| `etl/reference.py` | Reads the allergen table from `01_allergen_reference/allergen_metadata.csv` |
 | `etl/ncbi.py`, `etl/ncbi_assemblies.tsv` | Variety, submitter, and BioProject for each genome, fetched once from NCBI |
 | `etl/fake_data.py` | Generates fake demo data so the app can be built before real results exist |
 

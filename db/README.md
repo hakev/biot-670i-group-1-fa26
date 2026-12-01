@@ -14,7 +14,15 @@ DATABASE_URL='postgresql+psycopg://...' pixi run init-db
 
 ## Loading real results
 
-Phases 3 and 4 are loaded straight from Bash's `Part3_BLAST_HMMER/` folder by [`05_dashboard/etl/part3.py`](../05_dashboard/etl/part3.py), which checks that his candidate, variant, and geography files agree before anything is written. Allergens come from the Phase 1 metadata in `05_dashboard/etl/reference.py`.
+The loader ([`05_dashboard/etl/load.py`](../05_dashboard/etl/load.py)) reads each phase's files as they are:
+
+| Table | Source |
+| --- | --- |
+| `allergens` | [`01_allergen_reference/allergen_metadata.csv`](../01_allergen_reference/allergen_metadata.csv) |
+| `samples` | The geography summary in [`03_screening/results/`](../03_screening/results), plus cultivar, submitter, and BioProject from [`05_dashboard/etl/ncbi_assemblies.tsv`](../05_dashboard/etl/ncbi_assemblies.tsv) |
+| `hits`, `variants` | The filtered candidates, candidate sequences, and quality-reviewed variants in [`03_screening/`](../03_screening) |
+
+[`etl/part3.py`](../05_dashboard/etl/part3.py) checks that the screening files agree with each other and with the allergen table before anything is written.
 
 ```bash
 DATABASE_URL='postgresql+psycopg://...' pixi run load-db             # replace all rows
@@ -22,17 +30,4 @@ DATABASE_URL='postgresql+psycopg://...' pixi run load-db --recreate  # after sch
 cd 05_dashboard && pixi run -e dashboard python -m etl.load --sqlite data/real.sqlite  # local file
 ```
 
-## Handoff files (original proposal)
-
-The proposal below predates Bash's results and isn't used by the loader right now. Samples currently come from Bash's geography summary, so Kevin's sample metadata (collection year, platform, cultivar) isn't loaded yet.
-
-Each phase drops a tab-separated file that the loader (`05_dashboard/etl/load.py`) reads into one table. Column names match the table columns in `schema.sql`; leave out the ID columns and use accessions/names to link rows instead.
-
-| File | Produced by | Table | Links via |
-| --- | --- | --- | --- |
-| `01_allergen_reference/allergens.tsv` | Phase 1 | `allergens` | — |
-| `02_crop_data/samples.tsv` | Phase 2 | `samples` | — |
-| `03_screening/hits.tsv` | Phase 3 | `hits` | `accession` (sample), `iuis_name` (allergen), plus a `hit_key` column the variants file can refer to |
-| `04_variants/variants.tsv` | Phase 4 | `variants` | `hit_key` |
-
-These are proposals — change them together before the real data lands, and update this table.
+`--recreate` drops and rebuilds the tables, which also removes the read-only user's access. Grant it again afterwards, or add new columns in place with `ALTER TABLE` and list them last in the views.

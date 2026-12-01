@@ -1,4 +1,10 @@
-# Part 3 — BLASTP and HMMER Pipeline
+# Phase 3: BLASTP and HMMER screening and protein variant analysis
+
+Author: Basheer Harb
+
+**Pixi env:** `pixi shell -e screening` (BLAST+, HMMER, MAFFT, Biopython, and pandas)
+
+The dashboard loader ([`05_dashboard/etl/part3.py`](../05_dashboard/etl/part3.py)) reads `data/` and `results/` directly.
 
 ## Project
 
@@ -56,9 +62,9 @@ Required programs and packages should be verified before running the pipeline.
 Preview batch runs before executing searches:
 
 ```bash
-python 03_screening/scripts/run_blastp_batch.py --project-root "$HOME/Documents/Final_Project" --dry-run
+pixi run -e screening python 03_screening/scripts/run_blastp_batch.py --project-root "$HOME/Documents/Final_Project" --dry-run
 
-python 03_screening/scripts/run_hmmer_batch.py --project-root "$HOME/Documents/Final_Project" --dry-run
+pixi run -e screening python 03_screening/scripts/run_hmmer_batch.py --project-root "$HOME/Documents/Final_Project" --dry-run
 ```
 
 A dry run is a planning check, not proof that a search completed.
@@ -117,7 +123,7 @@ The script uses Biopython `PairwiseAligner` with global alignment, match score +
 - `docs/Protein_Variant_Methods_Results_2026-10-29.md` — detailed methods, results, quality control, and limitations.
 
 ### Running the variant analysis
-From this directory, run `python scripts/protein_variant_analysis_compact.py --output results/Protein_Variants_New_Run.csv` using the capstone Python environment with Biopython installed. The optional `--output` argument selects a new report path; existing files are never overwritten.
+From this directory, run `python scripts/protein_variant_analysis_compact.py --output results/Protein_Variants_New_Run.csv` in the `screening` environment. The optional `--output` argument selects a new report path; existing files are never overwritten.
 
 ### Validation checkpoint
 The validated dataset contains 351 candidates: 89 peanut, 107 soybean, and 155 wheat. There were 293 BLAST-based assignments and 58 provisional HMM-family assignments. The updated script reproduced all 351 CSV records and scientific values exactly. Raw file hashes differ only because the original report uses LF line endings and the validation report uses CRLF; their contents match after normalizing line endings.
