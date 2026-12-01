@@ -20,6 +20,6 @@ with tabs[3]:
 with tabs[4]:
     provenance.samples(samples)
 with tabs[5]:
-    methods.render(hits, len(samples))
+    methods.render(hits)
 
 footer()
