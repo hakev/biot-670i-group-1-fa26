@@ -20,17 +20,13 @@ python = "3.12.*"
 [tool.pixi.feature.crops.dependencies]
 # e.g. sra-tools, fastqc, fastp, spades
 
-# --- Phase 3: BLAST/HMMER screening ---
+# --- Phase 3: BLAST/HMMER screening and protein variant analysis ---
 [tool.pixi.feature.screening.dependencies]
 blast = ">=2.17.0,<3"
 hmmer = ">=3.4,<4"
 mafft = ">=7.526,<8"
 biopython = ">=1.88,<2"
 pandas = ">=3.1.1,<4"
-
-# --- Phase 4: variant and regional analysis ---
-[tool.pixi.feature.variants.dependencies]
-# e.g. biopython, pandas
 
 # --- Phase 5: integrated dataset + dashboard ---
 [tool.pixi.feature.dashboard.dependencies]
@@ -55,7 +51,6 @@ lint = { cmd = "ruff check . && ruff format --check .", cwd = "05_dashboard" }
 reference = ["reference"]
 crops = ["crops"]
 screening = ["screening"]
-variants = ["variants"]
 dashboard = ["dashboard"]
 
 [tool.ruff]

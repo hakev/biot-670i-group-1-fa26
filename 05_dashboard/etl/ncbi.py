@@ -1,6 +1,6 @@
 """Save NCBI details (cultivar, submitter, study) for each genome assembly.
 
-    python -m etl.ncbi --part3-dir ../Part3_BLAST_HMMER   # rewrites etl/ncbi_assemblies.tsv
+    python -m etl.ncbi --part3-dir ../03_screening      # rewrites etl/ncbi_assemblies.tsv
 
 The output is committed, so loading the database doesn't need network access.
 """
@@ -46,7 +46,7 @@ def fetch(accessions: list[str]) -> pd.DataFrame:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=cast(str, __doc__).splitlines()[0])
-    parser.add_argument("--part3-dir", type=Path, default=REPO_ROOT / "Part3_BLAST_HMMER")
+    parser.add_argument("--part3-dir", type=Path, default=REPO_ROOT / "03_screening")
     args = parser.parse_args()
     geo = pd.read_csv(_latest(args.part3_dir / "results", "Geographic_Candidate_Summary_*.csv"))
     out = fetch(sorted(geo["assembly_accession"]))

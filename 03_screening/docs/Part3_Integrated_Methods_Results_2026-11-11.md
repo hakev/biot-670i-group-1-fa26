@@ -437,11 +437,11 @@ MAFFT v7.526 was used during the detailed ElF1 sequence investigation.
 
 The following repository documents provide supporting methods and detailed results:
 
-- `Part3_BLAST_HMMER/METHODOLOGY.md`
-- `Part3_BLAST_HMMER/README.md`
-- `Part3_BLAST_HMMER/docs/Protein_Variant_Methods_Results_2026-10-29.md`
-- `Part3_BLAST_HMMER/docs/Threshold_Validation_55pct_2026-11-09.md`
-- `Part3_BLAST_HMMER/docs/HMMER_Coverage_Exception_Analysis_2026-11-11.md`
+- `03_screening/METHODOLOGY.md`
+- `03_screening/README.md`
+- `03_screening/docs/Protein_Variant_Methods_Results_2026-10-29.md`
+- `03_screening/docs/Threshold_Validation_55pct_2026-11-09.md`
+- `03_screening/docs/HMMER_Coverage_Exception_Analysis_2026-11-11.md`
 
 ### 10.3 Supporting data and scripts
 
@@ -449,13 +449,13 @@ The analysis used original validated crop protein FASTA files, allergen referenc
 
 Relevant repository outputs include:
 
-- `Part3_BLAST_HMMER/data/Filtered_Protein_Candidates_2026-10-24.csv`
-- `Part3_BLAST_HMMER/results/Protein_Variants_2026-10-29.csv`
-- `Part3_BLAST_HMMER/results/Protein_Variants_Quality_Reviewed_2026-10-29.csv`
-- `Part3_BLAST_HMMER/results/Protein_Variants_Reproduced.csv`
-- `Part3_BLAST_HMMER/results/Geographic_Candidate_Summary_2026-11-11.csv`
-- `Part3_BLAST_HMMER/scripts/protein_variant_analysis_compact.py`
-- `Part3_BLAST_HMMER/scripts/analyze_hmmer_coverage_exceptions.py`
+- `03_screening/data/Filtered_Protein_Candidates_2026-10-24.csv`
+- `03_screening/results/Protein_Variants_2026-10-29.csv`
+- `03_screening/results/Protein_Variants_Quality_Reviewed_2026-10-29.csv`
+- `03_screening/results/Protein_Variants_Reproduced.csv`
+- `03_screening/results/Geographic_Candidate_Summary_2026-11-11.csv`
+- `03_screening/scripts/protein_variant_analysis_compact.py`
+- `03_screening/scripts/analyze_hmmer_coverage_exceptions.py`
 
 Additional exploratory validation data are maintained in the original project working directory.
 

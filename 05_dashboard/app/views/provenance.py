@@ -4,7 +4,7 @@ import pandas as pd
 import streamlit as st
 from data import with_protein_key
 
-# From Part3_BLAST_HMMER/METHODOLOGY.md. Later steps are counted from the database.
+# From 03_screening/METHODOLOGY.md. Later steps are counted from the database.
 PROTEINS_SEARCHED = 1_238_108
 CANDIDATES_FOUND = 3_643
 
