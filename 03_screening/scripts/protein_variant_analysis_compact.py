@@ -107,10 +107,12 @@ def main():
   from pathlib import Path
   from paths import DATA, REFERENCE_FASTA, RESULTS
   parser = argparse.ArgumentParser(description="Compare screened candidate proteins with assigned references")
+  parser.add_argument("--candidates", type=Path, default=DATA / "Filtered_Protein_Candidates_2026-10-24.csv", help="Filtered candidate CSV")
+  parser.add_argument("--proteins", type=Path, default=DATA / "Filtered_Candidate_Proteins_2026-10-29.fasta", help="Candidate protein FASTA")
   parser.add_argument("--output", type=Path, default=RESULTS / "Protein_Variants_Reproduced.csv", help="New CSV output path; existing files are never overwritten")
   args = parser.parse_args()
   # Load the filtered screening table to analyze only selected candidates.
-  rows = list(csv.DictReader(open(DATA / "Filtered_Protein_Candidates_2026-10-24.csv", newline="")))
+  rows = list(csv.DictReader(open(args.candidates, newline="")))
   # Reject empty candidate tables before starting the analysis.
   if not rows:
       raise ValueError("No candidate records found")
@@ -121,7 +123,7 @@ def main():
   references = {rec.id: str(rec.seq) for rec in SeqIO.parse(REFERENCE_FASTA, "fasta")}
   # Load the compact candidate dataset to avoid depending on the large original files.
   proteins = {}
-  for rec in SeqIO.parse(DATA / "Filtered_Candidate_Proteins_2026-10-29.fasta", "fasta"):
+  for rec in SeqIO.parse(args.proteins, "fasta"):
       crop, assembly, full_id = rec.id.split("|", 2)
       pid = full_id.split("|")[0]
       key = (crop, assembly, pid)

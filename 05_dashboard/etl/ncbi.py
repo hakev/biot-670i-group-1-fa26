@@ -13,7 +13,7 @@ from typing import cast
 
 import pandas as pd
 from etl.db import REPO_ROOT
-from etl.part3 import _latest
+from etl.part3 import _read_csvs, _sources
 
 OUT_PATH = Path(__file__).with_name("ncbi_assemblies.tsv")
 API = "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession/{}/dataset_report"
@@ -48,7 +48,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=cast(str, __doc__).splitlines()[0])
     parser.add_argument("--part3-dir", type=Path, default=REPO_ROOT / "03_screening")
     args = parser.parse_args()
-    geo = pd.read_csv(_latest(args.part3_dir / "results", "Geographic_Candidate_Summary_*.csv"))
+    geo = _read_csvs(_sources(args.part3_dir, "results", "Geographic_Candidate_Summary_*.csv"))
     out = fetch(sorted(geo["assembly_accession"]))
     out.to_csv(OUT_PATH, sep="\t", index=False)
     print(f"Wrote {len(out)} assemblies to {OUT_PATH}")

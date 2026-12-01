@@ -43,6 +43,7 @@ causes an allergic reaction.
 | `protein_variant_analysis_compact.py` | Compares screened candidates with assigned protein references. |
 | `generate_threshold_validation_report.py`, `analyze_hmmer_coverage_exceptions.py` | Write the 55% threshold and HMMER coverage-exception reports (committed copies are in `docs/`). |
 | `plot_hmm_logos.py` | Draws a sequence logo for each profile in `results/hmm_logos/`, shown on the dashboard's Methods tab. |
+| `add_quality_flags.py` | Adds the quality-review flags to a variant report (reproduces `results/Protein_Variants_Quality_Reviewed_2026-10-29.csv`). |
 | `paths.py` | Where every script reads and writes (below). |
 
 ## Input and output locations
@@ -145,3 +146,10 @@ Run `pixi run -e screening python 03_screening/scripts/protein_variant_analysis_
 The validated dataset contains 351 candidates: 89 peanut, 107 soybean, and 155 wheat. There were 293 BLAST-based assignments and 58 provisional HMM-family assignments. The updated script reproduced all 351 CSV records and scientific values exactly. Raw file hashes differ only because the original report uses LF line endings and the validation report uses CRLF; their contents match after normalizing line endings.
 
 These are computational screening results. Sequence similarity and predicted variants do not independently establish allergenicity, clinical cross-reactivity, or food-safety risk. Geographic metadata remain incomplete for some datasets.
+
+## Supplements
+
+`supplements/<name>/` holds genomes screened after the original run, in the same `data/` and `results/` layout, so the original dated files stay unchanged. The dashboard loader adds them on.
+
+- `supplements/williams82/`: the Williams 82 soybean reference genome ([GCF_000004515.6](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000004515.6/)), added on 2026-11-30 so soybean has a U.S. genome. It went through Phase 2's download and validation (72,734 strict proteins) and this pipeline unchanged, giving 19 filtered candidates. Its BioSample has no location, so it's classed as local because the cultivar was bred in Illinois and the genome was sequenced by the U.S. DOE Joint Genome Institute.
+
