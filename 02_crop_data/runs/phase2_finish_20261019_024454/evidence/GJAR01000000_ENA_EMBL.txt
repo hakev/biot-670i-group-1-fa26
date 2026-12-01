@@ -1,0 +1,65 @@
+ID   GJAR01000000; SV 01; linear; transcribed RNA; SET; PLN; 177060 SQ.
+XX
+AC   GJAR01000000;
+XX
+PR   Project:PRJNA704420;
+XX
+DT   14-MAY-2021 (Rel. 144, Created)
+DT   14-MAY-2021 (Rel. 144, Last updated, Version 0)
+XX
+DE   TSA: Triticum aestivum cultivar Avocet R, transcriptome shotgun assembly.
+XX
+KW   Transcriptome Shotgun Assembly; TSA.
+XX
+OS   Triticum aestivum (bread wheat)
+OC   Eukaryota; Viridiplantae; Streptophyta; Embryophyta; Tracheophyta;
+OC   Spermatophyta; Magnoliopsida; Liliopsida; Poales; Poaceae; BOP clade;
+OC   Pooideae; Triticodae; Triticeae; Triticinae; Triticum.
+XX
+RN   [1]
+RP   1-177060
+RA   Upadhyaya N., Hewitt T.C.;
+RT   "Wheat leaf rust resistance gene Lr13 is a specific Ne2 allele for hybrid
+RT   necrosis";
+RL   Unpublished.
+XX
+RN   [2]
+RP   1-177060
+RA   Upadhyaya N., Hewitt T.C.;
+RT   ;
+RL   Submitted (28-FEB-2021) to the INSDC.
+RL   Agriculture and Food, Commonwealth Scientific and Industrial Research
+RL   Organisation, Building 801, Clunies Ross Street, Black Mountain, ACT 2601,
+RL   Australia
+XX
+DR   BioSample; SAMN18041795.
+XX
+CC   The Triticum aestivum transcriptome shotgun assembly (TSA) project
+CC   has the project accession GJAR00000000.  This version of the
+CC   project (01) has the accession number GJAR01000000, and consists of
+CC   sequences GJAR01000001-GJAR01177060.
+CC   Sequencing run on a HiSeq 2500 (Illumina rapid Run v2 chemistry) to
+CC   generate 126 bp PE reads. CLC Genomics Workbench 8.5.1 (Qiagen)
+CC   toolsets were used for preprocessing (quality, adaptor, length
+CC   trims) and high stringency de novo assembly (0.96 similarity
+CC   fraction, 0.95 length fraction and the rest default parameters).
+CC   
+CC   ##Assembly-Data-START##
+CC   Assembly Method       :: CLC NGS Cell 8.5.1
+CC   Assembly Name         :: Avocet R 3dpi RNAseq de novo
+CC   Sequencing Technology :: Illumina HiSeq
+CC   ##Assembly-Data-END##
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..177060
+FT                   /organism="Triticum aestivum"
+FT                   /cultivar="Avocet R"
+FT                   /mol_type="transcribed RNA"
+FT                   /country="Australia: NSW"
+FT                   /dev_stage="seedling"
+FT                   /tissue_type="leaf"
+FT                   /db_xref="taxon:4565"
+XX
+TSA  GJAR01000001-GJAR01177060
+//

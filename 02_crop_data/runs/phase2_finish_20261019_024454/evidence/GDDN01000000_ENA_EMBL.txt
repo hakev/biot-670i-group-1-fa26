@@ -1,0 +1,56 @@
+ID   GDDN01000000; SV 01; linear; transcribed RNA; SET; PLN; 4913 SQ.
+XX
+AC   GDDN01000000;
+XX
+PR   Project:PRJNA286040
+XX
+DT   19-AUG-2015 (Rel. 125, Created)
+DT   20-SEP-2016 (Rel. 130, Last updated, Version 6)
+XX
+DE   Arachis hypogaea, TSA project GDDN01000000 data
+XX
+KW   Transcriptome Shotgun Assembly; TSA.
+XX
+OS   Arachis hypogaea (peanut)
+OC   Eukaryota; Viridiplantae; Streptophyta; Embryophyta; Tracheophyta;
+OC   Spermatophyta; Magnoliopsida; eudicotyledons; Gunneridae; Pentapetalae;
+OC   rosids; fabids; Fabales; Fabaceae; Papilionoideae; 50 kb inversion clade;
+OC   dalbergioids sensu lato; Dalbergieae; Pterocarpus clade; Arachis.
+XX
+RN   [1]
+RC   Publication Status: Available-Online prior to print
+RA   Peng Z., Gallo M., Tillman B.L., Rowland D., Wang J.;
+RT   "Molecular marker development from transcript sequences and germplasm
+RT   evaluation for cultivated peanut (Arachis hypogaea L.)";
+RL   Mol. Genet. Genomics:(2015).
+XX
+RN   [2]
+RA   Peng Z.;
+RT   ;
+RL   Submitted (08-JUN-2015) to the INSDC.
+RL   Agronomy Department, University of Florida, 1376 Mowry Road, Gainesville,
+RL   FL 32610, USA
+XX
+DR   BioSample; SAMN03764410.
+XX
+CC   The raw reads were trimmed and sequenced using Newbler, and
+CC   resulting contigs and singletons were further assembled by CAP3
+CC   using high stringent parameters.
+CC   ##Assembly-Data-START##
+CC   Assembly Method       :: Newbler 2.6; CAP3 20120705
+CC   Assembly Name         :: Peanut_454
+CC   Sequencing Technology :: 454
+CC   ##Assembly-Data-END##
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..4913
+FT                   /organism="Arachis hypogaea"
+FT                   /cultivar="Georgia Green and C7616"
+FT                   /mol_type="transcribed RNA"
+FT                   /country="USA"
+FT                   /tissue_type="leaves"
+FT                   /db_xref="taxon:3818"
+XX
+TSA   GDDN01000001-GDDN01004913
+//

@@ -1,0 +1,10 @@
+﻿Allergen,Crop,Species,IUIS Allergen,Protein/Allergen Name,Protein Accession,Nucleotide Accession,Allergen Evidence,Protein Family,Family ID,Source
+1,Soybean,Glycine max,Gly m 7.0101,seed biotinylated protein 68 kDa isoform,ACS49840.1,GQ168590.1,IgE plus basophil+ or SPT+,Late embryogenesis abundant (LEA) domain-containing protein family,PANTHER PTHR47877,"AllergenOnline, NCBI, InterPro"
+2,Soybean,Glycine max,Gly m 4.0101,Gly m 4,CAA42646.1,X60043.1,IgE plus basophil+ or SPT+,Bet v 1 type allergen,IPR024949,"AllergenOnline, NCBI, InterPro"
+3,Soybean,Glycine max,Gly m 5.0101,Alpha subunit beta congl,BAA23360.2,AB008678.2,IgE but no biological test,Seed storage and funtional proteins,IPR050253,"AllergenOnline, NCBI, InterPro"
+4,Peanut,Arachis hypogaea,Ara h 1,Ara h 1,P43237.1,L38853.1,IgE plus basophil+ or SPT+,Seed storage and funtional proteins,IPR050253,"AllergenOnline, NCBI, InterPro"
+5,Peanut,Arachis hypogaea,Ara h 2.0201,Ara h 2.02,AAN77576.1,AY158467.1,IgE plus basophil+ or SPT+,Napin/ 2S seed storage protein/Conglutin,IRP000617,"AllergenOnline, NCBI, InterPro"
+6,Peanut,Arachis hypogaea,Ara h 15.0101,Oleosin 3,AAU21501.1,AY722696.1,IgE plus basophil+ or SPT+,Oleosin,IPR000136,"AllergenOnline, NCBI, InterPro"
+7,Wheat,Triticum aestivum,Tri a 29.0101,"alpha amylase inhibitor CM1, partial",CAZ76052.1,FN429984.1,IgE plus basophil+ or SPT+,Cereal seed allergen/grain softness/trypsin and alpha-amylase inhibitor,IPR006106,"AllergenOnline, NCBI, InterPro"
+8,Wheat,Triticum aestivum,Tri tu 14,type 1 non specific lipid transfer protein precursor,CAH69206.1,AJ852555.1,IgE plus basophil+ or SPT+,Plant non-specific lipid-transfer protein/Par allergen,IPR000528,"AllergenOnline, NCBI, InterPro"
+9,Wheat,Triticum aestivum,Tri a 45.0101,ElF1 superfamily transcriptions factor,AKJ77985.1,KP399782.1,IgE but no biological test,Transcription elongation factor 1 (ElF1),IPR007808,"AllergenOnline, NCBI, InterPro"

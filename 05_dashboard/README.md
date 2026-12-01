@@ -5,7 +5,7 @@
 A Streamlit app that reads the integrated results from Postgres and lets you explore them by crop, origin (local vs. imported), and allergen.
 
 ```bash
-Part3_BLAST_HMMER/ ──etl/load.py──▶ Postgres (Aiven) ──▶ Streamlit app (Cloud Run)
+03_screening/ ──etl/load.py──▶ Postgres (Aiven) ──▶ Streamlit app (Cloud Run)
 ```
 
 ## Layout
@@ -13,11 +13,11 @@ Part3_BLAST_HMMER/ ──etl/load.py──▶ Postgres (Aiven) ──▶ Streaml
 | Path | What |
 | --- | --- |
 | `app/Home.py` | Page setup, sidebar filters, and tabs |
-| `app/views/` | One module per tab: Overview, Related allergens, Closeness, and the provenance tabs (Allergens, Samples, Methods) |
+| `app/views/` | One module per tab: Overview, Related allergens, Closeness, the Allergens and Samples tabs (`provenance.py`), and Methods. Methods also shows the HMM profile logos and offers the thresholds, reference proteins, profiles, and matches for download, read from `01_allergen_reference/` and `03_screening/`. |
 | `app/data.py` | Database queries, shared filters, metrics, colors |
 | `etl/load.py` | Creates the schema and loads real results into the database |
-| `etl/part3.py` | Reads and cross-checks Bash's Part 3 files |
-| `etl/reference.py` | Allergen metadata from Phase 1 |
+| `etl/part3.py` | Reads and cross-checks the Phase 3 files |
+| `etl/reference.py` | Reads the allergen table from `01_allergen_reference/allergen_metadata.csv` |
 | `etl/ncbi.py`, `etl/ncbi_assemblies.tsv` | Variety, submitter, and BioProject for each genome, fetched once from NCBI |
 | `etl/fake_data.py` | Generates fake demo data so the app can be built before real results exist |
 
@@ -29,7 +29,7 @@ Part3_BLAST_HMMER/ ──etl/load.py──▶ Postgres (Aiven) ──▶ Streaml
 | `pixi run app` | Run the app locally at [http://localhost:8501](http://localhost:8501) |
 | `pixi run lint` | Check style with ruff |
 | `pixi run init-db` | Create the tables in the database `DATABASE_URL` points to |
-| `pixi run load-db` | Replace all rows with Bash's Part 3 results (`--recreate` after schema changes) |
+| `pixi run load-db` | Replace all rows with the Phase 3 results (`--recreate` after schema changes) |
 
 ## Which database it uses
 

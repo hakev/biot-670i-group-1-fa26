@@ -1,0 +1,4 @@
+crop,CDS_FASTAs,protein_FASTAs,annotated_RNA_FASTAs,transcript_FASTAs,reviewed_US_grown_samples,US_minimum_met,caution
+Peanut,5,5,1,4,0,NO,Only manually supported cultivation evidence counts; dataset availability alone is insufficient
+Soybean,6,6,0,0,0,NO,Only manually supported cultivation evidence counts; dataset availability alone is insufficient
+Wheat,3,3,1,5,0,NO,Only manually supported cultivation evidence counts; dataset availability alone is insufficient

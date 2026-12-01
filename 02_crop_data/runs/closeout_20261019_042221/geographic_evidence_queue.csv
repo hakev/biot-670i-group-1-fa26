@@ -1,0 +1,24 @@
+crop,biosample,reported_geo,cultivation_country,evidence_url,manual_review_status,provisional_group,note
+Peanut,SAMN08051159,USA: Georgia,,,,UNRESOLVED,Geo field is not cultivation proof
+Peanut,SAMN09628890,China: Fujian,,,,UNRESOLVED,Geo field is not cultivation proof
+Peanut,SAMN10345426,China:Guangzhou,,,,UNRESOLVED,Geo field is not cultivation proof
+Peanut,SAMN24474488,China: Shandong,,,,UNRESOLVED,Geo field is not cultivation proof
+Peanut,SAMN41074428,"USA:Auburn, AL",,,,UNRESOLVED,Geo field is not cultivation proof
+Soybean,SAMN12622414,China,,,,UNRESOLVED,Geo field is not cultivation proof
+Soybean,SAMN12622416,China,,,,UNRESOLVED,Geo field is not cultivation proof
+Soybean,SAMN12622417,China,,,,UNRESOLVED,Geo field is not cultivation proof
+Soybean,SAMN12622418,China,,,,UNRESOLVED,Geo field is not cultivation proof
+Soybean,SAMN13940037,Brazil: Parana,,,,UNRESOLVED,Geo field is not cultivation proof
+Soybean,SAMN14791524,South Korea,,,,UNRESOLVED,Geo field is not cultivation proof
+Wheat,SAMN07284949,"USA: Davis, California",,,,UNRESOLVED,Geo field is not cultivation proof
+Wheat,SAMN16451473,"USA: Davis, California",,,,UNRESOLVED,Geo field is not cultivation proof
+Wheat,SAMN40044627,China:Shandong,,,,UNRESOLVED,Geo field is not cultivation proof
+Peanut,SAMN02028137,China,,,,UNRESOLVED,Geo field is not cultivation proof
+Peanut,SAMN02570118,China,,,,UNRESOLVED,Geo field is not cultivation proof
+Peanut,SAMN03764410,USA,,,,UNRESOLVED,Geo field is not cultivation proof
+Peanut,SAMN07515716,China: Shandong Province,,,,UNRESOLVED,Geo field is not cultivation proof
+Wheat,SAMEA113609829,China,,,,UNRESOLVED,Geo field is not cultivation proof
+Wheat,SAMEA115837056,China,,,,UNRESOLVED,Geo field is not cultivation proof
+Wheat,SAMN03224222,China: Zhengzhou,,,,UNRESOLVED,Geo field is not cultivation proof
+Wheat,SAMN17080343,China:Baoding,,,,UNRESOLVED,Geo field is not cultivation proof
+Wheat,SAMN18041795,Australia: NSW,,,,UNRESOLVED,Geo field is not cultivation proof

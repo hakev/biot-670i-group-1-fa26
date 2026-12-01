@@ -1,0 +1,15 @@
+crop,dataset_folder,cds_count,protein_count,count_difference,note
+Peanut,processed_data/Peanut/SAMN08051159__GCF_003086295.3,115651,115651,0,Count difference alone does not establish missing protein mappings
+Peanut,processed_data/Peanut/SAMN09628890__GCA_003713155.1,82972,82972,0,Count difference alone does not establish missing protein mappings
+Peanut,processed_data/Peanut/SAMN10345426__GCA_004170445.1,118092,101330,16762,Count difference alone does not establish missing protein mappings
+Peanut,processed_data/Peanut/SAMN24474488__GCA_047302255.1,64389,64389,0,Count difference alone does not establish missing protein mappings
+Peanut,processed_data/Peanut/SAMN41074428__GCA_041383265.1,76090,76090,0,Count difference alone does not establish missing protein mappings
+Soybean,processed_data/Soybean/SAMN12622414__GCA_014282035.1,46092,46092,0,Count difference alone does not establish missing protein mappings
+Soybean,processed_data/Soybean/SAMN12622416__GCA_014282085.1,30721,30721,0,Count difference alone does not establish missing protein mappings
+Soybean,processed_data/Soybean/SAMN12622417__GCA_014282095.1,58338,58338,0,Count difference alone does not establish missing protein mappings
+Soybean,processed_data/Soybean/SAMN12622418__GCA_014282145.1,57350,57350,0,Count difference alone does not establish missing protein mappings
+Soybean,processed_data/Soybean/SAMN13940037__GCA_012273815.2,88253,88253,0,Count difference alone does not establish missing protein mappings
+Soybean,processed_data/Soybean/SAMN14791524__GCA_020497155.1,79854,79854,0,Count difference alone does not establish missing protein mappings
+Wheat,processed_data/Wheat/SAMN07284949__GCA_002220415.3,135934,131402,4532,Count difference alone does not establish missing protein mappings
+Wheat,processed_data/Wheat/SAMN16451473__GCF_018294505.1,142450,142450,0,Count difference alone does not establish missing protein mappings
+Wheat,processed_data/Wheat/SAMN40044627__GCA_040256815.2,174939,174939,0,Count difference alone does not establish missing protein mappings

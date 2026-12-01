@@ -1,6 +1,6 @@
 import streamlit as st
 from data import footer, load_allergens, load_hits, load_samples, setup_page, sidebar_filters
-from views import closeness, overview, provenance, related
+from views import closeness, methods, overview, provenance, related
 
 setup_page()
 
@@ -20,6 +20,6 @@ with tabs[3]:
 with tabs[4]:
     provenance.samples(samples)
 with tabs[5]:
-    provenance.methods(hits, len(samples))
+    methods.render(hits, len(samples))
 
 footer()

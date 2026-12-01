@@ -1,4 +1,4 @@
-"""Turn Bash's Phase 3/4 outputs (Part3_BLAST_HMMER/) into dashboard tables.
+"""Turn the Phase 3 screening and variant outputs (03_screening/) into dashboard tables.
 
 Reads three of his files as they are, without asking for a new format:
 
@@ -39,7 +39,7 @@ COUNTRY_ISO3 = {
 
 
 class Part3Error(ValueError):
-    """Raised when Bash's files don't line up with each other or with the allergen table."""
+    """Raised when the Phase 3 files don't line up with each other or with the allergen table."""
 
 
 def _latest(folder: Path, pattern: str) -> Path:
@@ -247,7 +247,7 @@ def _read_sequence_hashes(fasta: Path) -> dict[tuple[str, str], str]:
 
 
 def _parse_variants(subs: str, dels: str, ins: str) -> list[tuple[int, str, str, str]]:
-    """Expand Bash's compact variant strings into (position, ref, alt, type) tuples.
+    """Expand the compact variant strings into (position, ref, alt, type) tuples.
 
     substitutions 'Q24H;R30K'   -> (24, 'Q', 'H', 'substitution'), ...
     deletions     '474-476:QEW' -> (474, 'QEW', '', 'deletion')

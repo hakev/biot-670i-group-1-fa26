@@ -1,0 +1,15 @@
+crop,assembly_accession,biosample,reported_country,reported_location,geographic_group,baseline_candidate_count,ncbi_source_url
+Peanut,GCF_003086295.3,SAMN08051159,United States,USA: Georgia,USA,19,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=8051159&retmode=xml&tool=capstone_metadata_audit
+Peanut,GCA_003713155.1,SAMN09628890,China,China: Fujian,International,19,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=9628890&retmode=xml&tool=capstone_metadata_audit
+Peanut,GCA_004170445.1,SAMN10345426,China,China:Guangzhou,International,18,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=10345426&retmode=xml&tool=capstone_metadata_audit
+Peanut,GCA_047302255.1,SAMN24474488,China,China: Shandong,International,14,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=24474488&retmode=xml&tool=capstone_metadata_audit
+Peanut,GCA_041383265.1,SAMN41074428,United States,"USA:Auburn, AL",USA,19,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=41074428&retmode=xml&tool=capstone_metadata_audit
+Soybean,GCA_014282035.1,SAMN12622414,China,China,International,18,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=12622414&retmode=xml&tool=capstone_metadata_audit
+Soybean,GCA_014282085.1,SAMN12622416,China,China,International,13,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=12622416&retmode=xml&tool=capstone_metadata_audit
+Soybean,GCA_014282095.1,SAMN12622417,China,China,International,19,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=12622417&retmode=xml&tool=capstone_metadata_audit
+Soybean,GCA_014282145.1,SAMN12622418,China,China,International,17,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=12622418&retmode=xml&tool=capstone_metadata_audit
+Soybean,GCA_012273815.2,SAMN13940037,Brazil,Brazil: Parana,International,21,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=13940037&retmode=xml&tool=capstone_metadata_audit
+Soybean,GCA_020497155.1,SAMN14791524,South Korea,South Korea,International,19,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=14791524&retmode=xml&tool=capstone_metadata_audit
+Wheat,GCA_002220415.3,SAMN07284949,United States,"USA: Davis, California",USA,47,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=7284949&retmode=xml&tool=capstone_metadata_audit
+Wheat,GCF_018294505.1,SAMN16451473,United States,"USA: Davis, California",USA,55,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=16451473&retmode=xml&tool=capstone_metadata_audit
+Wheat,GCA_040256815.2,SAMN40044627,China,China:Shandong,International,53,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=40044627&retmode=xml&tool=capstone_metadata_audit

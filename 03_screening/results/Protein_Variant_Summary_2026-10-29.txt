@@ -1,0 +1,17 @@
+PROTEIN VARIANT ANALYSIS SUMMARY
+BIOT 670I - REAL-TIME ALLERGEN GENE TRACKER
+
+Total candidates: 351
+Candidates by crop: {'Peanut': 89, 'Soybean': 107, 'Wheat': 155}
+Candidates by reference: {'AAN77576.1': 7, 'AAU21501.1': 9, 'ACS49840.1': 12, 'AKJ77985.1': 70, 'BAA23360.2': 19, 'CAA42646.1': 77, 'CAH69206.1': 138, 'CAZ76052.1': 5, 'sp|P43237.1|ALL11_ARAHY': 14}
+Reference assignment: {'BLAST_REFERENCE': 293, 'PROVISIONAL_HMM_FAMILY_REFERENCE': 58}
+Without defined quality flags: 222
+With at least one quality flag: 129
+Identity min/median/max (%): (24.35, 82.61, 100.0)
+Exact reference matches: 22
+With substitutions: 312
+With deletions: 152
+With insertions: 148
+Quality flags: {'PROVISIONAL_HMM_FAMILY_MATCH': 58, 'LOW_REFERENCE_IDENTITY': 58, 'VERIFY_ALLERGEN_STATUS': 70, 'EXTENDED_SEQUENCE_REVIEW': 1}
+
+LIMITATIONS: HMMER-only family assignments are provisional. AKJ77985.1 requires allergen-status verification. Extended proteins and low-identity alignments require additional review. Reference-based identity is not equivalent to allergenicity.

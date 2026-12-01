@@ -5,8 +5,8 @@
     pixi run load-db --recreate               # same, but rebuild tables after schema changes
     python -m etl.load --sqlite data/real.sqlite  # write a fresh local SQLite file instead
 
-Phase 3/4 results are read straight from Bash's Part3_BLAST_HMMER/ folder (see etl/part3.py).
-Allergens come from the Phase 1 metadata in etl/reference.py.
+Phase 3/4 results are read straight from 03_screening/ (see etl/part3.py).
+Allergens come from 01_allergen_reference/allergen_metadata.csv (see etl/reference.py).
 """
 
 import argparse
@@ -18,7 +18,7 @@ from etl.db import REPO_ROOT, apply_schema, drop_schema, get_engine
 from etl.part3 import read_part3
 from sqlalchemy import Engine, MetaData, text
 
-PART3_DIR = REPO_ROOT / "Part3_BLAST_HMMER"
+PART3_DIR = REPO_ROOT / "03_screening"
 LOAD_ORDER = ["allergens", "samples", "hits", "variants"]
 
 
@@ -40,7 +40,7 @@ def load_tables(engine: Engine, tables: dict[str, pd.DataFrame]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=cast(str, __doc__).splitlines()[0])
     parser.add_argument("--init-only", action="store_true", help="only create the schema")
-    parser.add_argument("--part3-dir", type=Path, default=PART3_DIR, help="Bash's Part 3 folder")
+    parser.add_argument("--part3-dir", type=Path, default=PART3_DIR, help="Phase 3 folder")
     parser.add_argument("--sqlite", type=Path, help="write a fresh SQLite file at this path")
     parser.add_argument(
         "--recreate",

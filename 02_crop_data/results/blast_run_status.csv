@@ -1,0 +1,15 @@
+crop,assembly_folder,status,hsp_rows,error,raw_hits_path
+Peanut,SAMN08051159__GCF_003086295.3,COMPLETED,133,,final_deliverables/phase4_handoff_20261018_232601/blast/Peanut/SAMN08051159__GCF_003086295.3/hits.tsv
+Peanut,SAMN09628890__GCA_003713155.1,COMPLETED,115,,final_deliverables/phase4_handoff_20261018_232601/blast/Peanut/SAMN09628890__GCA_003713155.1/hits.tsv
+Peanut,SAMN10345426__GCA_004170445.1,COMPLETED,127,,final_deliverables/phase4_handoff_20261018_232601/blast/Peanut/SAMN10345426__GCA_004170445.1/hits.tsv
+Peanut,SAMN24474488__GCA_047302255.1,COMPLETED,89,,final_deliverables/phase4_handoff_20261018_232601/blast/Peanut/SAMN24474488__GCA_047302255.1/hits.tsv
+Peanut,SAMN41074428__GCA_041383265.1,COMPLETED,126,,final_deliverables/phase4_handoff_20261018_232601/blast/Peanut/SAMN41074428__GCA_041383265.1/hits.tsv
+Soybean,SAMN12622414__GCA_014282035.1,COMPLETED,83,,final_deliverables/phase4_handoff_20261018_232601/blast/Soybean/SAMN12622414__GCA_014282035.1/hits.tsv
+Soybean,SAMN12622416__GCA_014282085.1,COMPLETED,65,,final_deliverables/phase4_handoff_20261018_232601/blast/Soybean/SAMN12622416__GCA_014282085.1/hits.tsv
+Soybean,SAMN12622417__GCA_014282095.1,COMPLETED,104,,final_deliverables/phase4_handoff_20261018_232601/blast/Soybean/SAMN12622417__GCA_014282095.1/hits.tsv
+Soybean,SAMN12622418__GCA_014282145.1,COMPLETED,104,,final_deliverables/phase4_handoff_20261018_232601/blast/Soybean/SAMN12622418__GCA_014282145.1/hits.tsv
+Soybean,SAMN13940037__GCA_012273815.2,COMPLETED,117,,final_deliverables/phase4_handoff_20261018_232601/blast/Soybean/SAMN13940037__GCA_012273815.2/hits.tsv
+Soybean,SAMN14791524__GCA_020497155.1,COMPLETED,106,,final_deliverables/phase4_handoff_20261018_232601/blast/Soybean/SAMN14791524__GCA_020497155.1/hits.tsv
+Wheat,SAMN07284949__GCA_002220415.3,COMPLETED,203,,final_deliverables/phase4_handoff_20261018_232601/blast/Wheat/SAMN07284949__GCA_002220415.3/hits.tsv
+Wheat,SAMN16451473__GCF_018294505.1,COMPLETED,197,,final_deliverables/phase4_handoff_20261018_232601/blast/Wheat/SAMN16451473__GCF_018294505.1/hits.tsv
+Wheat,SAMN40044627__GCA_040256815.2,COMPLETED,273,,final_deliverables/phase4_handoff_20261018_232601/blast/Wheat/SAMN40044627__GCA_040256815.2/hits.tsv

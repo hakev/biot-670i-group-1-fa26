@@ -1,0 +1,23 @@
+# Methods and interpretation — Capstone crop sequence acquisition and allergen-reference screening
+
+## Research scope
+Peanut (*Arachis hypogaea*), soybean (*Glycine max*), and wheat (*Triticum aestivum*) sequence resources were gathered to support subsequent comparisons between crops **grown in the United States** and crops grown internationally. Sampling location is not inferred from submitter address, laboratory location, cultivar name, or a generic geographic string. Geographic cohort assignment remains **unresolved** in the current handoff.
+
+## Acquisition and identity checks
+The working collection includes 14 genome assembly datasets (5 peanut, 6 soybean, 3 wheat) containing CDS and protein FASTAs, plus nine independently assembled transcriptome FASTAs (4 peanut, 5 wheat), and two annotated RNA FASTAs associated with assemblies. The original sequence files remain on the project owner's Mac; this handoff is a lightweight report package. The prior metadata verification reported live accession/organism/BioSample matches for the 14 genome assemblies; ENA TSA accession and sample cross-references agreed for nine transcript assemblies. These checks do not prove the crops' cultivation sites. See `04_metadata/`.
+
+## Sequence QC (Phases 1 and 3)
+FASTA structural checks, accession-aware CDS/protein identifier pairing, and standard-code translation screening were performed on the 14 genome assembly collections. The Phase 3 assembly report contains 1,271,125 CDS records, 1,244,679 exact CDS-to-protein translation pairs and 1,238,108 strict accepted CDS/protein pairs. A total of 33,017 CDS records were flagged; some flags are due to incompleteness or identifier mapping and do not necessarily represent erroneous sequences. Strict protein exports passed file-level record-count, ID and amino-acid-integrity checks on all 14 assemblies. The strict subset may omit legitimate unusual or partial proteins; preserve and consider screening the original unfiltered protein FASTAs as a sensitivity analysis.
+
+The translation screen does **not** reconstruct spliced CDS from GFF3 or systematically handle exceptional genetic codes, RNA editing, programmed frameshifts, or all biological annotation exceptions.
+
+## Protein similarity screening (Phase 4)
+Nine supplied protein reference entries (from `Allergens_protein.fasta`, reformatted to valid FASTA without changing the reported underlying sequence content) were used as BLASTP queries against the 14 assembly-specific strict protein exports. Local BLAST+ produced 1,842 HSP/alignment rows. All 14 run-status rows are `COMPLETED`, with sum of `hsp_rows` equal to 1,842. Output includes query ID, subject ID, percent identity, query coverage per HSP, E-value, bit score, alignment coordinates and lengths. The prior implementation used an E-value threshold of 1e-5 and limited subject hits per query; see original scripts/logs for full reproducibility parameters, BLAST+ version, command lines, and run date. Those logs are **not included** in the uploaded evidence and must be supplied from the user's Mac for an audit-grade computational record.
+
+Do not interpret any BLASTP match as confirmed allergenicity, clinical cross-reactivity or geographic enrichment. The nine-reference panel is limited and includes entries annotated as partial. A zero E-value in BLAST output is numerical underflow, not literal zero probability. Exploratory 35/50/70% identity and 80% per-HSP query coverage filters in the summary files are for triage only, not validated allergen prediction thresholds. Alignment rows, distinct proteins, genes and biological samples are different denominators.
+
+## Geographic limitations
+The geographic readiness report lists zero evidence-linked U.S.-grown samples for peanut, soybean and wheat and marks each crop `NO` for comparison readiness. U.S.-reported BioSample locations are not sufficient to classify cultivation origin. Therefore no U.S.-grown-versus-international inferential result or completed sample-balanced comparison is claimed in this handoff. Internationally sourced records remain candidate comparison resources, not rejected data.
+
+## Reproducibility notes
+The data files in this package are copies of the user's uploaded CSV results; the original genome/transcript FASTAs, strict protein FASTAs, local BLAST databases, raw NCBI/ENA ZIPs, corrected FASTA reference, command logs, and scripts remain in the local `Capstone_Crop_Data` project. The local manifest paths are relative to that project; the `master_dataset_manifest_HISTORICAL.csv` retains old metadata statuses from before verification and must **not** be used as the authoritative final provenance status without reconciliation.
