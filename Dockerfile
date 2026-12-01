@@ -20,6 +20,8 @@ COPY 01_allergen_reference/homologs /app/01_allergen_reference/homologs
 COPY 03_screening/data/allergens_protein_clean.fasta 03_screening/data/Filtered_Protein_Candidates_2026-10-24.csv /app/03_screening/data/
 COPY 03_screening/data/hmm_profiles /app/03_screening/data/hmm_profiles
 COPY 03_screening/results/hmm_logos /app/03_screening/results/hmm_logos
+COPY 03_screening/results/Screening_Funnel_*.csv /app/03_screening/results/
+COPY 03_screening/supplements /app/03_screening/supplements
 WORKDIR /app/05_dashboard
 ENV PORT=8080
 EXPOSE 8080

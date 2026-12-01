@@ -17,9 +17,13 @@ HMM_LOGOS = SCREENING / "results" / "hmm_logos"
 HOMOLOGS = REPO_ROOT / "01_allergen_reference" / "homologs"
 DEFAULT_PROFILE = "Allergen2_Betv1"
 
-# From 03_screening/METHODOLOGY.md. Later steps are counted from the database.
-PROTEINS_SEARCHED = 1_238_108
-CANDIDATES_FOUND = 3_643
+# Proteins searched and initial matches per screening run (the original run and each
+# supplement), from 03_screening/METHODOLOGY.md and the supplements' own runs. Later steps
+# are counted from the database.
+FUNNEL_FILES = [
+    *SCREENING.glob("results/Screening_Funnel_*.csv"),
+    *SCREENING.glob("supplements/*/results/Screening_Funnel_*.csv"),
+]
 
 THRESHOLDS = pd.DataFrame(
     [
@@ -31,25 +35,31 @@ THRESHOLDS = pd.DataFrame(
 )
 
 
-def render(hits: pd.DataFrame, n_samples: int) -> None:
-    _funnel(hits, n_samples)
+def render(hits: pd.DataFrame) -> None:
+    _funnel(hits)
     st.subheader("Thresholds")
     st.dataframe(THRESHOLDS, hide_index=True, width="stretch")
     _profiles()
     _reproduce()
 
 
-def _funnel(hits: pd.DataFrame, n_samples: int) -> None:
+def _funnel(hits: pd.DataFrame) -> None:
     hits = with_protein_key(hits[hits["passes_threshold"]])
     candidates = hits[["sample_id", "query_id"]].drop_duplicates()
     distinct = hits[["sample_id", "protein"]].drop_duplicates()
 
+    funnel = pd.concat([pd.read_csv(path) for path in FUNNEL_FILES]).sum()
+
     st.subheader("From genomes to matches")
     cols = st.columns(4)
-    cols[0].metric("Crop proteins searched", f"{PROTEINS_SEARCHED:,}", help=f"{n_samples} genomes")
+    cols[0].metric(
+        "Crop proteins searched",
+        f"{funnel['proteins_searched']:,}",
+        help=f"{funnel['genomes']} genomes",
+    )
     cols[1].metric(
         "Matched an allergen",
-        f"{CANDIDATES_FOUND:,}",
+        f"{funnel['initial_candidates']:,}",
         help="BLAST against the allergen proteins, and HMMER against profiles of their families.",
     )
     cols[2].metric("Passed thresholds", f"{len(candidates):,}", help="See the table below.")
