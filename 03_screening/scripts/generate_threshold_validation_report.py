@@ -17,7 +17,10 @@ Output:
     Reports/Functional_Validation/Threshold_Validation_55pct_2026-11-09.md
 
 Usage:
-    python3 Scripts/generate_threshold_validation_report.py
+    python3 scripts/generate_threshold_validation_report.py [--work-dir DIR]
+
+    The integrated and annotation CSVs are read from the work folder (see
+    scripts/paths.py); the baseline comes from data/.
 
 Safety:
     - Reads existing input files without modifying them.
@@ -35,36 +38,33 @@ import csv
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from paths import DATA, REFERENCE_FASTA, HOMOLOGS, display_path, work_dir
+
 # ============================================================
 # SECTION 1 — PROJECT FILE LOCATIONS
 # ============================================================
 
 # Accept an explicit data-project directory for reproducible execution.
-# This allows the GitHub script to use the validated Final_Project data.
+# Defaults to the work folder described in scripts/paths.py.
 parser = argparse.ArgumentParser(
     description="Generate the BIOT 670I threshold validation report."
 )
 parser.add_argument(
-    "--project-root",
+    "--work-dir",
     type=Path,
     default=None,
-    help="Directory containing the Reports folder (for example, Final_Project)."
+    help="Folder containing the Reports folder (default: 03_screening/work).",
 )
 args = parser.parse_args()
 
-# Preserve the original behavior when no directory is supplied.
-ROOT = (
-    args.project_root.expanduser().resolve()
-    if args.project_root is not None
-    else Path(__file__).resolve().parent.parent
-)
+ROOT = work_dir(args.work_dir)
 
 # Validate the data directory before reading any input files.
 if not (ROOT / "Reports").is_dir():
     parser.error(f"Reports directory not found under: {ROOT}")
 
 INTEGRATED = ROOT / "Reports/Integrated_Protein_Candidates_2026-10-23.csv"
-BASELINE = ROOT / "Reports/Filtered_Protein_Candidates_2026-10-24.csv"
+BASELINE = DATA / "Filtered_Protein_Candidates_2026-10-24.csv"
 ADDITIONAL = ROOT / "Reports/Functional_Validation/New_Candidate_Annotations_55pct.csv"
 OUTPUT = ROOT / "Reports/Functional_Validation/Threshold_Validation_55pct_2026-11-09.md"
 
@@ -324,11 +324,11 @@ lines += [
     "",
     "## 7. Source files",
     "",
-    f"- `{INTEGRATED.relative_to(ROOT)}`",
-    f"- `{BASELINE.relative_to(ROOT)}`",
-    f"- `{ADDITIONAL.relative_to(ROOT)}`",
-    "- `Working_Files/Cleaned_FASTA/allergens_protein_clean.fasta`",
-    "- `Original_Files/Sara/`",
+    f"- `{display_path(INTEGRATED)}`",
+    f"- `{display_path(BASELINE)}`",
+    f"- `{display_path(ADDITIONAL)}`",
+    f"- `{display_path(REFERENCE_FASTA)}`",
+    f"- `{display_path(HOMOLOGS.parent)}/`",
     "",
 ]
 

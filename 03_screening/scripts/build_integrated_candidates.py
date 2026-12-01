@@ -3,28 +3,22 @@ import argparse
 import csv
 from collections import Counter
 
-def find_project_root():
-    script = Path(__file__).resolve()
-    for candidate in [Path.cwd(), *script.parents]:
-        if (
-            candidate / "Original_Files/Kevin/03. Validated Protein FASTA"
-        ).is_dir():
-            return candidate
-    raise SystemExit("STOP: Project root not found.")
+from paths import STRICT_PROTEINS, work_dir
 
 # Locate the project inputs and protect the existing dated report.
-ROOT = find_project_root()
-FASTAS = ROOT / "Original_Files/Kevin/03. Validated Protein FASTA"
+FASTAS = STRICT_PROTEINS
 parser = argparse.ArgumentParser(description="Build integrated BLASTP/HMMER protein candidate report")
 parser.add_argument("--output", type=Path, required=True, help="New output CSV path")
+parser.add_argument("--work-dir", type=Path, help="Folder for intermediate files")
 args = parser.parse_args()
+ROOT = work_dir(args.work_dir)
 OUTPUT = args.output.expanduser().resolve()
 assert not OUTPUT.exists(), f"Report already exists: {OUTPUT}"
 rows = []
 for fasta in sorted(FASTAS.glob("*/*_strict.faa")):
     crop, assembly = fasta.parent.name, fasta.stem
-    blast_file = ROOT / "Working_Files/BLAST/Results" / crop / (assembly + "_blastp.tsv")
-    hmm_dir = ROOT / "Working_Files/HMMER/Results" / crop / assembly
+    blast_file = ROOT / "BLAST/Results" / crop / (assembly + "_blastp.tsv")
+    hmm_dir = ROOT / "HMMER/Results" / crop / assembly
     assert blast_file.is_file(), blast_file
     tables = sorted(hmm_dir.glob("*.tblout"))
     domains = sorted(hmm_dir.glob("*.domtblout"))

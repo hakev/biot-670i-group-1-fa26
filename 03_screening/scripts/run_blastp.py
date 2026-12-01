@@ -5,26 +5,13 @@ import argparse
 from pathlib import Path
 import subprocess
 
+from paths import REFERENCE_FASTA, work_dir
+
 
 OUTFMT = (
     "6 qseqid sseqid pident length mismatch gapopen "
     "qstart qend sstart send evalue bitscore qlen slen qcovhsp stitle"
 )
-
-
-def find_project_root():
-    script = Path(__file__).resolve()
-
-    for candidate in [Path.cwd(), *script.parents]:
-        if (
-            candidate / "Working_Files/Cleaned_FASTA/"
-            "allergens_protein_clean.fasta"
-        ).is_file():
-            return candidate
-
-    raise SystemExit(
-        "STOP: Project root not found. Specify --project-root."
-    )
 
 
 def main():
@@ -36,7 +23,7 @@ def main():
         choices=["Peanut", "Soybean", "Wheat"],
     )
     parser.add_argument("assembly")
-    parser.add_argument("--project-root", type=Path)
+    parser.add_argument("--work-dir", type=Path, help="Folder for intermediate files")
     parser.add_argument(
         "--dry-run",
         action="store_true",
@@ -44,23 +31,16 @@ def main():
     )
     args = parser.parse_args()
 
-    project = (
-        args.project_root.expanduser().resolve()
-        if args.project_root
-        else find_project_root()
-    )
+    project = work_dir(args.work_dir)
 
-    query = (
-        project
-        / "Working_Files/Cleaned_FASTA/allergens_protein_clean.fasta"
-    )
+    query = REFERENCE_FASTA
     database = (
         project
-        / "Working_Files/BLAST/Databases"
+        / "BLAST/Databases"
         / args.crop
         / args.assembly
     )
-    output_dir = project / "Working_Files/BLAST/Results" / args.crop
+    output_dir = project / "BLAST/Results" / args.crop
     output = output_dir / (args.assembly + "_blastp.tsv")
 
     if not query.is_file():

@@ -9,8 +9,8 @@ Purpose:
     identity threshold validation.
 
 Data sources:
-    Original candidate annotation CSV and protein FASTA files
-    located in ~/Documents/Final_Project.
+    The candidate annotation CSV in the work folder and the strict
+    protein FASTAs (see scripts/paths.py).
 
 Scientific limitations:
     Sequence similarity and HMMER significance do not establish
@@ -23,6 +23,8 @@ import argparse
 import csv
 from collections import Counter
 from pathlib import Path
+
+from paths import STRICT_PROTEINS, WORK
 
 # Original screening thresholds.
 MIN_BLAST_IDENTITY = 55.0
@@ -39,8 +41,8 @@ EXCEPTION_IDS = {
     "RYR30829.1",
 }
 
-# Default location of the original project evidence.
-DEFAULT_PROJECT = Path.home() / "Documents" / "Final_Project"
+# Folder holding Reports/Functional_Validation/ (see scripts/paths.py).
+DEFAULT_PROJECT = WORK
 
 # Report location within the Git repository.
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -114,12 +116,10 @@ def find_exceptions(records):
 # Original protein datasets used for sequence verification.
 PEANUT_FASTA_FILES = {
     "SAMN08051159": (
-        "Original_Files/Kevin/03. Validated Protein FASTA/Peanut/"
-        "SAMN08051159__GCF_003086295.3_strict.faa"
+        "Peanut/SAMN08051159__GCF_003086295.3_strict.faa"
     ),
     "SAMN10345426": (
-        "Original_Files/Kevin/03. Validated Protein FASTA/Peanut/"
-        "SAMN10345426__GCA_004170445.1_strict.faa"
+        "Peanut/SAMN10345426__GCA_004170445.1_strict.faa"
     ),
 }
 
@@ -366,7 +366,7 @@ def main():
         "--project-dir",
         type=Path,
         default=DEFAULT_PROJECT,
-        help="Path to the original Final_Project directory.",
+        help="Folder containing Reports/Functional_Validation/ (default: 03_screening/work).",
     )
     parser.add_argument(
         "--output",
@@ -395,7 +395,7 @@ def main():
         raise ValueError("Not all candidate annotations are matched")
 
     # Verify the original protein sequences.
-    sequence_results = verify_protein_sequences(args.project_dir)
+    sequence_results = verify_protein_sequences(STRICT_PROTEINS)
 
     if sequence_results["elf1_unique_sequences"] != 2:
         raise ValueError("Unexpected number of unique ElF1 sequences")

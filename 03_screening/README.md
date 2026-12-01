@@ -30,6 +30,7 @@ causes an allergic reaction.
 
 | Script | Purpose |
 |---|---|
+| `build_hmm_profiles.py` | Builds the eight HMM profiles from the Phase 1 homolog sets (MAFFT, then hmmbuild). |
 | `build_blast_db.py` | Builds a protein database from a validated crop FASTA. |
 | `run_blastp.py` | Runs one BLASTP search. |
 | `run_blastp_batch.py` | Coordinates BLASTP searches across assemblies. |
@@ -40,16 +41,20 @@ causes an allergic reaction.
 | `build_integrated_candidates.py` | Combines BLASTP and HMMER evidence. |
 | `filter_protein_candidates.py` | Applies the current screening rules. |
 | `protein_variant_analysis_compact.py` | Compares screened candidates with assigned protein references. |
+| `generate_threshold_validation_report.py`, `analyze_hmmer_coverage_exceptions.py` | Write the 55% threshold and HMMER coverage-exception reports (committed copies are in `docs/`). |
+| `paths.py` | Where every script reads and writes (below). |
 
 ## Input and output locations
 
-- `Original_Files/` — source and validated input files.
-- `Working_Files/Cleaned_FASTA/` — cleaned allergen reference proteins.
-- `Working_Files/BLAST/Databases/` — crop protein databases.
-- `Working_Files/BLAST/Results/` — BLASTP results.
-- `Working_Files/HMMER/Profiles/` — custom HMM profiles.
-- `Working_Files/HMMER/Results/` — HMMER tables and logs.
-- `Reports/` — integrated and filtered candidate reports.
+[`scripts/paths.py`](scripts/paths.py) sets these, so the scripts run from any directory:
+
+| What | Where |
+|---|---|
+| Allergen reference proteins | `data/allergens_protein_clean.fasta` |
+| Homolog sets for the HMM profiles | [`01_allergen_reference/homologs/`](../01_allergen_reference/homologs) |
+| Strict protein FASTAs, `<Crop>/<assembly>_strict.faa` | `02_crop_data/final_deliverables/phase3_strict_proteins/`, written by [Phase 2's scripts](../02_crop_data). Set `STRICT_PROTEINS_DIR` to use another copy, such as the team Drive's `03. Validated Protein FASTA` folder. |
+| BLAST databases and results, HMM profiles and results, intermediate reports | `work/` (`BLAST/`, `HMMER/`, `Reports/`), ignored by git. Set `SCREENING_WORK_DIR` or pass `--work-dir` to use another folder. |
+| Final candidates, variants, and reports | `data/`, `results/`, `docs/` (committed) |
 
 ## Software
 
@@ -59,13 +64,23 @@ Required programs and packages should be verified before running the pipeline.
 
 ## Running the pipeline
 
-Preview batch runs before executing searches:
+With the strict protein FASTAs in place, from the repo root:
 
 ```bash
-pixi run -e screening python 03_screening/scripts/run_blastp_batch.py --project-root "$HOME/Documents/Final_Project" --dry-run
-
-pixi run -e screening python 03_screening/scripts/run_hmmer_batch.py --project-root "$HOME/Documents/Final_Project" --dry-run
+S=03_screening/scripts
+pixi run -e screening python $S/build_hmm_profiles.py
+for f in 02_crop_data/final_deliverables/phase3_strict_proteins/*/*_strict.faa; do
+  pixi run -e screening python $S/build_blast_db.py "$f"
+done
+pixi run -e screening python $S/run_blastp_batch.py --dry-run   # then without --dry-run
+pixi run -e screening python $S/run_hmmer_batch.py --dry-run    # then without --dry-run
+pixi run -e screening python $S/build_integrated_candidates.py --output 03_screening/work/Reports/Integrated_Protein_Candidates.csv
+pixi run -e screening python $S/filter_protein_candidates.py --input 03_screening/work/Reports/Integrated_Protein_Candidates.csv --output 03_screening/work/Reports/Filtered_Protein_Candidates.csv
 ```
+
+The original HMM profiles weren't saved, and the MAFFT options used to build them weren't recorded, so `build_hmm_profiles.py` uses `--auto`. The rebuilt Bet v 1 and eIF1 profiles have the same lengths as the originals (155 and 89 positions). A rerun on one peanut assembly gave the same candidates, categories, and HMMER coverage as the committed results.
+
+The two report scripts also read `work/Reports/Functional_Validation/New_Candidate_Annotations_55pct.csv`, the GFF3 annotations of the 98 extra candidates at 55% identity. No script here produces that table, so those reports can't be regenerated from the repo alone.
 
 A dry run is a planning check, not proof that a search completed.
 Review paths, discovered assemblies, and existing results
@@ -123,7 +138,7 @@ The script uses Biopython `PairwiseAligner` with global alignment, match score +
 - `docs/Protein_Variant_Methods_Results_2026-10-29.md` — detailed methods, results, quality control, and limitations.
 
 ### Running the variant analysis
-From this directory, run `python scripts/protein_variant_analysis_compact.py --output results/Protein_Variants_New_Run.csv` in the `screening` environment. The optional `--output` argument selects a new report path; existing files are never overwritten.
+Run `pixi run -e screening python 03_screening/scripts/protein_variant_analysis_compact.py --output /tmp/Protein_Variants_New_Run.csv` from anywhere in the repo; it reads `data/` directly, and its output matches `results/Protein_Variants_Reproduced.csv` row for row. The optional `--output` argument selects a new report path; existing files are never overwritten.
 
 ### Validation checkpoint
 The validated dataset contains 351 candidates: 89 peanut, 107 soybean, and 155 wheat. There were 293 BLAST-based assignments and 58 provisional HMM-family assignments. The updated script reproduced all 351 CSV records and scientific values exactly. Raw file hashes differ only because the original report uses LF line endings and the validation report uses CRLF; their contents match after normalizing line endings.

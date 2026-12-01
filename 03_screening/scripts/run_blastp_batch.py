@@ -6,26 +6,14 @@ from pathlib import Path
 import subprocess
 import sys
 
-
-def find_project_root():
-    script = Path(__file__).resolve()
-
-    for candidate in [Path.cwd(), *script.parents]:
-        if (
-            candidate / "Original_Files/Kevin/03. Validated Protein FASTA"
-        ).is_dir():
-            return candidate
-
-    raise SystemExit(
-        "STOP: Project root not found. Specify --project-root."
-    )
+from paths import STRICT_PROTEINS, work_dir
 
 
 def main():
     parser = argparse.ArgumentParser(
         description="Run BLASTP across validated crop assemblies."
     )
-    parser.add_argument("--project-root", type=Path)
+    parser.add_argument("--work-dir", type=Path, help="Folder for intermediate files")
     parser.add_argument(
         "--dry-run",
         action="store_true",
@@ -33,13 +21,9 @@ def main():
     )
     args = parser.parse_args()
 
-    project = (
-        args.project_root.expanduser().resolve()
-        if args.project_root
-        else find_project_root()
-    )
+    project = work_dir(args.work_dir)
 
-    data = project / "Original_Files/Kevin/03. Validated Protein FASTA"
+    data = STRICT_PROTEINS
     files = sorted(data.glob("*/*_strict.faa"))
     runner = Path(__file__).resolve().with_name("run_blastp.py")
 
@@ -47,13 +31,14 @@ def main():
         raise SystemExit("STOP: BLASTP preparation runner missing.")
 
     if not files:
-        raise SystemExit("STOP: No validated protein assemblies found.")
+        raise SystemExit(f"STOP: No validated protein assemblies found in {data}")
 
     completed = 0
     skipped = 0
     planned = 0
 
-    print("PROJECT ROOT:", project, flush=True)
+    print("STRICT PROTEINS:", data, flush=True)
+    print("WORK DIR:", project, flush=True)
     print("PROTEIN ASSEMBLIES:", len(files), flush=True)
 
     for index, fasta in enumerate(files, 1):
@@ -62,7 +47,7 @@ def main():
 
         output = (
             project
-            / "Working_Files/BLAST/Results"
+            / "BLAST/Results"
             / crop
             / (assembly + "_blastp.tsv")
         )
@@ -109,7 +94,7 @@ def main():
             str(runner),
             crop,
             assembly,
-            "--project-root",
+            "--work-dir",
             str(project),
         ]
 

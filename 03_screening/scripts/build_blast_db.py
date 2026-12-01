@@ -5,18 +5,7 @@ import argparse
 from pathlib import Path
 import subprocess
 
-
-# Locate the project folder so the script can find its data.
-def find_project_root():
-    script = Path(__file__).resolve()
-
-    for candidate in [Path.cwd(), *script.parents]:
-        if (candidate / "Working_Files").is_dir():
-            return candidate
-
-    raise SystemExit(
-        "Project root not found. Specify --project-root."
-    )
+from paths import work_dir
 
 
 # Collect the input FASTA and options from the command line.
@@ -25,7 +14,7 @@ def main():
         description="Build a BLAST database for one validated protein FASTA."
     )
     parser.add_argument("fasta", type=Path)
-    parser.add_argument("--project-root", type=Path)
+    parser.add_argument("--work-dir", type=Path, help="Folder for intermediate files")
     parser.add_argument(
         "--dry-run",
         action="store_true",
@@ -47,15 +36,10 @@ def main():
     if crop not in {"Peanut", "Soybean", "Wheat"}:
         raise SystemExit(f"STOP: Unexpected crop: {crop}")
 
-    # Use the supplied project root, or locate it automatically.
-    project = (
-        args.project_root.expanduser().resolve()
-        if args.project_root
-        else find_project_root()
-    )
+    project = work_dir(args.work_dir)
 
     # Keep each crop database in its own results folder.
-    output_dir = project / "Working_Files/BLAST/Databases" / crop
+    output_dir = project / "BLAST/Databases" / crop
     prefix = output_dir / source.stem
 
     # Protect existing database files from accidental overwriting.

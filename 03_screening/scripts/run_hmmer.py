@@ -5,6 +5,8 @@ import argparse
 import subprocess
 from pathlib import Path
 
+from paths import work_dir
+
 
 # Collect the input FASTA and options needed for this search.
 def main():
@@ -12,30 +14,10 @@ def main():
         description="Run custom HMMER profiles against a crop protein FASTA"
     )
     parser.add_argument("fasta", type=Path)
-    parser.add_argument(
-        "--project-root",
-        type=Path,
-        default=None,
-        help="Project directory containing Working_Files",
-    )
+    parser.add_argument("--work-dir", type=Path, help="Folder for intermediate files")
     args = parser.parse_args()
 
-    # Locate the project folders before accessing profiles or results.
-    if args.project_root is not None:
-        project = args.project_root.resolve()
-    else:
-        candidates = [Path.cwd(), *Path(__file__).resolve().parents]
-        project = next(
-            (
-                p for p in candidates
-                if (p / "Working_Files/HMMER/Profiles").is_dir()
-            ),
-            None,
-        )
-        if project is None:
-            parser.error(
-                "Cannot locate project root. Supply --project-root."
-            )
+    project = work_dir(args.work_dir)
 
     # Validate the input and confirm it belongs to a supported crop.
     fasta = args.fasta.resolve()
@@ -48,7 +30,7 @@ def main():
         parser.error(f"Unexpected crop directory: {crop}")
 
     # Require all eight profiles so every assembly is screened consistently.
-    profiles_dir = project / "Working_Files/HMMER/Profiles"
+    profiles_dir = project / "HMMER/Profiles"
     profiles = sorted(profiles_dir.glob("*.hmm"))
 
     if len(profiles) != 8:
@@ -57,7 +39,7 @@ def main():
         )
 
     output = (
-        project / "Working_Files/HMMER/Results"
+        project / "HMMER/Results"
         / crop / fasta.stem
     )
 

@@ -6,28 +6,14 @@ from pathlib import Path
 import subprocess
 import sys
 
-
-def find_project_root():
-    script = Path(__file__).resolve()
-
-    for candidate in [Path.cwd(), *script.parents]:
-        if (candidate / "Working_Files/HMMER/Profiles").is_dir():
-            return candidate
-
-    raise SystemExit(
-        "Project root not found. Specify --project-root."
-    )
+from paths import STRICT_PROTEINS, work_dir
 
 
 def main():
     parser = argparse.ArgumentParser(
         description="Run HMMER across validated crop assemblies."
     )
-    parser.add_argument(
-        "--project-root",
-        type=Path,
-        help="Directory containing Original_Files and Working_Files",
-    )
+    parser.add_argument("--work-dir", type=Path, help="Folder for intermediate files")
     parser.add_argument(
         "--dry-run",
         action="store_true",
@@ -35,16 +21,12 @@ def main():
     )
     args = parser.parse_args()
 
-    root = (
-        args.project_root.expanduser().resolve()
-        if args.project_root
-        else find_project_root()
-    )
+    root = work_dir(args.work_dir)
 
     # Gather the validated protein assemblies and profiles for this batch.
-    data = root / "Original_Files/Kevin/03. Validated Protein FASTA"
+    data = STRICT_PROTEINS
     profiles = sorted(
-        (root / "Working_Files/HMMER/Profiles").glob("*.hmm")
+        (root / "HMMER/Profiles").glob("*.hmm")
     )
     files = sorted(data.glob("*/*_strict.faa"))
     runner = Path(__file__).resolve().with_name("run_hmmer.py")
@@ -55,9 +37,10 @@ def main():
     if len(profiles) != 8:
         raise SystemExit("STOP: Expected eight HMM profiles.")
     if not files:
-        raise SystemExit("STOP: No validated protein assemblies found.")
+        raise SystemExit(f"STOP: No validated protein assemblies found in {data}")
 
-    print("PROJECT ROOT:", root, flush=True)
+    print("STRICT PROTEINS:", data, flush=True)
+    print("WORK DIR:", root, flush=True)
     print("HMM PROFILES:", len(profiles), flush=True)
     print("PROTEIN ASSEMBLIES:", len(files), flush=True)
 
@@ -69,13 +52,13 @@ def main():
     for index, fasta in enumerate(files, 1):
         crop = fasta.parent.name
         assembly = fasta.stem
-        output = root / "Working_Files/HMMER/Results" / crop / assembly
+        output = root / "HMMER/Results" / crop / assembly
 
         command = [
             sys.executable,
             str(runner),
             str(fasta),
-            "--project-root",
+            "--work-dir",
             str(root),
         ]
 
@@ -94,7 +77,7 @@ def main():
 
             if output.is_symlink():
                 allowed_parent = (
-                    root / "Working_Files/HMMER/Results" / crop
+                    root / "HMMER/Results" / crop
                 ).resolve()
                 resolved = output.resolve()
 
