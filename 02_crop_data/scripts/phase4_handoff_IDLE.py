@@ -6,13 +6,12 @@ from pathlib import Path
 import csv, hashlib, json, os, re, shutil, subprocess, sys, time
 from datetime import datetime, timezone
 
-ROOT = Path.home() / 'Downloads' / 'Capstone_Crop_Data'
+from paths import REFERENCE_FASTA, ROOT, display_path
 # Upper limit for target hits per query per assembly; exploratory sensitivity tradeoff.
 MAX_TARGET_SEQS = 5000
 EVALUE = '1e-5'
 THREADS = 4
 ALLOWED_AA = set('ACDEFGHIKLMNPQRSTVWYBXZJUO')
-REF_FILENAME = 'Allergens_protein.fasta'
 FIELDS = ['query_id','subject_id','percent_identity','alignment_length','query_length',
           'subject_length','qstart','qend','sstart','send','evalue','bitscore','qcovhsp']
 
@@ -159,7 +158,7 @@ def blast_search(out, refs, exports, blastp, makeblastdb):
 def handoff_readme(out, reference_count, exports, geo, blast_status, ref):
     complete=blast_status is not None and all(x['status']=='COMPLETED' for x in blast_status)
     geo_ok=all(r['geo_comparison_ready']=='YES' for r in geo)
-    content=f'''# Capstone Phase 4 — Team Handoff\n\nGenerated (UTC): {datetime.now(timezone.utc).isoformat()}\n\n## Status\n- Original allergen protein reference: `{ref.relative_to(ROOT)}` ({reference_count} FASTA records; sequence provenance/allergen identity must be scientifically reviewed).\n- Phase 3 strict exported proteomes: {len(exports)} per-assembly FASTAs; original Phase 3 inputs remain unchanged.\n- BLASTP completed for all assemblies: {complete}.\n- U.S.-grown vs international comparison scientifically ready: {geo_ok}. **Do not make geographic comparisons or claims until cultivation origin is supported.**\n\n## Files and interpretation\n- `allergen_reference_audit.csv`: reference IDs, descriptions, checksum of residues, and basic QC. Original reference records may require external validation against authoritative allergen databases.\n- `protein_export_provenance.csv`: paths and SHA-256 of strict protein FASTAs, compared with Phase 3 integrity report when found.\n- `geographic_readiness.csv`: unresolved U.S.-cultivation evidence is a blocker for geographic conclusions.\n- `blast_run_status.csv`, `blast_hits_combined.csv`: present when BLAST run is requested. A row is a local sequence similarity alignment, NOT an allergen identification, measured allergenic potency, or food safety finding. A lack of hits is not proof of absence.\n- `blast/<Crop>/<Assembly>/hits.tsv`: raw BLASTP output, one record per HSP.\n- `file_index.csv`: paths, sizes and checksums for compact output and essential source assets.\n\n## Reproducibility\nBLAST+ search: E-value {EVALUE}, maximum targets per query per assembly {MAX_TARGET_SEQS}, threads {THREADS}, BLASTP default remaining settings. Subject database is each strict Phase 3 protein FASTA. Query is `references/{REF_FILENAME}`. `qcovhsp` is per-HSP query coverage; BLAST outputs include possible multiple HSPs per query/subject. Because `-max_target_seqs` caps results, this is an exploratory screen, not an exhaustive whole-proteome absence test.\n\n## Limitations and open decisions\n1. Crop cultivation locations remain insufficiently documented for the U.S.-grown cohort; BioSample geography is not always a cultivation location.\n2. International and U.S. cohorts must be comparable in biological sampling, growth context, cultivar, and source assay.\n3. Phase 3 exports are conservative exact-translation subsets; review original unfiltered protein FASTAs as a sensitivity comparison because authentic allergens may be absent from strict subsets.\n4. Allergen similarity does not prove clinical allergenicity; domain-specific thresholds and qualified review are required.\n5. Preliminary records are not independent biological replicates; do not infer geographic effects from assembly counts.\n6. Original reference annotation, allergen naming, and alignment threshold policies require agreement from the research team.\n\n## How to reproduce\nRun `phase4_handoff_IDLE.py` in IDLE, select PREPARE to audit, or RUN to additionally execute BLASTP if NCBI BLAST+ is installed. The program writes an independent timestamped output directory and does not rewrite original FASTA content.\n'''
+    content=f'''# Capstone Phase 4 — Team Handoff\n\nGenerated (UTC): {datetime.now(timezone.utc).isoformat()}\n\n## Status\n- Original allergen protein reference: `{display_path(ref)}` ({reference_count} FASTA records; sequence provenance/allergen identity must be scientifically reviewed).\n- Phase 3 strict exported proteomes: {len(exports)} per-assembly FASTAs; original Phase 3 inputs remain unchanged.\n- BLASTP completed for all assemblies: {complete}.\n- U.S.-grown vs international comparison scientifically ready: {geo_ok}. **Do not make geographic comparisons or claims until cultivation origin is supported.**\n\n## Files and interpretation\n- `allergen_reference_audit.csv`: reference IDs, descriptions, checksum of residues, and basic QC. Original reference records may require external validation against authoritative allergen databases.\n- `protein_export_provenance.csv`: paths and SHA-256 of strict protein FASTAs, compared with Phase 3 integrity report when found.\n- `geographic_readiness.csv`: unresolved U.S.-cultivation evidence is a blocker for geographic conclusions.\n- `blast_run_status.csv`, `blast_hits_combined.csv`: present when BLAST run is requested. A row is a local sequence similarity alignment, NOT an allergen identification, measured allergenic potency, or food safety finding. A lack of hits is not proof of absence.\n- `blast/<Crop>/<Assembly>/hits.tsv`: raw BLASTP output, one record per HSP.\n- `file_index.csv`: paths, sizes and checksums for compact output and essential source assets.\n\n## Reproducibility\nBLAST+ search: E-value {EVALUE}, maximum targets per query per assembly {MAX_TARGET_SEQS}, threads {THREADS}, BLASTP default remaining settings. Subject database is each strict Phase 3 protein FASTA. Query is `{display_path(ref)}`. `qcovhsp` is per-HSP query coverage; BLAST outputs include possible multiple HSPs per query/subject. Because `-max_target_seqs` caps results, this is an exploratory screen, not an exhaustive whole-proteome absence test.\n\n## Limitations and open decisions\n1. Crop cultivation locations remain insufficiently documented for the U.S.-grown cohort; BioSample geography is not always a cultivation location.\n2. International and U.S. cohorts must be comparable in biological sampling, growth context, cultivar, and source assay.\n3. Phase 3 exports are conservative exact-translation subsets; review original unfiltered protein FASTAs as a sensitivity comparison because authentic allergens may be absent from strict subsets.\n4. Allergen similarity does not prove clinical allergenicity; domain-specific thresholds and qualified review are required.\n5. Preliminary records are not independent biological replicates; do not infer geographic effects from assembly counts.\n6. Original reference annotation, allergen naming, and alignment threshold policies require agreement from the research team.\n\n## How to reproduce\nRun `phase4_handoff_IDLE.py` in IDLE, select PREPARE to audit, or RUN to additionally execute BLASTP if NCBI BLAST+ is installed. The program writes an independent timestamped output directory and does not rewrite original FASTA content.\n'''
     (out/'README_TEAM_HANDOFF.md').write_text(content,encoding='utf-8')
 
 def file_index(out, refs, exports):
@@ -168,7 +167,7 @@ def file_index(out, refs, exports):
     rows=[]
     for p in targets:
         if p.exists():
-            rows.append(dict(path=p.relative_to(ROOT).as_posix(),bytes=p.stat().st_size,sha256=sha(p)))
+            rows.append(dict(path=display_path(p),bytes=p.stat().st_size,sha256=sha(p)))
     writecsv(out/'file_index.csv',rows,['path','bytes','sha256'])
 
 def main():
@@ -178,7 +177,7 @@ def main():
     mode=input('Type PREPARE or RUN (Enter cancels): ').strip().upper()
     if mode not in ('PREPARE','RUN'):return
     if not ROOT.is_dir(): raise FileNotFoundError(ROOT)
-    ref=ROOT/'references'/REF_FILENAME
+    ref=REFERENCE_FASTA
     exports=find_exports()
     out=ROOT/'final_deliverables'/('phase4_handoff_'+datetime.now().strftime('%Y%m%d_%H%M%S'))
     out.mkdir(parents=True,exist_ok=False)

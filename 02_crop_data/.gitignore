@@ -1,0 +1,9 @@
+# Written by the scripts when run against this folder (see scripts/paths.py). The strict
+# protein FASTAs and raw downloads are too large for git.
+raw_data/
+processed_data/
+final_deliverables/
+logs/
+tools/
+references/
+old/

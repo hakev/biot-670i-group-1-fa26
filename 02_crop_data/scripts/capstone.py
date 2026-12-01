@@ -10,9 +10,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
 
-HOME = Path.home()
-ROOT = HOME / 'Downloads' / 'Capstone_Crop_Data'
-OLD = HOME / 'Downloads' / 'Capstone_Crop_Data_OLD'
+from paths import OLD, ROOT
 CROPS = {
  'Peanut': [('GCF_003086295.3','SAMN08051159'),('GCA_003713155.1','SAMN09628890'),('GCA_004170445.1','SAMN10345426'),('GCA_047302255.1','SAMN24474488'),('GCA_041383265.1','SAMN41074428')],
  'Soybean': [('GCA_014282035.1','SAMN12622414'),('GCA_014282085.1','SAMN12622416'),('GCA_014282095.1','SAMN12622417'),('GCA_014282145.1','SAMN12622418'),('GCA_012273815.2','SAMN13940037'),('GCA_020497155.1','SAMN14791524')],
@@ -57,7 +55,7 @@ def init():
  log(f'Initialized {ROOT}')
 def recover():
  init()
- if not OLD.exists():log(f'Old folder not found: {OLD}. Edit OLD at top of script.');return
+ if not OLD.exists():log(f'Old folder not found: {OLD}. Set CROP_DATA_OLD_DIR to recover from one.');return
  paths=[]
  for src in (OLD/'references').glob('*'):
   if src.is_file():paths.append((src,ROOT/'references'/src.name))
@@ -82,7 +80,7 @@ def dataset_bin():
 def acquire():
  init(); exe=dataset_bin()
  if not exe:
-  log('NCBI datasets CLI not found. Install it or copy executable to Capstone_Crop_Data/tools/datasets.');return
+  log('NCBI datasets CLI not found. Install it (pixi shell -e crops) or copy the executable to tools/datasets.');return
  rows=read_csv(ROOT/'config/assemblies.csv')
  for r in rows:
   acc=r['assembly_accession']; dest=ROOT/'raw_data/ncbi_zip'/f'{acc}.zip'

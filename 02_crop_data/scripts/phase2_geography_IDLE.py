@@ -4,7 +4,7 @@ Does not edit the original dataset, sequence files, or downloaded reports.
 from pathlib import Path
 import csv, json, re, time, urllib.parse, urllib.request, datetime
 
-ROOT = Path.home() / 'Downloads' / 'Capstone_Crop_Data'
+from paths import ROOT
 INPUT_NAME = 'biosample_geography_review.csv'
 HEADERS = ['crop','biosample','dataset_accession','sequence_source_type','reported_geo_loc_name',
            'reported_country','cultivar','tissue','geo_source_url','cultivation_country',
@@ -22,13 +22,12 @@ def write_csv(path, cols, rows):
         w=csv.DictWriter(f,fieldnames=cols,extrasaction='ignore'); w.writeheader(); w.writerows(rows)
 
 def locate_geo():
-    options=[ROOT/'metadata'/INPUT_NAME,ROOT/'reports'/INPUT_NAME,
-             Path.home()/'Downloads'/INPUT_NAME,Path.home()/'Desktop'/INPUT_NAME]
+    options=[ROOT/'metadata'/INPUT_NAME,ROOT/'reports'/INPUT_NAME]
     options += sorted((ROOT/'metadata').glob('phase2_finish_*/'+INPUT_NAME),reverse=True) if (ROOT/'metadata').exists() else []
     for path in options:
         if path.is_file(): return path
     print('Cannot find',INPUT_NAME)
-    print('Place a copy inside Capstone_Crop_Data/metadata/ and retry.')
+    print('Place a copy inside',ROOT/'metadata','and retry.')
     return None
 
 def find_manifest_map():

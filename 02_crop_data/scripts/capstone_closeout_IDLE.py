@@ -7,8 +7,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 from collections import Counter, defaultdict
 
-ROOT = Path.home() / 'Downloads' / 'Capstone_Crop_Data'
-OLD = Path.home() / 'Downloads' / 'Capstone_Crop_Data_OLD'
+from paths import OLD, ROOT
 SOYBEAN_ACCESSIONS = ['GCA_051903145.1','GCA_051903165.1','GCA_051903185.1','GCA_051903735.1','GCA_051903125.1','GCA_041295245.1']
 MAX_PROBES = 2        # deliberate small limit; downloads are always opt-in
 MAX_ZIP_MB = 1200     # safety guard, not an estimate of package size

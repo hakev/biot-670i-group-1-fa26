@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from datetime import datetime, timezone
 
-ROOT = Path.home() / 'Downloads' / 'Capstone_Crop_Data'
+from paths import ROOT
 EMAIL = ''  # OPTIONAL: set your email address for NCBI usage identification
 EXPECTED = {'Peanut': ('arachis hypogaea','arachis'), 'Soybean': ('glycine max',), 'Wheat': ('triticum aestivum','triticum')}
 BIO_RE = re.compile(r'\b(?:SAMN|SAMEA|SAMD)\d+\b', re.I)

@@ -4,7 +4,7 @@ from collections import Counter
 from datetime import datetime
 import csv, hashlib, sqlite3, tempfile, shutil
 
-ROOT = Path.home() / 'Downloads' / 'Capstone_Crop_Data'
+from paths import ROOT
 AA = set('ACDEFGHIKLMNPQRSTVWYBXZJUO')  # exclude * (strict protein should lack stop)
 
 
@@ -76,7 +76,7 @@ def main():
     root = ROOT
     print('Project:', root)
     if not root.is_dir():
-        print('ERROR: project directory not found. Update ROOT in the script.'); return
+        print('ERROR: project directory not found. Check CROP_DATA_DIR.'); return
     summary = find_summary(root)
     with summary.open(newline='', encoding='utf-8-sig') as f:
         expected = list(csv.DictReader(f))

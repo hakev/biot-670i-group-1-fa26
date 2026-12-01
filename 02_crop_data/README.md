@@ -23,7 +23,15 @@ Fourteen genome assemblies with protein annotations were downloaded from NCBI: f
 
 ## Scripts
 
-Each script was written to run from Python's IDLE editor (hence the `_IDLE` names) against a local project folder at `~/Downloads/Capstone_Crop_Data`. They never delete data and write each run to a new timestamped folder.
+Each script was written to run from Python's IDLE editor (hence the `_IDLE` names), and still can: open it and press F5. They also run from a terminal, for example `pixi run -e crops python scripts/capstone.py download`. They never delete data, and write each run to a new timestamped folder. Run interactively, they ask before contacting NCBI or downloading; `capstone.py` with a command argument starts right away.
+
+They read and write this folder by default ([`scripts/paths.py`](scripts/paths.py)). The committed `config/`, `metadata/`, and `reports/` are inputs, and the large outputs (`raw_data/`, `processed_data/`, `final_deliverables/`) land next to them and are ignored by git. To keep the downloads on another disk, set `CROP_DATA_DIR`. A new folder starts empty, and `capstone.py init` writes its config:
+
+```bash
+CROP_DATA_DIR=/Volumes/data/crops pixi run -e crops python scripts/capstone.py init
+```
+
+The allergen references come from [`03_screening/data/allergens_protein_clean.fasta`](../03_screening/data/allergens_protein_clean.fasta), which has the same nine sequences Kevin audited.
 
 | Script | Step |
 | --- | --- |
@@ -37,4 +45,4 @@ Each script was written to run from Python's IDLE editor (hence the `_IDLE` name
 
 ## Data not in the repo
 
-The strict protein FASTAs (13–43 MB each, about 400 MB total) and the raw assembly downloads are in the team Drive under *Files › Part 2 - Handoff* (`03. Validated Protein FASTA` and `04. Original Sequences`). To rebuild them, run `capstone.py` to download the assemblies from NCBI, then `phase3_validate_IDLE.py` to write the strict protein FASTAs.
+The strict protein FASTAs (13–43 MB each, about 400 MB total) and the raw assembly downloads are in the team Drive under *Files › Part 2 - Handoff* (`03. Validated Protein FASTA` and `04. Original Sequences`). To rebuild them, run `capstone.py all` to download and unpack the assemblies from NCBI, then `phase3_validate_IDLE.py` to write the strict protein FASTAs. Expect several GB.
