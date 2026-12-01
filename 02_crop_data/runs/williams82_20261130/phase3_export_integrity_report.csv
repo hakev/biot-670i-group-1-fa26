@@ -1,0 +1,2 @@
+crop,assembly_folder,expected_strict_pairs,export_path,file_exists,file_bytes,records,count_difference,duplicate_ids,duplicate_sequences,empty_sequences,records_with_invalid_aa,blank_ids,sequence_before_header_lines,sha256,status
+Soybean,SAMN00002965__GCF_000004515.6,72734,final_deliverables/phase3_strict_proteins/Soybean/SAMN00002965__GCF_000004515.6_strict.faa,True,40450726,72734,0,0,13518,0,0,0,0,2c1501b058d276c1c2f7a38fbc50197c0f26827b00b1aa7e56315905be7c6664,PASS

@@ -1,0 +1,5 @@
+crop,accession,type,status,source
+Soybean,GCF_000004515.6,cds,EXTRACTED,ncbi_dataset/data/GCF_000004515.6/cds_from_genomic.fna
+Soybean,GCF_000004515.6,protein,EXTRACTED,ncbi_dataset/data/GCF_000004515.6/protein.faa
+Soybean,GCF_000004515.6,rna,EXTRACTED,ncbi_dataset/data/GCF_000004515.6/rna.fna
+Soybean,GCF_000004515.6,gff3,EXTRACTED,ncbi_dataset/data/GCF_000004515.6/genomic.gff

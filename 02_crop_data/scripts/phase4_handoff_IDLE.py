@@ -14,6 +14,9 @@ THREADS = 4
 ALLOWED_AA = set('ACDEFGHIKLMNPQRSTVWYBXZJUO')
 FIELDS = ['query_id','subject_id','percent_identity','alignment_length','query_length',
           'subject_length','qstart','qend','sstart','send','evalue','bitscore','qcovhsp']
+# BLAST's own -outfmt codes for FIELDS, in the same order.
+BLAST_FIELDS = ['qseqid','sseqid','pident','length','qlen','slen','qstart','qend','sstart',
+                'send','evalue','bitscore','qcovhsp']
 
 def writecsv(path, rows, fields):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -139,7 +142,7 @@ def blast_search(out, refs, exports, blastp, makeblastdb):
                 command([makeblastdb,'-in',str(p),'-dbtype','prot','-out',str(db)],log)
                 command([blastp,'-query',str(refs),'-db',str(db),'-evalue',EVALUE,
                          '-max_target_seqs',str(MAX_TARGET_SEQS),'-num_threads',str(THREADS),
-                         '-outfmt','6 '+' '.join(FIELDS),'-out',str(raw)],log)
+                         '-outfmt','6 '+' '.join(BLAST_FIELDS),'-out',str(raw)],log)
             with raw.open(encoding='utf-8') as f:
                 for line in f:
                     parts=line.rstrip('\n').split('\t')

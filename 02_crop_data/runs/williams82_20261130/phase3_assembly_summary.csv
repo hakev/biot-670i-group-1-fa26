@@ -1,0 +1,2 @@
+crop,assembly_folder,status,cds_records,protein_records,exact_pairs,strict_pairs,unmatched,ambiguous,translation_mismatch,initiator_review,not_translatable,flagged,notes
+Soybean,SAMN00002965__GCF_000004515.6,COMPLETED,74206,74206,72977,72734,0,0,1175,10,44,1472,"Strict export is screening subset, NOT final allergen hit list"

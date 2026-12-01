@@ -1,0 +1,2 @@
+crop,accession,historical_biosample,ncbi_accession,ncbi_biosample,ncbi_organism,biosample_comparison,organism_comparison,status,source,error,checked_utc
+Soybean,GCF_000004515.6,SAMN00002965,GCF_000004515.6,SAMN00002965,Glycine max,MATCH,MATCH,VERIFIED_LIVE,NCBI_LIVE,,20261201_021130
