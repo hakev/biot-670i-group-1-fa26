@@ -13,7 +13,7 @@ A Streamlit app that reads the integrated results from Postgres and lets you exp
 | Path | What |
 | --- | --- |
 | `app/Home.py` | Page setup, sidebar filters, and tabs |
-| `app/views/` | One module per tab: Overview, Related allergens, Closeness, and the provenance tabs (Allergens, Samples, Methods) |
+| `app/views/` | One module per tab: Overview, Related allergens, Closeness, the Allergens and Samples tabs (`provenance.py`), and Methods. Methods also shows the HMM profile logos and offers the thresholds, reference proteins, profiles, and matches for download, read from `01_allergen_reference/` and `03_screening/`. |
 | `app/data.py` | Database queries, shared filters, metrics, colors |
 | `etl/load.py` | Creates the schema and loads real results into the database |
 | `etl/part3.py` | Reads and cross-checks the Phase 3 files |

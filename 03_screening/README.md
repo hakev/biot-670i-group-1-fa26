@@ -42,6 +42,7 @@ causes an allergic reaction.
 | `filter_protein_candidates.py` | Applies the current screening rules. |
 | `protein_variant_analysis_compact.py` | Compares screened candidates with assigned protein references. |
 | `generate_threshold_validation_report.py`, `analyze_hmmer_coverage_exceptions.py` | Write the 55% threshold and HMMER coverage-exception reports (committed copies are in `docs/`). |
+| `plot_hmm_logos.py` | Draws a sequence logo for each profile in `results/hmm_logos/`, shown on the dashboard's Methods tab. |
 | `paths.py` | Where every script reads and writes (below). |
 
 ## Input and output locations

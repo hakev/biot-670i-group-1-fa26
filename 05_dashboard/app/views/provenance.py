@@ -1,12 +1,7 @@
-"""Allergens, Samples, and Methods tabs: where the data came from and how it was screened."""
+"""Allergens and Samples tabs: where the data came from."""
 
 import pandas as pd
 import streamlit as st
-from data import with_protein_key
-
-# From 03_screening/METHODOLOGY.md. Later steps are counted from the database.
-PROTEINS_SEARCHED = 1_238_108
-CANDIDATES_FOUND = 3_643
 
 # AllergenOnline evidence categories, shortened for the table.
 EVIDENCE = {
@@ -82,34 +77,4 @@ def samples(samples: pd.DataFrame) -> None:
         column_config={
             "Genome": st.column_config.LinkColumn(display_text=r".*/genome/(.*)"),
         },
-    )
-
-
-def methods(hits: pd.DataFrame, n_samples: int) -> None:
-    hits = with_protein_key(hits[hits["passes_threshold"]])
-    candidates = hits[["sample_id", "query_id"]].drop_duplicates()
-    distinct = hits[["sample_id", "protein"]].drop_duplicates()
-
-    st.subheader("From genomes to matches")
-    cols = st.columns(4)
-    cols[0].metric("Crop proteins searched", f"{PROTEINS_SEARCHED:,}", help=f"{n_samples} genomes")
-    cols[1].metric(
-        "Matched an allergen",
-        f"{CANDIDATES_FOUND:,}",
-        help="BLAST against the allergen proteins, and HMMER against profiles of their families.",
-    )
-    cols[2].metric("Passed thresholds", f"{len(candidates):,}", help="See the table below.")
-    cols[3].metric(
-        "Distinct proteins",
-        f"{len(distinct):,}",
-        help="Identical sequences in a genome, usually alternate records of one gene, count once.",
-    )
-
-    st.subheader("Thresholds")
-    st.markdown(
-        "| Match | Identity | Coverage | E-value |\n"
-        "| --- | --- | --- | --- |\n"
-        "| BLAST, near-identical | ≥90% | ≥80% of the allergen | ≤10⁻⁵ |\n"
-        "| BLAST, similar | 70–90% | ≥80% of the allergen | ≤10⁻⁵ |\n"
-        "| HMMER only | — | ≥80% of the family profile | ≤10⁻⁵ |"
     )

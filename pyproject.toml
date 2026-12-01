@@ -28,6 +28,8 @@ hmmer = ">=3.4,<4"
 mafft = ">=7.526,<8"
 biopython = ">=1.88,<2"
 pandas = ">=3.1.1,<4"
+logomaker = ">=0.8.6,<0.9"
+matplotlib = ">=3.11.2,<4"
 
 # --- Phase 5: integrated dataset + dashboard ---
 [tool.pixi.feature.dashboard.dependencies]
