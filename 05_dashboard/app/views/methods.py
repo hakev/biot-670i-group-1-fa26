@@ -42,7 +42,7 @@ def render(hits: pd.DataFrame) -> None:
     st.dataframe(THRESHOLDS, hide_index=True, width="stretch")
     _profiles()
     _reproduce()
-    _github_link()
+    _github_link(GITHUB_URL)
 
 
 def _funnel(hits: pd.DataFrame) -> None:
