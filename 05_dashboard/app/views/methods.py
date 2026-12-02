@@ -16,6 +16,7 @@ CANDIDATES = SCREENING / "data" / "Filtered_Protein_Candidates_2026-10-24.csv"
 HMM_LOGOS = SCREENING / "results" / "hmm_logos"
 HOMOLOGS = REPO_ROOT / "01_allergen_reference" / "homologs"
 DEFAULT_PROFILE = "Allergen2_Betv1"
+GITHUB_URL = "https://github.com/hakev/biot-670i-group-1-fa26/"
 
 # Proteins searched and initial matches per screening run (the original run and each
 # supplement), from 03_screening/METHODOLOGY.md and the supplements' own runs. Later steps
@@ -41,6 +42,7 @@ def render(hits: pd.DataFrame) -> None:
     st.dataframe(THRESHOLDS, hide_index=True, width="stretch")
     _profiles()
     _reproduce()
+    _github_link()
 
 
 def _funnel(hits: pd.DataFrame) -> None:
@@ -126,3 +128,7 @@ def _reproduce() -> None:
     cols = st.columns(len(downloads))
     for col, (label, data, name, mime) in zip(cols, downloads, strict=True):
         col.download_button(label, data, file_name=name, mime=mime, width="stretch")
+
+
+def _github_link(url: str) -> None:
+   st.caption(f"Visit the [GitHub repository]({url}) to download the necessary code.")
